@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "tonebox": {
+      "type": "http",
+      "url": "http://127.0.0.1:17493/mcp",
+      "headers": {
+        "X-Tonebox-Client-Id": "claude-code"
+      }
+    }
+  }
+}
