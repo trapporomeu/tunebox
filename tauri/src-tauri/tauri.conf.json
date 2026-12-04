@@ -77,7 +77,7 @@
       "open": "^(https?://|mailto:).+"
     },
     "updater": {
-      "pubkey": "COLE_AQUI_A_SUA_CHAVE_PUBLICA_GERADA_COM_bun_run_generate_keys",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDZBQjBEQzUxMjdBQ0I1MTQKUldRVXRhd25VZHl3YWxmYnBiaXpZLzRyeTVGTzZsdHFLYUdGV2Y4QmNTN09wR3FKVDJCcXZLbFgK",
       "endpoints": ["https://github.com/trapporomeu/tonebox/releases/latest/download/latest.json"]
     }
   }
