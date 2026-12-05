@@ -94,7 +94,7 @@ def test_inline_code_keeps_text(text, expected):
         ("Visit https://example.com.", "Visit example.com."),
         ("(see https://docs.example.org/a/b)", "(see docs.example.org)"),
         ("Go to <https://example.com/x>.", "Go to example.com."),
-        ("Port https://localhost:17493/docs", "Port localhost"),
+        ("Port https://localhost:17620/docs", "Port localhost"),
     ],
 )
 def test_links_images_and_urls(text, expected):

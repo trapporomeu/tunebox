@@ -28,7 +28,7 @@ function invalidateAllServerData() {
 }
 
 export function getDefaultServerUrl(): string {
-  const fallback = 'http://127.0.0.1:17493';
+  const fallback = 'http://127.0.0.1:17620';
 
   if (!import.meta.env.PROD || typeof window === 'undefined') {
     return fallback;
@@ -64,7 +64,7 @@ export function isLoopbackTuneboxServerUrl(url: string): boolean {
   try {
     const parsed = new URL(url);
     return (
-      parsed.port === '17493' &&
+      parsed.port === '17620' &&
       (parsed.hostname === '127.0.0.1' ||
         parsed.hostname === 'localhost' ||
         parsed.hostname === '[::1]' ||

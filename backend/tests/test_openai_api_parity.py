@@ -130,7 +130,7 @@ def app(db_sessions, whisper):
 @pytest.fixture
 def client(app):
     return AsyncOpenAI(
-        base_url="http://127.0.0.1:17493/v1",
+        base_url="http://127.0.0.1:17620/v1",
         api_key="not-used",
         http_client=httpx.AsyncClient(transport=httpx.ASGITransport(app=app)),
     )
@@ -138,7 +138,7 @@ def client(app):
 
 @pytest.fixture
 def raw(app):
-    return TestClient(app, base_url="http://127.0.0.1:17493", raise_server_exceptions=False)
+    return TestClient(app, base_url="http://127.0.0.1:17620", raise_server_exceptions=False)
 
 
 def _wav_bytes(seconds=1.5):
@@ -326,9 +326,9 @@ def test_well_known_document(raw):
     doc = response.json()
     assert doc["name"] == "Tunebox"
     assert doc["schema_version"] == 1
-    assert doc["base_url"] == "http://127.0.0.1:17493"
-    assert doc["openai"]["base_url"] == "http://127.0.0.1:17493/v1"
-    assert doc["mcp"]["url"] == "http://127.0.0.1:17493/mcp"
+    assert doc["base_url"] == "http://127.0.0.1:17620"
+    assert doc["openai"]["base_url"] == "http://127.0.0.1:17620/v1"
+    assert doc["mcp"]["url"] == "http://127.0.0.1:17620/mcp"
     assert doc["auth"]["mode"] == "none"
     paths = {(e["method"], e["path"]) for e in doc["openai"]["endpoints"]}
     assert {("POST", "/v1/audio/speech"), ("POST", "/v1/audio/transcriptions"), ("GET", "/v1/audio/voices")} <= paths

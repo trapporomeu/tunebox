@@ -29,7 +29,7 @@ coming out of your machine.
 
 ```
 claude mcp add --transport http tunebox \
-  http://127.0.0.1:17493/mcp \
+  http://127.0.0.1:17620/mcp \
   --header "X-Tunebox-Client-Id: claude-code"
 ```
 
@@ -41,7 +41,7 @@ Drop this into the client's MCP config (usually `.mcp.json` or a Settings UI):
 {
   "mcpServers": {
     "tunebox": {
-      "url": "http://127.0.0.1:17493/mcp",
+      "url": "http://127.0.0.1:17620/mcp",
       "headers": { "X-Tunebox-Client-Id": "cursor" }
     }
   }
@@ -314,7 +314,7 @@ hear two pills at once.
 don't speak MCP — shell scripts, ACP, A2A, GitHub Actions, whatever.
 
 ```bash
-curl -X POST http://127.0.0.1:17493/speak \
+curl -X POST http://127.0.0.1:17620/speak \
   -H 'Content-Type: application/json' \
   -H 'X-Tunebox-Client-Id: ci' \
   -d '{"text":"Build complete.","profile":"Morgan"}'
@@ -337,7 +337,7 @@ ignored.
 ```python
 from openai import OpenAI
 
-client = OpenAI(base_url="http://127.0.0.1:17493/v1", api_key="tunebox")
+client = OpenAI(base_url="http://127.0.0.1:17620/v1", api_key="tunebox")
 
 audio = client.audio.speech.create(
     model="tts-1",          # or a Tunebox engine: "qwen", "chatterbox", "kokoro"...
@@ -349,7 +349,7 @@ audio.write_to_file("build.mp3")
 ```
 
 ```bash
-curl -X POST http://127.0.0.1:17493/v1/audio/speech \
+curl -X POST http://127.0.0.1:17620/v1/audio/speech \
   -H 'Content-Type: application/json' \
   -d '{"model":"tts-1","voice":"Morgan","input":"Build complete."}' \
   --output build.wav
@@ -395,7 +395,7 @@ print(result.text)
 ```
 
 ```bash
-curl http://127.0.0.1:17493/v1/audio/transcriptions \
+curl http://127.0.0.1:17620/v1/audio/transcriptions \
   -F file=@note.m4a -F model=whisper-1 -F response_format=srt
 ```
 
@@ -417,10 +417,10 @@ server, so an agent can configure itself without probing routes:
   "schema_version": 1,
   "name": "Tunebox",
   "version": "0.8.0",
-  "base_url": "http://127.0.0.1:17493",
+  "base_url": "http://127.0.0.1:17620",
   "auth": { "mode": "none", "description": "..." },
-  "openai": { "base_url": "http://127.0.0.1:17493/v1", "endpoints": [...], "error_format": "openai" },
-  "mcp": { "url": "http://127.0.0.1:17493/mcp", "transport": "streamable-http", "stdio_shim": "tunebox-mcp", "client_id_header": "X-Tunebox-Client-Id" },
+  "openai": { "base_url": "http://127.0.0.1:17620/v1", "endpoints": [...], "error_format": "openai" },
+  "mcp": { "url": "http://127.0.0.1:17620/mcp", "transport": "streamable-http", "stdio_shim": "tunebox-mcp", "client_id_header": "X-Tunebox-Client-Id" },
   "speech": { "models": [...], "response_formats": ["pcm", "wav", "mp3", ...], "voice_id_formats": [...] },
   "transcription": { "models": [...], "response_formats": ["json", "text", "srt", "vtt", "verbose_json"], "input_formats": [...], "timestamps": false }
 }
@@ -458,7 +458,7 @@ Use the MCP Inspector to poke tools directly without plumbing through an
 agent:
 
 ```
-npx @modelcontextprotocol/inspector http://127.0.0.1:17493/mcp
+npx @modelcontextprotocol/inspector http://127.0.0.1:17620/mcp
 ```
 
 Start with `tunebox_list_profiles` to confirm wiring, then

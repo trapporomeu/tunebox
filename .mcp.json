@@ -2,7 +2,7 @@
   "mcpServers": {
     "tunebox": {
       "type": "http",
-      "url": "http://127.0.0.1:17493/mcp",
+      "url": "http://127.0.0.1:17620/mcp",
       "headers": {
         "X-Tunebox-Client-Id": "claude-code"
       }

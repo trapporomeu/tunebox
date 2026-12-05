@@ -122,7 +122,7 @@ pub fn show_dictate_window(app: &tauri::AppHandle) {
 }
 
 const LEGACY_PORT: u16 = 8000;
-pub(crate) const SERVER_PORT: u16 = 17493;
+pub(crate) const SERVER_PORT: u16 = 17620;
 
 /// Find a tunebox-server process listening on a given port (Windows only).
 ///
@@ -2038,7 +2038,7 @@ mod tests {
             "http://tauri.localhost",
             "https://tauri.localhost/index.html",
             "http://localhost:5173",
-            "http://127.0.0.1:17493/",
+            "http://127.0.0.1:17620/",
         ] {
             assert!(is_trusted_app_origin(uri), "{uri}");
         }

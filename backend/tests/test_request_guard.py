@@ -53,7 +53,7 @@ def _clean_env(monkeypatch):
     monkeypatch.delenv("TUNEBOX_CORS_ORIGINS", raising=False)
 
 
-def _client(base_url: str = "http://127.0.0.1:17493") -> TestClient:
+def _client(base_url: str = "http://127.0.0.1:17620") -> TestClient:
     return TestClient(_build_app(), base_url=base_url)
 
 
@@ -62,17 +62,17 @@ class TestHost:
         "base_url",
         [
             "http://localhost",
-            "http://localhost:17493",
+            "http://localhost:17620",
             "http://127.0.0.1",
-            "http://127.0.0.1:17493",
+            "http://127.0.0.1:17620",
             "http://[::1]",
-            "http://[::1]:17493",
+            "http://[::1]:17620",
         ],
     )
     def test_loopback_hosts_allowed(self, base_url):
         assert TestClient(_build_app(), base_url=base_url).get("/health").status_code == 200
 
-    @pytest.mark.parametrize("host", ["LOCALHOST:17493", "LocalHost", "[::1]:5173"])
+    @pytest.mark.parametrize("host", ["LOCALHOST:17620", "LocalHost", "[::1]:5173"])
     def test_host_check_is_case_insensitive_and_ignores_port(self, host):
         assert _client().get("/health", headers={"Host": host}).status_code == 200
 
@@ -80,9 +80,9 @@ class TestHost:
         "host",
         [
             "attacker.example",
-            "attacker.example:17493",
+            "attacker.example:17620",
             "localhost.attacker.example",
-            "127.0.0.1.nip.io:17493",
+            "127.0.0.1.nip.io:17620",
             "",
         ],
     )
@@ -94,26 +94,26 @@ class TestHost:
     def test_testserver_default_host_rejected(self):
         assert TestClient(_build_app()).get("/health").status_code == 403
 
-    @pytest.mark.parametrize("host", ["192.168.1.20:17493", "tunebox.lan:17493", "gpu-box"])
+    @pytest.mark.parametrize("host", ["192.168.1.20:17620", "tunebox.lan:17620", "gpu-box"])
     def test_any_host_allowed_on_non_loopback_address(self, host):
-        client = _client("http://192.168.1.20:17493")
+        client = _client("http://192.168.1.20:17620")
         assert client.get("/health", headers={"Host": host}).status_code == 200
 
     def test_ipv4_mapped_loopback_address_is_checked(self):
-        client = _client("http://[::ffff:127.0.0.1]:17493")
+        client = _client("http://[::ffff:127.0.0.1]:17620")
         assert client.get("/health", headers={"Host": "attacker.example"}).status_code == 403
 
     def test_allowed_hosts_extends_loopback_list(self, monkeypatch):
         monkeypatch.setenv("TUNEBOX_ALLOWED_HOSTS", "tunebox.lan, Proxy.Example:443")
         client = _client()
-        assert client.get("/health", headers={"Host": "tunebox.lan:17493"}).status_code == 200
+        assert client.get("/health", headers={"Host": "tunebox.lan:17620"}).status_code == 200
         assert client.get("/health", headers={"Host": "proxy.example"}).status_code == 200
-        assert client.get("/health", headers={"Host": "localhost:17493"}).status_code == 200
+        assert client.get("/health", headers={"Host": "localhost:17620"}).status_code == 200
         assert client.get("/health", headers={"Host": "attacker.example"}).status_code == 403
 
     def test_allowed_hosts_applies_on_every_address(self, monkeypatch):
         monkeypatch.setenv("TUNEBOX_ALLOWED_HOSTS", "tunebox.lan")
-        client = _client("http://192.168.1.20:17493")
+        client = _client("http://192.168.1.20:17620")
         assert client.get("/health", headers={"Host": "tunebox.lan"}).status_code == 200
         assert client.get("/health", headers={"Host": "attacker.example"}).status_code == 403
 
@@ -134,8 +134,8 @@ class TestOrigin:
         [
             "http://evil.com",
             "http://localhost:9999",
-            "https://localhost:17493",
-            "http://127.0.0.1:17493.evil.com",
+            "https://localhost:17620",
+            "http://127.0.0.1:17620.evil.com",
             "null",
         ],
     )
@@ -153,12 +153,12 @@ class TestOrigin:
         assert response.status_code == 200
 
     def test_same_origin_allowed_on_lan(self):
-        client = _client("http://192.168.1.20:17493")
-        response = client.post("/generate", json={}, headers={"Origin": "http://192.168.1.20:17493"})
+        client = _client("http://192.168.1.20:17620")
+        response = client.post("/generate", json={}, headers={"Origin": "http://192.168.1.20:17620"})
         assert response.status_code == 200
 
     def test_lan_still_rejects_foreign_origin(self):
-        client = _client("http://192.168.1.20:17493")
+        client = _client("http://192.168.1.20:17620")
         response = client.post("/generate", json={}, headers={"Origin": "http://evil.com"})
         assert response.status_code == 403
 
@@ -214,7 +214,7 @@ class TestNosniff:
         assert _client().get("/stream").text == "data: one\n\ndata: two\n\n"
 
 
-WS_URL = "ws://127.0.0.1:17493/ws"
+WS_URL = "ws://127.0.0.1:17620/ws"
 
 
 class TestWebSocket:
@@ -249,7 +249,7 @@ class TestMcp:
             },
         }
         headers = {"Accept": "application/json, text/event-stream"}
-        with TestClient(app, base_url="http://127.0.0.1:17493") as client:
+        with TestClient(app, base_url="http://127.0.0.1:17620") as client:
             response = client.post("/mcp/", json=initialize, headers=headers)
             assert response.status_code == 200
             assert "serverInfo" in response.text

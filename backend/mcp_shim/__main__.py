@@ -5,7 +5,7 @@ JSON-RPC message to ``http://127.0.0.1:<port>/mcp/``, and stream the
 server's response back. The Tunebox server does all the real work.
 
 Environment variables:
-  TUNEBOX_PORT       Tunebox server port (default 17493).
+  TUNEBOX_PORT       Tunebox server port (default 17620).
   TUNEBOX_HOST       Host (default 127.0.0.1).
   TUNEBOX_CLIENT_ID  Forwarded as X-Tunebox-Client-Id on every request.
 
@@ -30,7 +30,7 @@ import httpx
 CLIENT_ID_HEADER = "X-Tunebox-Client-Id"
 SESSION_HEADER = "mcp-session-id"
 HEALTH_TIMEOUT_S = 30.0
-DEFAULT_PORT = 17493
+DEFAULT_PORT = 17620
 RECONNECT_TIMEOUT_S = 10.0
 INITIALIZED_NOTIFICATION = '{"jsonrpc":"2.0","method":"notifications/initialized"}'
 # Raised before the request reached the server, so it is safe to resend.

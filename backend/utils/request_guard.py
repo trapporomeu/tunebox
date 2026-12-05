@@ -33,8 +33,8 @@ logger = logging.getLogger(__name__)
 DEFAULT_CORS_ORIGINS = [
     "http://localhost:5173",  # Vite dev server
     "http://127.0.0.1:5173",
-    "http://localhost:17493",
-    "http://127.0.0.1:17493",
+    "http://localhost:17620",
+    "http://127.0.0.1:17620",
     "tauri://localhost",  # Tauri webview (macOS)
     "https://tauri.localhost",  # Tauri webview (Windows/Linux)
     "http://tauri.localhost",  # Tauri webview (Windows, some builds)
@@ -53,7 +53,7 @@ def get_cors_origins() -> list[str]:
 
 
 def _hostname(host: str) -> str:
-    """Strip the port from a Host header value (``[::1]:17493`` -> ``[::1]``)."""
+    """Strip the port from a Host header value (``[::1]:17620`` -> ``[::1]``)."""
     host = host.strip().lower()
     if host.startswith("["):
         end = host.find("]")

@@ -15,7 +15,7 @@ Preferred — direct HTTP:
 {
   "mcpServers": {
     "tunebox": {
-      "url": "http://127.0.0.1:17493/mcp",
+      "url": "http://127.0.0.1:17620/mcp",
       "headers": { "X-Tunebox-Client-Id": "claude-code" }
     }
   }
@@ -40,7 +40,7 @@ Claude Code one-liner:
 
 ```
 claude mcp add --transport http tunebox \
-  http://127.0.0.1:17493/mcp \
+  http://127.0.0.1:17620/mcp \
   --header "X-Tunebox-Client-Id: claude-code"
 ```
 
@@ -79,7 +79,7 @@ Settings → MCP.
 ## Debug with MCP Inspector
 
 ```
-npx @modelcontextprotocol/inspector http://127.0.0.1:17493/mcp
+npx @modelcontextprotocol/inspector http://127.0.0.1:17620/mcp
 ```
 
 Point it at the URL, hit "List tools," call `tunebox_list_profiles`
@@ -91,7 +91,7 @@ first to confirm wiring, then `tunebox_speak` for end-to-end.
 don't speak MCP (shell scripts, ACP, A2A):
 
 ```
-curl -X POST http://127.0.0.1:17493/speak \
+curl -X POST http://127.0.0.1:17620/speak \
   -H 'Content-Type: application/json' \
   -H 'X-Tunebox-Client-Id: claude-code' \
   -d '{"text":"Build complete.","profile":"Morgan"}'

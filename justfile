@@ -215,11 +215,11 @@ dev: _ensure-venv _ensure-sidecar
     set -euo pipefail
 
     backend_pid=""
-    if curl -sf http://127.0.0.1:17493/health > /dev/null 2>&1; then
-        echo "Backend already running on http://localhost:17493"
+    if curl -sf http://127.0.0.1:17620/health > /dev/null 2>&1; then
+        echo "Backend already running on http://localhost:17620"
     else
-        echo "Starting backend on http://localhost:17493 ..."
-        {{ venv_bin }}/uvicorn backend.main:app --reload --port 17493 &
+        echo "Starting backend on http://localhost:17620 ..."
+        {{ venv_bin }}/uvicorn backend.main:app --reload --port 17620 &
         backend_pid=$!
         sleep 2
     fi
@@ -232,9 +232,9 @@ dev: _ensure-venv _ensure-sidecar
 [windows]
 dev: _ensure-venv _ensure-sidecar
     $backendJob = $null; \
-    try { $null = Invoke-WebRequest -Uri "http://127.0.0.1:17493/health" -UseBasicParsing -TimeoutSec 2 -ErrorAction Stop; Write-Host "Backend already running on http://localhost:17493" } catch { \
-        Write-Host "Starting backend on http://localhost:17493 ..."; \
-        $backendJob = Start-Process -PassThru -NoNewWindow -FilePath "{{ python }}" -ArgumentList "-m","uvicorn","backend.main:app","--reload","--port","17493"; \
+    try { $null = Invoke-WebRequest -Uri "http://127.0.0.1:17620/health" -UseBasicParsing -TimeoutSec 2 -ErrorAction Stop; Write-Host "Backend already running on http://localhost:17620" } catch { \
+        Write-Host "Starting backend on http://localhost:17620 ..."; \
+        $backendJob = Start-Process -PassThru -NoNewWindow -FilePath "{{ python }}" -ArgumentList "-m","uvicorn","backend.main:app","--reload","--port","17620"; \
         Start-Sleep -Seconds 2; \
     }; \
     Write-Host "Starting Tauri desktop app..."; \
@@ -243,11 +243,11 @@ dev: _ensure-venv _ensure-sidecar
 # Start backend only
 [unix]
 dev-backend: _ensure-venv
-    {{ venv_bin }}/uvicorn backend.main:app --reload --port 17493
+    {{ venv_bin }}/uvicorn backend.main:app --reload --port 17620
 
 [windows]
 dev-backend: _ensure-venv
-    & "{{ python }}" -m uvicorn backend.main:app --reload --port 17493
+    & "{{ python }}" -m uvicorn backend.main:app --reload --port 17620
 
 # Start Tauri desktop app only (backend must be running separately)
 [unix]
@@ -265,11 +265,11 @@ dev-web: _ensure-venv
     set -euo pipefail
 
     backend_pid=""
-    if curl -sf http://127.0.0.1:17493/health > /dev/null 2>&1; then
-        echo "Backend already running on http://localhost:17493"
+    if curl -sf http://127.0.0.1:17620/health > /dev/null 2>&1; then
+        echo "Backend already running on http://localhost:17620"
     else
-        echo "Starting backend on http://localhost:17493 ..."
-        {{ venv_bin }}/uvicorn backend.main:app --reload --port 17493 &
+        echo "Starting backend on http://localhost:17620 ..."
+        {{ venv_bin }}/uvicorn backend.main:app --reload --port 17620 &
         backend_pid=$!
         sleep 2
     fi
@@ -281,9 +281,9 @@ dev-web: _ensure-venv
 [windows]
 dev-web: _ensure-venv
     $backendJob = $null; \
-    try { $null = Invoke-WebRequest -Uri "http://127.0.0.1:17493/health" -UseBasicParsing -TimeoutSec 2 -ErrorAction Stop; Write-Host "Backend already running on http://localhost:17493" } catch { \
-        Write-Host "Starting backend on http://localhost:17493 ..."; \
-        $backendJob = Start-Process -PassThru -NoNewWindow -FilePath "{{ python }}" -ArgumentList "-m","uvicorn","backend.main:app","--reload","--port","17493"; \
+    try { $null = Invoke-WebRequest -Uri "http://127.0.0.1:17620/health" -UseBasicParsing -TimeoutSec 2 -ErrorAction Stop; Write-Host "Backend already running on http://localhost:17620" } catch { \
+        Write-Host "Starting backend on http://localhost:17620 ..."; \
+        $backendJob = Start-Process -PassThru -NoNewWindow -FilePath "{{ python }}" -ArgumentList "-m","uvicorn","backend.main:app","--reload","--port","17620"; \
         Start-Sleep -Seconds 2; \
     }; \
     Write-Host "Starting web app..."; \
@@ -475,11 +475,11 @@ generate-api:
 # Open API docs in browser
 [unix]
 docs:
-    open http://localhost:17493/docs 2>/dev/null || xdg-open http://localhost:17493/docs
+    open http://localhost:17620/docs 2>/dev/null || xdg-open http://localhost:17620/docs
 
 [windows]
 docs:
-    Start-Process "http://localhost:17493/docs"
+    Start-Process "http://localhost:17620/docs"
 
 # Tail backend logs
 [unix]

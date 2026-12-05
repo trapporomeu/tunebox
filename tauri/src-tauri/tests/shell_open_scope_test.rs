@@ -14,7 +14,7 @@ fn allows_web_and_mail_links() {
     let scope = open_scope();
     for url in [
         "https://github.com/trapporomeu/tunebox",
-        "http://localhost:17493/docs",
+        "http://localhost:17620/docs",
         "mailto:hello@example.com",
     ] {
         assert!(scope.is_match(url), "{url} should be allowed");

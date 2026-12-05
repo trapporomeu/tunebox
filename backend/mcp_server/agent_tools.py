@@ -28,7 +28,7 @@ logger = logging.getLogger(__name__)
 
 MAX_CLONE_AUDIO_BYTES = 50 * 1024 * 1024  # same cap as POST /profiles/{id}/samples
 HISTORY_RESOURCE_LIMIT = 20
-DEFAULT_BASE_URL = "http://127.0.0.1:17493"
+DEFAULT_BASE_URL = "http://127.0.0.1:17620"
 
 
 def tool_error(

@@ -239,8 +239,8 @@ async def test_health_reports_per_capability_readiness(mcp, sessions, stub_statu
 async def test_capabilities_matches_well_known_document(mcp):
     data = (await _call(mcp, "tunebox_capabilities")).data
     assert data["name"] == "Tunebox"
-    assert data["mcp"]["url"] == "http://127.0.0.1:17493/mcp"
-    assert data["openai"]["base_url"] == "http://127.0.0.1:17493/v1"
+    assert data["mcp"]["url"] == "http://127.0.0.1:17620/mcp"
+    assert data["openai"]["base_url"] == "http://127.0.0.1:17620/v1"
 
 
 # ─── tunebox_describe_voice / tunebox_design_voice ──────────────────────

@@ -240,26 +240,26 @@ Tunebox exposes a REST API for integrating voice I/O into your own apps and agen
 
 ```bash
 # Generate speech
-curl -X POST http://127.0.0.1:17493/generate \
+curl -X POST http://127.0.0.1:17620/generate \
   -H "Content-Type: application/json" \
   -d '{"text": "Hello world", "profile_id": "abc123", "language": "en"}'
 
 # Agent voice output — any app or script can speak in a cloned voice
-curl -X POST http://127.0.0.1:17493/speak \
+curl -X POST http://127.0.0.1:17620/speak \
   -H "Content-Type: application/json" \
   -H "X-Tunebox-Client-Id: my-script" \
   -d '{"text": "Deploy complete.", "profile": "Morgan"}'
 
 # Transcribe an audio file
-curl -X POST http://127.0.0.1:17493/transcribe \
+curl -X POST http://127.0.0.1:17620/transcribe \
   -F "file=@recording.wav" \
   -F "model=turbo"
 
 # List voice profiles
-curl http://127.0.0.1:17493/profiles
+curl http://127.0.0.1:17620/profiles
 
-# OpenAI-compatible text-to-speech (any OpenAI TTS client works with base URL http://127.0.0.1:17493/v1)
-curl -X POST http://127.0.0.1:17493/v1/audio/speech \
+# OpenAI-compatible text-to-speech (any OpenAI TTS client works with base URL http://127.0.0.1:17620/v1)
+curl -X POST http://127.0.0.1:17620/v1/audio/speech \
   -H "Content-Type: application/json" \
   -d '{"model": "tts-1", "voice": "Morgan", "input": "Hello world"}' \
   --output hello.wav
@@ -275,7 +275,7 @@ Tunebox ships a built-in **Model Context Protocol** server so any MCP-aware agen
 
 ```
 claude mcp add --transport http tunebox \
-  http://127.0.0.1:17493/mcp \
+  http://127.0.0.1:17620/mcp \
   --header "X-Tunebox-Client-Id: claude-code"
 ```
 
@@ -285,7 +285,7 @@ claude mcp add --transport http tunebox \
 {
   "mcpServers": {
     "tunebox": {
-      "url": "http://127.0.0.1:17493/mcp",
+      "url": "http://127.0.0.1:17620/mcp",
       "headers": { "X-Tunebox-Client-Id": "cursor" }
     }
   }
@@ -318,7 +318,7 @@ await tunebox_speak({
 
 **Use cases:** agent dev loops (voice in, voice out), game dialogue, podcast production, accessibility tools, voice assistants, content automation.
 
-Full API documentation available at `http://127.0.0.1:17493/docs`.
+Full API documentation available at `http://127.0.0.1:17620/docs`.
 
 ---
 

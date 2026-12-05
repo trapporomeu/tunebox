@@ -21,7 +21,7 @@ from starlette.testclient import TestClient
 
 from backend.utils.request_guard import configure_request_security
 
-BASE_URL = "http://localhost:17493"
+BASE_URL = "http://localhost:17620"
 
 
 def _build_app(env_origins: str = "") -> FastAPI:
@@ -71,8 +71,8 @@ class TestCORSDefaultOrigins:
     @pytest.mark.parametrize("origin", [
         "http://localhost:5173",
         "http://127.0.0.1:5173",
-        "http://localhost:17493",
-        "http://127.0.0.1:17493",
+        "http://localhost:17620",
+        "http://127.0.0.1:17620",
         "tauri://localhost",
         "https://tauri.localhost",
     ])

@@ -393,7 +393,7 @@ async def test_sdk_reaches_guarded_app_over_loopback(app):
     configure_request_security(app)
     transport = httpx.ASGITransport(app=app)
     sdk = AsyncOpenAI(
-        base_url="http://127.0.0.1:17493/v1",
+        base_url="http://127.0.0.1:17620/v1",
         api_key="not-used",
         http_client=httpx.AsyncClient(transport=transport),
     )
@@ -403,7 +403,7 @@ async def test_sdk_reaches_guarded_app_over_loopback(app):
     assert response.response.headers["content-type"] == "audio/wav"
     assert response.response.headers["x-content-type-options"] == "nosniff"
 
-    async with httpx.AsyncClient(transport=transport, base_url="http://127.0.0.1:17493") as raw:
+    async with httpx.AsyncClient(transport=transport, base_url="http://127.0.0.1:17620") as raw:
         rejected = await raw.post(
             "/v1/audio/speech",
             json={"model": "tts-1", "voice": "Morgan", "input": "Hi"},
