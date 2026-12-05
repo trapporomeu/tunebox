@@ -2,7 +2,7 @@
 CUDA backend download, assembly, and verification.
 
 Downloads two archives from GitHub Releases:
-  1. Server core (tonebox-server-cuda.tar.gz) — the exe + non-NVIDIA deps,
+  1. Server core (tunebox-server-cuda.tar.gz) — the exe + non-NVIDIA deps,
      versioned with the app.
   2. CUDA libs (cuda-libs-{version}.tar.gz) — NVIDIA runtime libraries,
      versioned independently (only redownloaded on CUDA toolkit bump).
@@ -67,8 +67,8 @@ def get_cuda_dir() -> Path:
 def get_cuda_exe_name() -> str:
     """Platform-specific CUDA executable filename."""
     if sys.platform == "win32":
-        return "tonebox-server-cuda.exe"
-    return "tonebox-server-cuda"
+        return "tunebox-server-cuda.exe"
+    return "tunebox-server-cuda"
 
 
 def is_cuda_download_supported() -> bool:
@@ -121,7 +121,7 @@ def is_cuda_active() -> bool:
 
     The CUDA binary sets this env var on startup (see server.py).
     """
-    return os.environ.get("TONEBOX_BACKEND_VARIANT") == "cuda"
+    return os.environ.get("TUNEBOX_BACKEND_VARIANT") == "cuda"
 
 
 def get_cuda_status() -> dict:
@@ -322,7 +322,7 @@ async def _download_cuda_binary_locked(version: Optional[str] = None):
 
     base_url = f"{GITHUB_RELEASES_URL}/{version}"
     plat = server_asset_platform()
-    server_archive = f"tonebox-server-cuda-{plat}.tar.gz"
+    server_archive = f"tunebox-server-cuda-{plat}.tar.gz"
     libs_archive = f"cuda-libs-{plat}-{CUDA_LIBS_VERSION}.tar.gz"
 
     try:
@@ -402,9 +402,9 @@ def get_cuda_binary_version() -> Optional[str]:
             timeout=30,
             cwd=str(cuda_path.parent),  # Run from the onedir directory
         )
-        # Output format: "tonebox-server 0.3.0"
+        # Output format: "tunebox-server 0.3.0"
         for line in result.stdout.strip().splitlines():
-            if "tonebox-server" in line:
+            if "tunebox-server" in line:
                 return line.split()[-1]
     except Exception as e:
         logger.warning(f"Could not get CUDA binary version: {e}")

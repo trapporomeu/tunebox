@@ -3,7 +3,7 @@ Package the PyInstaller --onedir ROCm build into two archives.
 
 Takes the PyInstaller --onedir output directory and splits it into
 (names carry a platform token, e.g. linux-x86_64, via --platform):
-  1. tonebox-server-rocm-{platform}.tar.gz  — server core (exe + non-AMD deps)
+  1. tunebox-server-rocm-{platform}.tar.gz  — server core (exe + non-AMD deps)
   2. rocm-libs-{platform}-{version}.tar.gz   — AMD/ROCm runtime libraries only
   3. rocm-libs.json                          — version manifest for the ROCm libs
 
@@ -16,9 +16,9 @@ every app update while the much larger ROCm runtime stays cached until the
 toolkit version bumps.
 
 Usage:
-    python scripts/package_rocm.py backend/dist/tonebox-server-rocm/
-    python scripts/package_rocm.py backend/dist/tonebox-server-rocm/ --output release-assets/
-    python scripts/package_rocm.py backend/dist/tonebox-server-rocm/ --rocm-libs-version rocm7.2-v1
+    python scripts/package_rocm.py backend/dist/tunebox-server-rocm/
+    python scripts/package_rocm.py backend/dist/tunebox-server-rocm/ --output release-assets/
+    python scripts/package_rocm.py backend/dist/tunebox-server-rocm/ --rocm-libs-version rocm7.2-v1
 """
 
 import argparse
@@ -169,7 +169,7 @@ def package(
 
     # Create server core archive. Files are stored relative to the archive root
     # (no parent prefix) so extracting to backends/rocm/ lands at the right level.
-    server_name = f"tonebox-server-rocm-{plat}.tar.gz"
+    server_name = f"tunebox-server-rocm-{plat}.tar.gz"
     server_archive = output_dir / server_name
     print(f"\nCreating server core archive: {server_archive.name}")
     with tarfile.open(server_archive, "w:gz") as tar:
@@ -234,7 +234,7 @@ def main():
     parser.add_argument(
         "input",
         type=Path,
-        help="Path to PyInstaller --onedir output directory (e.g. backend/dist/tonebox-server-rocm/)",
+        help="Path to PyInstaller --onedir output directory (e.g. backend/dist/tunebox-server-rocm/)",
     )
     parser.add_argument(
         "--output",

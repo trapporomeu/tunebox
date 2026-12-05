@@ -98,7 +98,7 @@ def test_find_ffmpeg_honours_override_dir(tmp_path, monkeypatch):
     # on PATH wins, which is what made this fail on Windows machines.
     fake = tmp_path / ("ffmpeg.exe" if sys.platform == "win32" else "ffmpeg")
     fake.write_text("#!/bin/sh\n")
-    monkeypatch.setenv("TONEBOX_FFMPEG_DIR", str(tmp_path))
+    monkeypatch.setenv("TUNEBOX_FFMPEG_DIR", str(tmp_path))
     assert ffmpeg_util.find_ffmpeg() == str(fake)
 
 

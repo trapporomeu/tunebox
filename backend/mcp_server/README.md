@@ -1,10 +1,10 @@
-# Tonebox MCP server
+# Tunebox MCP server
 
 Local **Model Context Protocol** server — lets any MCP-aware agent
 (Claude Code, Cursor, Windsurf, VS Code MCP extensions, etc.) speak text
 in your cloned voices, transcribe audio, and browse captures.
 
-The server runs inside the same `uvicorn` process as the rest of Tonebox
+The server runs inside the same `uvicorn` process as the rest of Tunebox
 and is mounted at `/mcp` (Streamable HTTP transport).
 
 ## Install into your agent
@@ -14,23 +14,23 @@ Preferred — direct HTTP:
 ```json
 {
   "mcpServers": {
-    "tonebox": {
+    "tunebox": {
       "url": "http://127.0.0.1:17493/mcp",
-      "headers": { "X-Tonebox-Client-Id": "claude-code" }
+      "headers": { "X-Tunebox-Client-Id": "claude-code" }
     }
   }
 }
 ```
 
 Fallback — stdio shim (when the client doesn't speak HTTP MCP). The
-`tonebox-mcp` binary ships inside the Tonebox.app bundle:
+`tunebox-mcp` binary ships inside the Tunebox.app bundle:
 
 ```json
 {
   "mcpServers": {
-    "tonebox": {
-      "command": "/Applications/Tonebox.app/Contents/MacOS/tonebox-mcp",
-      "env": { "TONEBOX_CLIENT_ID": "claude-code" }
+    "tunebox": {
+      "command": "/Applications/Tunebox.app/Contents/MacOS/tunebox-mcp",
+      "env": { "TUNEBOX_CLIENT_ID": "claude-code" }
     }
   }
 }
@@ -39,30 +39,30 @@ Fallback — stdio shim (when the client doesn't speak HTTP MCP). The
 Claude Code one-liner:
 
 ```
-claude mcp add --transport http tonebox \
+claude mcp add --transport http tunebox \
   http://127.0.0.1:17493/mcp \
-  --header "X-Tonebox-Client-Id: claude-code"
+  --header "X-Tunebox-Client-Id: claude-code"
 ```
 
 ## Tools
 
 | Name | Purpose |
 |---|---|
-| `tonebox_speak`          | Speak text in a voice profile. Returns a generation id you can poll. |
-| `tonebox_transcribe`     | Whisper transcription of a base64 blob or an absolute local path. |
-| `tonebox_list_captures`  | Recent captures (dictation / recording / file) with transcripts. |
-| `tonebox_list_profiles`  | Available voice profiles (cloned + preset). |
-| `tonebox_list_voices`    | Profiles plus built-in preset voices (`kokoro:af_heart`), filterable by engine or kind. |
-| `tonebox_list_languages` | Languages with the TTS engines that speak each, profile and Whisper languages. |
-| `tonebox_health`         | Version, device, per-capability readiness (tts / stt / llm), default voice. |
-| `tonebox_capabilities`   | The `GET /.well-known/tonebox` document. |
-| `tonebox_describe_voice` | Attributes read from a voice description, plus tips. Saves nothing. |
-| `tonebox_design_voice`   | Save a designed voice profile from a description. |
-| `tonebox_clone_voice`    | Save a cloned voice profile from a clip; Whisper fills `ref_text` if omitted. |
-| `tonebox_dub_start`      | Dub a local video or audio file into target languages (consent required; `auto_generate` runs the whole pipeline). |
-| `tonebox_dub_status`     | A dub's stage and progress, per-language takes and issues, readiness problems with a fix, every exported file. Pass an export's `job_id` to follow that job. |
-| `tonebox_dub_get_lines`  | A dub's lines with translation, take and fit state, as JSON or SRT; `only_issues` (JSON) keeps the ones to fix. |
-| `tonebox_dub_export`     | Write the dub as MP4 (video copied), WAV, SRT, VTT or TXT and return the path, or a `job_id` to follow while an MP4/WAV still renders. |
+| `tunebox_speak`          | Speak text in a voice profile. Returns a generation id you can poll. |
+| `tunebox_transcribe`     | Whisper transcription of a base64 blob or an absolute local path. |
+| `tunebox_list_captures`  | Recent captures (dictation / recording / file) with transcripts. |
+| `tunebox_list_profiles`  | Available voice profiles (cloned + preset). |
+| `tunebox_list_voices`    | Profiles plus built-in preset voices (`kokoro:af_heart`), filterable by engine or kind. |
+| `tunebox_list_languages` | Languages with the TTS engines that speak each, profile and Whisper languages. |
+| `tunebox_health`         | Version, device, per-capability readiness (tts / stt / llm), default voice. |
+| `tunebox_capabilities`   | The `GET /.well-known/tunebox` document. |
+| `tunebox_describe_voice` | Attributes read from a voice description, plus tips. Saves nothing. |
+| `tunebox_design_voice`   | Save a designed voice profile from a description. |
+| `tunebox_clone_voice`    | Save a cloned voice profile from a clip; Whisper fills `ref_text` if omitted. |
+| `tunebox_dub_start`      | Dub a local video or audio file into target languages (consent required; `auto_generate` runs the whole pipeline). |
+| `tunebox_dub_status`     | A dub's stage and progress, per-language takes and issues, readiness problems with a fix, every exported file. Pass an export's `job_id` to follow that job. |
+| `tunebox_dub_get_lines`  | A dub's lines with translation, take and fit state, as JSON or SRT; `only_issues` (JSON) keeps the ones to fix. |
+| `tunebox_dub_export`     | Write the dub as MP4 (video copied), WAV, SRT, VTT or TXT and return the path, or a `job_id` to follow while an MP4/WAV still renders. |
 
 Resource: `history://recent`, the last 20 generations as JSON. Errors from
 the tools in `agent_tools.py` and `dub_tools.py` are OpenAI-style `{"error": {...}}` JSON.
@@ -70,7 +70,7 @@ the tools in `agent_tools.py` and `dub_tools.py` are OpenAI-style `{"error": {..
 All tools resolve voice profiles in this precedence:
 
 1. Explicit `profile` arg (name or id — case-insensitive)
-2. Per-client binding keyed by `X-Tonebox-Client-Id`
+2. Per-client binding keyed by `X-Tunebox-Client-Id`
 3. `capture_settings.default_playback_voice_id` (global default)
 
 Bindings are managed via `GET|PUT /mcp/bindings` or in the app under
@@ -82,8 +82,8 @@ Settings → MCP.
 npx @modelcontextprotocol/inspector http://127.0.0.1:17493/mcp
 ```
 
-Point it at the URL, hit "List tools," call `tonebox_list_profiles`
-first to confirm wiring, then `tonebox_speak` for end-to-end.
+Point it at the URL, hit "List tools," call `tunebox_list_profiles`
+first to confirm wiring, then `tunebox_speak` for end-to-end.
 
 ## Non-MCP REST surface
 
@@ -93,7 +93,7 @@ don't speak MCP (shell scripts, ACP, A2A):
 ```
 curl -X POST http://127.0.0.1:17493/speak \
   -H 'Content-Type: application/json' \
-  -H 'X-Tonebox-Client-Id: claude-code' \
+  -H 'X-Tunebox-Client-Id: claude-code' \
   -d '{"text":"Build complete.","profile":"Morgan"}'
 ```
 

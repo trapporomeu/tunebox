@@ -5,7 +5,7 @@ description: "How model downloading, loading, and status tracking works across a
 
 ## Overview
 
-Tonebox manages two categories of models:
+Tunebox manages two categories of models:
 
 **TTS Models** — Eight engines covering zero-shot cloning, preset voices and voice design. Each engine may have one or more size variants.
 
@@ -54,9 +54,9 @@ Models live in the platform HuggingFace cache:
 | macOS | `~/.cache/huggingface/hub/` |
 | Linux | `~/.cache/huggingface/hub/` |
 | Windows | `%USERPROFILE%\.cache\huggingface\hub\` |
-| Docker | `/home/tonebox/.cache/huggingface/hub` (volume-mounted) |
+| Docker | `/home/tunebox/.cache/huggingface/hub` (volume-mounted) |
 
-Set `TONEBOX_MODELS_DIR` to override.
+Set `TUNEBOX_MODELS_DIR` to override.
 
 ## Progress Tracking
 

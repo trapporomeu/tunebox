@@ -139,7 +139,7 @@ def download(url, dest, attempts=4, sha256=None):
     for attempt in range(1, attempts + 1):
         try:
             log(f"downloading {url}")
-            req = urllib.request.Request(url, headers={"User-Agent": "tonebox-fetch-ffmpeg"})
+            req = urllib.request.Request(url, headers={"User-Agent": "tunebox-fetch-ffmpeg"})
             with urllib.request.urlopen(req, timeout=120) as resp, open(tmp, "wb") as out:
                 shutil.copyfileobj(resp, out, 1 << 20)
             if sha256 is not None and sha256_file(tmp) != sha256:
@@ -526,7 +526,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("triple", help="Rust target triple, e.g. x86_64-unknown-linux-gnu")
     parser.add_argument("--dest", type=Path, default=DEFAULT_DEST)
-    parser.add_argument("--cache-dir", type=Path, default=Path.home() / ".cache" / "tonebox-ffmpeg")
+    parser.add_argument("--cache-dir", type=Path, default=Path.home() / ".cache" / "tunebox-ffmpeg")
     parser.add_argument("--method", choices=["auto", "btbn", "source"], default="auto")
     parser.add_argument("--jobs", type=int, default=os.cpu_count() or 2)
     args = parser.parse_args()
@@ -556,7 +556,7 @@ def main():
         ).hexdigest()[:16]
         built_cache = cache_dir / "built" / f"{triple}-{build_key}"
 
-    with tempfile.TemporaryDirectory(prefix="tonebox-ffmpeg-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="tunebox-ffmpeg-") as tmp:
         work = Path(tmp)
         if built_cache and (built_cache / "result.json").exists():
             log(f"using cached build {built_cache}")

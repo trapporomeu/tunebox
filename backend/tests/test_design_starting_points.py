@@ -1,5 +1,5 @@
 """Starting points for designed voices, and the describe route the app uses to
-show what Tonebox reads from a description. Nothing here loads a model."""
+show what Tunebox reads from a description. Nothing here loads a model."""
 
 import itertools
 
@@ -18,7 +18,7 @@ def client():
     app = FastAPI()
     app.include_router(profile_routes.router)
     transport = httpx.ASGITransport(app=app)
-    return httpx.AsyncClient(transport=transport, base_url="http://tonebox.test")
+    return httpx.AsyncClient(transport=transport, base_url="http://tunebox.test")
 
 
 def test_ten_to_fourteen_unique_starting_points():

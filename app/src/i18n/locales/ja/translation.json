@@ -28,7 +28,7 @@
       "needsAttention": "対応が必要な項目があります"
     },
     "serverDown": {
-      "title": "Tonebox エンジンが起動していません。",
+      "title": "Tunebox エンジンが起動していません。",
       "openLogs": "ログを開く"
     },
     "dictate": {
@@ -174,13 +174,13 @@
       },
       "inputMonitoring": {
         "label": "入力監視の権限",
-        "ready": "macOS が Tonebox にグローバルショートカットの検出を許可しています。",
-        "missing": "macOS で Tonebox にグローバルショートカットの検出を許可する必要があります。",
+        "ready": "macOS が Tunebox にグローバルショートカットの検出を許可しています。",
+        "missing": "macOS で Tunebox にグローバルショートカットの検出を許可する必要があります。",
         "openSettings": "設定を開く"
       },
       "accessibility": {
         "label": "アクセシビリティの権限",
-        "ready": "Tonebox が他のアプリに文字起こしを貼り付けできます。",
+        "ready": "Tunebox が他のアプリに文字起こしを貼り付けできます。",
         "missing": "フォーカス中のアプリに文字起こしを貼り付けるために必要です。",
         "openSettings": "設定を開く"
       }
@@ -188,19 +188,19 @@
     "permissions": {
       "accessibility": {
         "title": "自動貼り付けを有効にするためアクセシビリティの権限を付与してください",
-        "body": "他のアプリに文字起こしを貼り付けるには、Tonebox に <path>「システム設定」→「プライバシーとセキュリティ」→「アクセシビリティ」</path> の許可が必要です。許可がなくてもディクテーションはキャプチャタブに保存されます。",
+        "body": "他のアプリに文字起こしを貼り付けるには、Tunebox に <path>「システム設定」→「プライバシーとセキュリティ」→「アクセシビリティ」</path> の許可が必要です。許可がなくてもディクテーションはキャプチャタブに保存されます。",
         "openSettings": "設定を開く",
         "recheck": "有効にしました",
         "rechecking": "確認中…",
-        "stillMissing": "まだ検出されません。macOS では権限を切り替えた後、Tonebox を終了して再起動する必要があります。"
+        "stillMissing": "まだ検出されません。macOS では権限を切り替えた後、Tunebox を終了して再起動する必要があります。"
       },
       "inputMonitoring": {
         "title": "グローバルショートカットを有効にするため入力監視の権限を付与してください",
-        "body": "ディクテーションのコードを検出するには、Tonebox に <path>「システム設定」→「プライバシーとセキュリティ」→「入力監視」</path> の許可が必要です。トグルは有効ですが、許可されるまで macOS がキーイベントをブロックしています。",
+        "body": "ディクテーションのコードを検出するには、Tunebox に <path>「システム設定」→「プライバシーとセキュリティ」→「入力監視」</path> の許可が必要です。トグルは有効ですが、許可されるまで macOS がキーイベントをブロックしています。",
         "openSettings": "設定を開く",
         "recheck": "有効にしました",
         "rechecking": "確認中…",
-        "stillMissing": "まだ検出されません。macOS では権限を切り替えた後、Tonebox を終了して再起動する必要があります。"
+        "stillMissing": "まだ検出されません。macOS では権限を切り替えた後、Tunebox を終了して再起動する必要があります。"
       }
     }
   },
@@ -956,7 +956,7 @@
     "createVoice": "ボイスを作成",
     "import": {
       "invalidTitle": "無効なファイル形式",
-      "invalidDescription": "有効な .tonebox.zip ファイルを選択してください",
+      "invalidDescription": "有効な .tunebox.zip ファイルを選択してください",
       "successTitle": "プロファイルをインポートしました",
       "successDescription": "ボイスプロファイルを正常にインポートしました",
       "failedTitle": "プロファイルのインポートに失敗しました",
@@ -979,7 +979,7 @@
     },
     "language": {
       "label": "言語",
-      "description": "Tonebox の表示言語を選択します。"
+      "description": "Tunebox の表示言語を選択します。"
     },
     "theme": {
       "label": "テーマ",
@@ -1000,7 +1000,7 @@
       },
       "serverUrl": {
         "title": "サーバー URL",
-        "description": "Tonebox バックエンドサーバーのアドレス。",
+        "description": "Tunebox バックエンドサーバーのアドレス。",
         "invalidUrl": "有効な URL を入力してください",
         "updatedTitle": "サーバー URL を更新しました",
         "updatedDescription": "{{url}} に接続しました"
@@ -1055,7 +1055,7 @@
       },
       "api": {
         "title": "API アクセス",
-        "description": "<code>{{url}}</code> の REST API を通じて Tonebox をワークフローに統合できます",
+        "description": "<code>{{url}}</code> の REST API を通じて Tunebox をワークフローに統合できます",
         "viewReference": "API リファレンス全文を表示",
         "endpoints": {
           "generate": "音声を生成",
@@ -1149,7 +1149,7 @@
         },
         "autoPaste": {
           "title": "フォーカス中のテキストフィールドに自動貼り付け",
-          "description": "他のアプリでテキスト入力欄がフォーカスされている場合、直接そこに貼り付けます。Tonebox はクリップボードの内容を一旦保存し、後で復元します。"
+          "description": "他のアプリでテキスト入力欄がフォーカスされている場合、直接そこに貼り付けます。Tunebox はクリップボードの内容を一旦保存し、後で復元します。"
         }
       },
       "transcription": {
@@ -1157,7 +1157,7 @@
         "description": "キャプチャに使う音声認識モデルを選びます。",
         "model": {
           "title": "文字起こしモデル",
-          "description": "Whisper は Tonebox に同梱されており、すべてマシン上で動作します。",
+          "description": "Whisper は Tunebox に同梱されており、すべてマシン上で動作します。",
           "base": "Whisper Base · 74M · {{tail}}",
           "small": "Whisper Small · 244M · {{tail}}",
           "medium": "Whisper Medium · 769M · {{tail}}",
@@ -1248,7 +1248,7 @@
       },
       "storage": {
         "title": "ストレージ",
-        "description": "キャプチャは Tonebox のデータディレクトリに、音声と文字起こしのペアファイルとして保存されます。",
+        "description": "キャプチャは Tunebox のデータディレクトリに、音声と文字起こしのペアファイルとして保存されます。",
         "retention": {
           "title": "保持期間",
           "description": "キャプチャを保持する期間です。音声と文字起こしの両方に適用されます。",
@@ -1265,7 +1265,7 @@
       },
       "sidebar": {
         "aboutTitle": "キャプチャについて",
-        "aboutBody": "マシン上のどこからでもショートカットを押し続けて話すと、Tonebox があなたの声をテキストに変換します。クローンしたどのボイスでも再生でき、任意のアプリに貼り付けたり、コーディングエージェントに渡したりできます。",
+        "aboutBody": "マシン上のどこからでもショートカットを押し続けて話すと、Tunebox があなたの声をテキストに変換します。クローンしたどのボイスでも再生でき、任意のアプリに貼り付けたり、コーディングエージェントに渡したりできます。",
         "differencesTitle": "ここが違います",
         "local": {
           "title": "完全にローカル。",
@@ -1285,14 +1285,14 @@
         },
         "windowsCaveat": {
           "title": "Windows での注意点",
-          "body": "Tonebox 自体や管理者として実行中のアプリにフォーカスがあるあいだは、ショートカットが反応しません。現在対応中です。"
+          "body": "Tunebox 自体や管理者として実行中のアプリにフォーカスがあるあいだは、ショートカットが反応しません。現在対応中です。"
         }
       }
     },
     "mcp": {
       "install": {
         "title": "エージェントにインストール",
-        "description": "アプリが開いている間、Tonebox はローカルで MCP サーバーを公開します。以下のスニペットを、お使いのエージェントの MCP 設定に貼り付けてください。",
+        "description": "アプリが開いている間、Tunebox はローカルで MCP サーバーを公開します。以下のスニペットを、お使いのエージェントの MCP 設定に貼り付けてください。",
         "http": {
           "title": "HTTP(推奨)",
           "description": "HTTP MCP に対応するクライアント向け — Claude Code、Cursor、Windsurf、VS Code。"
@@ -1310,15 +1310,15 @@
       },
       "defaultVoice": {
         "title": "デフォルトボイス",
-        "description": "エージェントが特定のプロファイルを指定せず、クライアントごとのバインディングもない状態で tonebox_speak を呼び出したときに使われます。",
+        "description": "エージェントが特定のプロファイルを指定せず、クライアントごとのバインディングもない状態で tunebox_speak を呼び出したときに使われます。",
         "label": "デフォルトの再生ボイス",
         "labelHint": "キャプチャタブの「ボイスで再生」ドロップダウンと共有 — パッシブ再生用に 1 つのデフォルトボイスを設定します。",
         "none": "(なし)"
       },
       "bindings": {
         "title": "エージェントごとのボイス",
-        "description": "特定のエージェントに特定のボイスを割り当てて、見なくても誰が話しているか分かるようにします。エージェントは X-Tonebox-Client-Id ヘッダー(stdio の場合は TONEBOX_CLIENT_ID 環境変数)で自身を識別します。",
-        "empty": "バインディングはまだありません。下から追加し、対応する <code>X-Tonebox-Client-Id</code> を送信するように MCP クライアントを設定してください。",
+        "description": "特定のエージェントに特定のボイスを割り当てて、見なくても誰が話しているか分かるようにします。エージェントは X-Tunebox-Client-Id ヘッダー(stdio の場合は TUNEBOX_CLIENT_ID 環境変数)で自身を識別します。",
+        "empty": "バインディングはまだありません。下から追加し、対応する <code>X-Tunebox-Client-Id</code> を送信するように MCP クライアントを設定してください。",
         "lastSeen": "最終接続 {{when}}",
         "lastSeenTitle": "最終接続 {{when}}",
         "neverConnected": "未接続",
@@ -1333,7 +1333,7 @@
       },
       "sidebar": {
         "aboutTitle": "MCP について",
-        "aboutBody": "Model Context Protocol を使うと、Claude Code、Cursor、Windsurf などの AI コーディングエージェントから Tonebox のツールを呼び出せます。クローンしたボイスで発話したり、音声を文字起こししたり、キャプチャを参照したりできます。",
+        "aboutBody": "Model Context Protocol を使うと、Claude Code、Cursor、Windsurf などの AI コーディングエージェントから Tunebox のツールを呼び出せます。クローンしたボイスで発話したり、音声を文字起こししたり、キャプチャを参照したりできます。",
         "toolsTitle": "利用可能なツール",
         "tools": {
           "speak": "ボイスプロファイルでテキストを発話します。",
@@ -1394,7 +1394,7 @@
         "switchCpu": "CPU への切り替えに失敗しました",
         "deleteCuda": "CUDA バックエンドの削除に失敗しました"
       },
-      "footer": "Tonebox はシステムで利用可能な最適な GPU を自動で検出し使用します。Apple Silicon Mac では、MLX バックエンドが Metal Performance Shaders(MPS)を介して Neural Engine と GPU 上でネイティブに動作し、追加のセットアップは不要です。Windows および Linux では、オプションの CUDA(NVIDIA)または ROCm(AMD)バックエンドをダウンロードしてハードウェアアクセラレーションによる推論が可能です。Intel XPU、DirectML も PyTorch を通じて利用可能な環境でサポートされます。GPU が検出されない場合、Tonebox は CPU にフォールバックし、すべてのエンジンはそのまま動作しますが速度は低下します。"
+      "footer": "Tunebox はシステムで利用可能な最適な GPU を自動で検出し使用します。Apple Silicon Mac では、MLX バックエンドが Metal Performance Shaders(MPS)を介して Neural Engine と GPU 上でネイティブに動作し、追加のセットアップは不要です。Windows および Linux では、オプションの CUDA(NVIDIA)または ROCm(AMD)バックエンドをダウンロードしてハードウェアアクセラレーションによる推論が可能です。Intel XPU、DirectML も PyTorch を通じて利用可能な環境でサポートされます。GPU が検出されない場合、Tunebox は CPU にフォールバックし、すべてのエンジンはそのまま動作しますが速度は低下します。"
     },
     "logs": {
       "title": "サーバーログ",
@@ -1417,7 +1417,7 @@
       "legal": {
         "open": "Licenses and source offer",
         "title": "Licenses and source offer",
-        "description": "Tonebox's source is MIT. The distributed binaries bundle GPL-3.0 components and are distributed under GPL-3.0.",
+        "description": "Tunebox's source is MIT. The distributed binaries bundle GPL-3.0 components and are distributed under GPL-3.0.",
         "sourceOffer": "Source offer",
         "gpl": "GPL-3.0",
         "thirdParty": "Third-party notices"
@@ -1532,21 +1532,21 @@
     "title": "マイクへのアクセスがブロックされています",
     "blockedError": "マイクへのアクセスがブロックされています。",
     "body": {
-      "windows": "アクセスが拒否されたため、Tonebox はマイクを使用できません。Windows がブロックしている場合は、「プライバシー設定を開く」を選び、「マイクへのアクセス」と「デスクトップ アプリがマイクにアクセスできるようにする」をオンにしてから、「再試行」を選んでください。",
-      "macos": "アクセスが拒否されたため、Tonebox はマイクを使用できません。「プライバシー設定を開く」を選び、「プライバシーとセキュリティ」→「マイク」で Tonebox をオンにしてください。変更は Tonebox を終了して再度開いた後に反映されます。",
-      "linux": "アクセスが拒否されたため、Tonebox はマイクを使用できません。マイクが接続されていること、デスクトップのサウンドまたはプライバシー設定で Tonebox の使用が許可されていることを確認してから、「再試行」を選んでください。",
+      "windows": "アクセスが拒否されたため、Tunebox はマイクを使用できません。Windows がブロックしている場合は、「プライバシー設定を開く」を選び、「マイクへのアクセス」と「デスクトップ アプリがマイクにアクセスできるようにする」をオンにしてから、「再試行」を選んでください。",
+      "macos": "アクセスが拒否されたため、Tunebox はマイクを使用できません。「プライバシー設定を開く」を選び、「プライバシーとセキュリティ」→「マイク」で Tunebox をオンにしてください。変更は Tunebox を終了して再度開いた後に反映されます。",
+      "linux": "アクセスが拒否されたため、Tunebox はマイクを使用できません。マイクが接続されていること、デスクトップのサウンドまたはプライバシー設定で Tunebox の使用が許可されていることを確認してから、「再試行」を選んでください。",
       "browser": "ブラウザがこのページのマイクへのアクセスをブロックしました。アドレスバーの横にあるサイト設定アイコンをクリックしてマイクを許可し、「再試行」を選んでください。"
     },
     "stillBlocked": {
       "default": "マイクへのアクセスはまだブロックされています。上記の設定を確認してから、もう一度お試しください。",
-      "macos": "マイクへのアクセスはまだブロックされています。オンにしたばかりの場合は、Tonebox を終了して再度開いてください。"
+      "macos": "マイクへのアクセスはまだブロックされています。オンにしたばかりの場合は、Tunebox を終了して再度開いてください。"
     },
     "retry": "再試行",
     "retrying": "再試行中…",
     "openSettings": "プライバシー設定を開く"
   },
   "setup": {
-    "title": "Tonebox のセットアップ",
+    "title": "Tunebox のセットアップ",
     "subtitle": "いくつかの簡単なステップで最初のボイスを用意できます。どのステップもスキップできます。",
     "stepOf": "ステップ {{current}}/{{total}}",
     "steps": {
@@ -1559,7 +1559,7 @@
       "skip": "セットアップをスキップ",
       "back": "戻る",
       "continue": "続ける",
-      "finish": "Tonebox を開く",
+      "finish": "Tunebox を開く",
       "recheck": "再チェック",
       "download": "{{size}} をダウンロード",
       "useVoice": "このボイスを使う",
@@ -1570,7 +1570,7 @@
     },
     "check": {
       "title": "このコンピューターをチェックしています",
-      "description": "Tonebox がハードウェアを確認し、このコンピューターで快適に動く音声エンジンを選びます。",
+      "description": "Tunebox がハードウェアを確認し、このコンピューターで快適に動く音声エンジンを選びます。",
       "running": "チェック中…",
       "failed": "チェックを実行できませんでした: {{error}}",
       "probe": {
@@ -1586,7 +1586,7 @@
       "cacheNotWritable": "ここには書き込めません: {{error}}",
       "diskLow": "{{value}} · モデルのダウンロードには容量が少なめです",
       "cpuOnly": "CPU で動作します。1 文あたり数秒かかります。軽量エンジンを選んでおきました。",
-      "selfTestFailed": "GPU のセルフテストに失敗したため、Tonebox は CPU を使用します。{{reason}}",
+      "selfTestFailed": "GPU のセルフテストに失敗したため、Tunebox は CPU を使用します。{{reason}}",
       "selfTestPending": "GPU をテスト中…",
       "networkOk": "{{host}} · {{latency}} ms",
       "networkSlow": "{{host}} · {{latency}} ms、ダウンロードが遅くなる可能性があります",
@@ -1632,7 +1632,7 @@
     "privacy": {
       "title": "音声はこのコンピューターの外に出ません",
       "local": "テキスト、録音、ボイスはすべてこのコンピューター上で処理・保存されます。何もアップロードされません。",
-      "network": "Tonebox がインターネットに接続するのは、選んだモデルのダウンロード時と、デスクトップアプリでのアップデート確認時だけです。",
+      "network": "Tunebox がインターネットに接続するのは、選んだモデルのダウンロード時と、デスクトップアプリでのアップデート確認時だけです。",
       "noAccount": "アカウントの作成は不要で、オフにすべき利用状況のトラッキングもありません。"
     },
     "try": {
@@ -1644,7 +1644,7 @@
       "renderedIn": "{{seconds}} 秒で生成",
       "play": "もう一度再生",
       "failed": "うまくいきませんでした: {{error}}",
-      "noVoice": "スターターボイスがまだありません。戻って選ぶか、Tonebox を開いて後でダウンロードしてください。",
+      "noVoice": "スターターボイスがまだありません。戻って選ぶか、Tunebox を開いて後でダウンロードしてください。",
       "sttTitle": "ディクテーションのチェック",
       "sttAction": "サンプルを再生",
       "sttRunning": "文字起こし中…",
@@ -1685,7 +1685,7 @@
   },
   "shortcuts": {
     "title": "キーボードショートカット",
-    "description": "現在 Tonebox で使えるショートカットです。",
+    "description": "現在 Tunebox で使えるショートカットです。",
     "scopes": {
       "global": "どこでも",
       "generate": "生成",
@@ -1742,7 +1742,7 @@
     },
     "empty": {
       "title": "Dub a video into another language",
-      "description": "Tonebox transcribes it, translates each line, and speaks it in the original voice.",
+      "description": "Tunebox transcribes it, translates each line, and speaks it in the original voice.",
       "drop": "Drop a video or audio file here",
       "browse": "Choose a file",
       "formats": "MP4, MOV, MKV, WebM, M4V, WAV, MP3, M4A, FLAC or OGG"
@@ -1760,7 +1760,7 @@
       "setUp": "Set up",
       "builtin": "Built-in",
       "custom": "Custom",
-      "noFfmpeg": "ffmpeg wasn't found, so video and audio can't be read. Install ffmpeg and restart Tonebox."
+      "noFfmpeg": "ffmpeg wasn't found, so video and audio can't be read. Install ffmpeg and restart Tunebox."
     },
     "import": {
       "title": "New dub",

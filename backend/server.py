@@ -1,5 +1,5 @@
 """
-Entry point for PyInstaller-bundled tonebox server.
+Entry point for PyInstaller-bundled tunebox server.
 
 This module provides an entry point that works with PyInstaller by using
 absolute imports instead of relative imports.
@@ -82,7 +82,7 @@ if getattr(sys, 'frozen', False):
 # version check doesn't block for 30+ seconds loading torch etc.
 if "--version" in sys.argv:
     from backend import __version__
-    print(f"tonebox-server {__version__}")
+    print(f"tunebox-server {__version__}")
     sys.exit(0)
 
 
@@ -90,7 +90,7 @@ def _self_test_runtimes():
     """Check the dubbing runtimes a frozen build must carry; print JSON, exit 0/1.
 
     Imports onnxruntime (MIT) and python_stretch (MIT) and runs the ffmpeg and
-    ffprobe the server would use (TONEBOX_FFMPEG_DIR first). No models load.
+    ffprobe the server would use (TUNEBOX_FFMPEG_DIR first). No models load.
     """
     import json
     import subprocess
@@ -119,7 +119,7 @@ def _self_test_runtimes():
 
         path = find_ffmpeg(name)
         if path is None:
-            raise FileNotFoundError(f"{name} not found (TONEBOX_FFMPEG_DIR={os.environ.get('TONEBOX_FFMPEG_DIR')!r})")
+            raise FileNotFoundError(f"{name} not found (TUNEBOX_FFMPEG_DIR={os.environ.get('TUNEBOX_FFMPEG_DIR')!r})")
         out = subprocess.run([path, "-hide_banner", "-version"], capture_output=True, text=True, timeout=30, check=True)
         info = {"path": path, "version": out.stdout.splitlines()[0]}
         if name == "ffmpeg":
@@ -182,12 +182,12 @@ if "--self-test-runtimes" in sys.argv:
 # Detect backend variant from binary name BEFORE importing backend modules
 # so that env-var guards in app.py (e.g. HSA_OVERRIDE_GFX_VERSION) fire at import time.
 _binary_name = os.path.basename(sys.executable).lower()
-if re.search(r"tonebox-server-rocm(\.exe)?$", _binary_name):
-    os.environ["TONEBOX_BACKEND_VARIANT"] = "rocm"
-elif re.search(r"tonebox-server-cuda(\.exe)?$", _binary_name):
-    os.environ["TONEBOX_BACKEND_VARIANT"] = "cuda"
+if re.search(r"tunebox-server-rocm(\.exe)?$", _binary_name):
+    os.environ["TUNEBOX_BACKEND_VARIANT"] = "rocm"
+elif re.search(r"tunebox-server-cuda(\.exe)?$", _binary_name):
+    os.environ["TUNEBOX_BACKEND_VARIANT"] = "cuda"
 else:
-    os.environ.setdefault("TONEBOX_BACKEND_VARIANT", "cpu")
+    os.environ.setdefault("TUNEBOX_BACKEND_VARIANT", "cpu")
 
 
 import logging
@@ -205,7 +205,7 @@ logger = logging.getLogger(__name__)
 
 # Log startup immediately to confirm binary execution
 logger.info("=" * 60)
-logger.info("tonebox-server starting up...")
+logger.info("tunebox-server starting up...")
 logger.info(f"Python version: {sys.version}")
 logger.info(f"Executable: {sys.executable}")
 logger.info(f"Arguments: {sys.argv}")
@@ -371,7 +371,7 @@ def _start_parent_watchdog(parent_pid, data_dir=None):
 
 if __name__ == "__main__":
     try:
-        parser = argparse.ArgumentParser(description="tonebox backend server")
+        parser = argparse.ArgumentParser(description="tunebox backend server")
         parser.add_argument(
             "--host",
             type=str,
@@ -406,7 +406,7 @@ if __name__ == "__main__":
         if args.parent_pid is not None and args.parent_pid <= 0:
             parser.error("--parent-pid must be a positive integer")
 
-        logger.info(f"Backend variant: {os.environ.get('TONEBOX_BACKEND_VARIANT', 'cpu').upper()}")
+        logger.info(f"Backend variant: {os.environ.get('TUNEBOX_BACKEND_VARIANT', 'cpu').upper()}")
 
         # Register parent watchdog to start after server is fully ready
         if args.parent_pid is not None:

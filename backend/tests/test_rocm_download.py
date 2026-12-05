@@ -40,7 +40,7 @@ def fake_tar_gz():
     buf = BytesIO()
     with tarfile.open(fileobj=buf, mode="w:gz") as tar:
         data = b"fake binary content"
-        info = tarfile.TarInfo(name="tonebox-server-rocm.exe")
+        info = tarfile.TarInfo(name="tunebox-server-rocm.exe")
         info.size = len(data)
         tar.addfile(info, BytesIO(data))
     buf.seek(0)
@@ -140,7 +140,7 @@ async def test_download_rocm_binary_progress_reporting(mock_backends_dir, fake_t
     # rather than whatever server_asset_platform() happens to return on the host.
     plat = "linux-x86_64"
     base = f"{rocm.GITHUB_RELEASES_URL}/v0.2.3"
-    server_name = f"tonebox-server-rocm-{plat}.tar.gz"
+    server_name = f"tunebox-server-rocm-{plat}.tar.gz"
     libs_name = f"rocm-libs-{plat}-{rocm.ROCM_LIBS_VERSION}.tar.gz"
     responses = {
         f"{base}/{server_name}": FakeResponse(
@@ -169,7 +169,7 @@ async def test_download_rocm_binary_progress_reporting(mock_backends_dir, fake_t
 
     # Verify extraction
     rocm_dir = rocm.get_rocm_dir()
-    assert (rocm_dir / "tonebox-server-rocm.exe").exists()
+    assert (rocm_dir / "tunebox-server-rocm.exe").exists()
 
     # Verify manifest written
     manifest_path = rocm.get_rocm_libs_manifest_path()
@@ -192,7 +192,7 @@ async def test_download_rocm_binary_joins_split_libs_archive(mock_backends_dir, 
 
     plat = "linux-x86_64"
     base = f"{rocm.GITHUB_RELEASES_URL}/v0.2.3"
-    server_name = f"tonebox-server-rocm-{plat}.tar.gz"
+    server_name = f"tunebox-server-rocm-{plat}.tar.gz"
     libs_name = f"rocm-libs-{plat}-{rocm.ROCM_LIBS_VERSION}.tar.gz"
     sha = hashlib.sha256(fake_tar_gz).hexdigest()
     cut = len(fake_tar_gz) // 3
@@ -217,7 +217,7 @@ async def test_download_rocm_binary_joins_split_libs_archive(mock_backends_dir, 
     ):
         await rocm.download_rocm_binary(version="v0.2.3")
 
-    assert (rocm.get_rocm_dir() / "tonebox-server-rocm.exe").exists()
+    assert (rocm.get_rocm_dir() / "tunebox-server-rocm.exe").exists()
     assert json.loads(rocm.get_rocm_libs_manifest_path().read_text())["version"] == rocm.ROCM_LIBS_VERSION
     progress = get_progress_manager().get_progress("rocm-backend")
     assert progress["status"] == "complete"
@@ -225,13 +225,13 @@ async def test_download_rocm_binary_joins_split_libs_archive(mock_backends_dir, 
 
 @pytest.mark.asyncio
 async def test_is_rocm_active(mock_backends_dir, monkeypatch):
-    monkeypatch.setenv("TONEBOX_BACKEND_VARIANT", "rocm")
+    monkeypatch.setenv("TUNEBOX_BACKEND_VARIANT", "rocm")
     assert rocm.is_rocm_active() is True
 
-    monkeypatch.setenv("TONEBOX_BACKEND_VARIANT", "cpu")
+    monkeypatch.setenv("TUNEBOX_BACKEND_VARIANT", "cpu")
     assert rocm.is_rocm_active() is False
 
-    monkeypatch.delenv("TONEBOX_BACKEND_VARIANT", raising=False)
+    monkeypatch.delenv("TUNEBOX_BACKEND_VARIANT", raising=False)
     assert rocm.is_rocm_active() is False
 
 

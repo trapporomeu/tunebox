@@ -1,8 +1,8 @@
 <p align="center">
-  <img src=".github/assets/icon-dark.webp" alt="Tonebox" width="120" height="120" />
+  <img src=".github/assets/icon-dark.webp" alt="Tunebox" width="120" height="120" />
 </p>
 
-<h1 align="center">Tonebox</h1>
+<h1 align="center">Tunebox</h1>
 
 <p align="center">
   <strong>A local-first AI voice studio.</strong><br/>
@@ -10,20 +10,20 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/trapporomeu/tonebox/releases/latest">Download</a> •
+  <a href="https://github.com/trapporomeu/tunebox/releases/latest">Download</a> •
   <a href="docs/content/docs">Docs</a> •
   <a href="LICENSE">License</a>
 </p>
 
-> Tonebox started as a fork of the open-source [Voicebox](https://github.com/jamiepine/voicebox) project (MIT) and is developed independently.
+> Tunebox started as a fork of the open-source [Voicebox](https://github.com/jamiepine/voicebox) project (MIT) and is developed independently.
 
 ---
 
-## What is Tonebox?
+## What is Tunebox?
 
-Tonebox is a **local-first AI voice studio** — a free and open-source alternative to **ElevenLabs** and **WisprFlow** in one app. Clone voices from a few seconds of audio, generate speech in 23 languages across 9 TTS engines, dictate into any text field with a global hotkey, and give any MCP-aware AI agent a voice of your choosing.
+Tunebox is a **local-first AI voice studio** — a free and open-source alternative to **ElevenLabs** and **WisprFlow** in one app. Clone voices from a few seconds of audio, generate speech in 23 languages across 9 TTS engines, dictate into any text field with a global hotkey, and give any MCP-aware AI agent a voice of your choosing.
 
-The two cloud incumbents sit on opposite halves of the voice I/O loop — ElevenLabs on output, WisprFlow on input. Tonebox does both, bridges them with a bundled local LLM for refinement and per-profile personas, and runs the whole thing on your machine.
+The two cloud incumbents sit on opposite halves of the voice I/O loop — ElevenLabs on output, WisprFlow on input. Tunebox does both, bridges them with a bundled local LLM for refinement and per-profile personas, and runs the whole thing on your machine.
 
 - **Complete privacy** — models, voice data, and captures never leave your machine
 - **9 TTS engines** — Qwen3-TTS, Qwen CustomVoice, Qwen VoiceDesign, LuxTTS, Chatterbox Multilingual, Chatterbox Turbo, HumeAI TADA, Kokoro, and OmniVoice
@@ -34,7 +34,7 @@ The two cloud incumbents sit on opposite halves of the voice I/O loop — Eleven
 - **Unlimited length** — auto-chunking with crossfade for scripts, articles, and chapters
 - **Stories editor** — multi-track timeline for conversations, podcasts, and narratives
 - **Voice input** — global dictation hotkey with push-to-talk and toggle modes, accessibility-verified auto-paste on macOS, in-app mic on every text field, Whisper-based STT
-- **Agent voice output** — one tool call (`tonebox_speak`) and any MCP-aware agent (Claude Code, Cursor, Cline) speaks to you in a voice you've cloned
+- **Agent voice output** — one tool call (`tunebox_speak`) and any MCP-aware agent (Claude Code, Cursor, Cline) speaks to you in a voice you've cloned
 - **Voice personalities** — attach a free-form persona to any voice profile, then Compose, Rewrite, or Respond via a bundled local LLM — agents can invoke the same modes over MCP
 - **API-first** — REST API plus a built-in MCP server for integrating voice I/O into your own apps and agents
 - **Native performance** — built with Tauri (Rust), not Electron
@@ -46,15 +46,15 @@ The two cloud incumbents sit on opposite halves of the voice I/O loop — Eleven
 
 | Platform              | Download                                               |
 | --------------------- | ------------------------------------------------------ |
-| macOS (Apple Silicon) | [Download DMG](https://github.com/trapporomeu/tonebox/releases/latest) |
-| macOS (Intel)         | [Download DMG](https://github.com/trapporomeu/tonebox/releases/latest) |
-| Windows               | [Download MSI](https://github.com/trapporomeu/tonebox/releases/latest) |
-| Linux (x86_64)        | [AppImage or deb](https://github.com/trapporomeu/tonebox/releases/latest)  |
+| macOS (Apple Silicon) | [Download DMG](https://github.com/trapporomeu/tunebox/releases/latest) |
+| macOS (Intel)         | [Download DMG](https://github.com/trapporomeu/tunebox/releases/latest) |
+| Windows               | [Download MSI](https://github.com/trapporomeu/tunebox/releases/latest) |
+| Linux (x86_64)        | [AppImage or deb](https://github.com/trapporomeu/tunebox/releases/latest)  |
 | Docker                | `docker compose up`                                    |
 
-> **[View all binaries →](https://github.com/trapporomeu/tonebox/releases/latest)**
+> **[View all binaries →](https://github.com/trapporomeu/tunebox/releases/latest)**
 
-> **Linux** — Download `Tonebox_<version>_amd64.AppImage` (any distribution with glibc 2.35 or newer: `chmod +x` it and run it) or `Tonebox_<version>_amd64.deb` (Debian and Ubuntu: `sudo apt install ./Tonebox_<version>_amd64.deb`) from the [latest release](https://github.com/trapporomeu/tonebox/releases/latest). Both update from inside the app; a deb update asks for your password to run `dpkg`. To build from source instead, see [Development](#development).
+> **Linux** — Download `Tunebox_<version>_amd64.AppImage` (any distribution with glibc 2.35 or newer: `chmod +x` it and run it) or `Tunebox_<version>_amd64.deb` (Debian and Ubuntu: `sudo apt install ./Tunebox_<version>_amd64.deb`) from the [latest release](https://github.com/trapporomeu/tunebox/releases/latest). Both update from inside the app; a deb update asks for your password to run `dpkg`. To build from source instead, see [Development](#development).
 
 > **Having trouble?** See the [Troubleshooting Guide](docs/content/docs/overview/troubleshooting.mdx) for common install, generation, model-download, and GPU issues.
 
@@ -155,18 +155,18 @@ Multi-voice timeline editor for conversations, podcasts, and narratives.
 
 ### Global Dictation & Voice Input
 
-The other half of the voice I/O loop. Hold a hotkey anywhere on your system, speak, release — on macOS the transcript pastes straight into the focused text field. Or hit the mic on any Tonebox text input and dictate directly into the app.
+The other half of the voice I/O loop. Hold a hotkey anywhere on your system, speak, release — on macOS the transcript pastes straight into the focused text field. Or hit the mic on any Tunebox text input and dictate directly into the app.
 
 - **Configurable chord bindings** — hold-to-speak and tap-to-toggle chords, each rebindable in the in-app chord picker. Holding push-to-talk and tapping `Space` mid-hold upgrades into a toggle session without a gap in audio
 - **Target-aware paste (macOS)** — accessibility-verified injection into the focused text field, with atomic clipboard save/restore so your clipboard isn't clobbered
 - **First-run permissions UX** — in-app gates walk you through the macOS Accessibility and Input Monitoring grants with deep-links to System Settings
-- **In-app mic button** on every Tonebox text field — generation form, profile descriptions, story titles, anywhere you'd type
+- **In-app mic button** on every Tunebox text field — generation form, profile descriptions, story titles, anywhere you'd type
 - **LLM refinement** — optional cleanup of ums, stutters, and false starts before paste
 - **On-screen pill** — floating overlay surfacing `recording`, `transcribing`, `refining`, and `speaking` states. Same pill agents use when they speak to you, so there's one mental model for both directions of the loop
 
 ### Speech-to-Text
 
-Tonebox runs OpenAI Whisper for transcription — the same model that backs dictation, the Captures tab, and the `/transcribe` API. Running on MLX (Apple Silicon) or PyTorch (CUDA / ROCm / DirectML / CPU) depending on your platform.
+Tunebox runs OpenAI Whisper for transcription — the same model that backs dictation, the Captures tab, and the `/transcribe` API. Running on MLX (Apple Silicon) or PyTorch (CUDA / ROCm / DirectML / CPU) depending on your platform.
 
 | Size                          | Notes                                              |
 | ----------------------------- | -------------------------------------------------- |
@@ -183,7 +183,7 @@ Every dictation, in-app recording, and uploaded audio file lands in the Captures
 - **Edit inline** — tweak the transcript and save on blur
 - **Play as voice profile** — turn any capture into speech with a cloned voice, one click
 - **Promote to voice sample** — use a capture's audio + transcript as a reference sample on any voice profile
-- **Local capture storage** — original audio and transcript stay in your Tonebox data directory, with a folder shortcut in Settings
+- **Local capture storage** — original audio and transcript stay in your Tunebox data directory, with a folder shortcut in Settings
 
 ### Agent Voice Output
 
@@ -191,7 +191,7 @@ Every agent gets a voice. One tool call and any MCP-aware agent can speak to you
 
 ```ts
 // In any MCP-aware agent:
-await tonebox_speak({
+await tunebox_speak({
   text: "Deploy complete.",
   profile: "Morgan",
 });
@@ -202,7 +202,7 @@ Also exposed as `POST /speak` for anything that doesn't speak MCP — ACP, A2A, 
 - **Bidirectional pill** — `recording`, `transcribing`, `refining`, and `speaking` are all states of the same OS-level overlay, so dictation and agent speech share one surface
 - **Per-agent voice binding** — in **Settings → MCP**, pin Claude Code to Morgan and Cursor to Scarlett so you can tell which agent is talking without looking. Each client's `last_seen_at` timestamp confirms the install actually took
 - **Always visible** — no silent background TTS; every agent-initiated speak surfaces the pill with the voice profile name for the full duration
-- **HTTP + stdio transports** — install as a URL in Claude Code / Cursor / Windsurf / VS Code MCP, or point stdio-only clients at the bundled `tonebox-mcp` binary
+- **HTTP + stdio transports** — install as a URL in Claude Code / Cursor / Windsurf / VS Code MCP, or point stdio-only clients at the bundled `tunebox-mcp` binary
 
 ### Voice Personalities
 
@@ -211,7 +211,7 @@ Attach a free-form personality to any voice profile — who this voice is, how t
 - **Compose** — a shuffle button that drops a fresh in-character line into the textarea; edit and speak, or click again for a different take
 - **Speak in character** — a toggle that routes your input text through the personality LLM to be rewritten in their voice before TTS
 
-Agents can reach the same rewrite path over MCP by passing `personality: true` to `tonebox_speak`, turning the tool into a text-in → personality-LLM → TTS pipeline. The same LLM backs dictation's refinement step — one LLM in the app, one model cache, one GPU-memory footprint.
+Agents can reach the same rewrite path over MCP by passing `personality: true` to `tunebox_speak`, turning the tool into a text-in → personality-LLM → TTS pipeline. The same LLM backs dictation's refinement step — one LLM in the app, one model cache, one GPU-memory footprint.
 
 **Local LLM options:** Qwen3 0.6B / 1.7B / 4B, sharing the TTS runtime (MLX on Apple Silicon, PyTorch elsewhere).
 
@@ -220,7 +220,7 @@ Use cases: agent dev loops (dictate a question, hear the answer in a cloned voic
 ### Model Management
 
 - Per-model unload to free GPU memory without deleting downloads
-- Custom models directory via `TONEBOX_MODELS_DIR`
+- Custom models directory via `TUNEBOX_MODELS_DIR`
 - Model folder migration with progress tracking
 - Download cancel/clear UI
 
@@ -240,7 +240,7 @@ Use cases: agent dev loops (dictate a question, hear the answer in a cloned voic
 
 ## API
 
-Tonebox exposes a REST API for integrating voice I/O into your own apps and agents.
+Tunebox exposes a REST API for integrating voice I/O into your own apps and agents.
 
 ```bash
 # Generate speech
@@ -251,7 +251,7 @@ curl -X POST http://127.0.0.1:17493/generate \
 # Agent voice output — any app or script can speak in a cloned voice
 curl -X POST http://127.0.0.1:17493/speak \
   -H "Content-Type: application/json" \
-  -H "X-Tonebox-Client-Id: my-script" \
+  -H "X-Tunebox-Client-Id: my-script" \
   -d '{"text": "Deploy complete.", "profile": "Morgan"}'
 
 # Transcribe an audio file
@@ -273,14 +273,14 @@ curl -X POST http://127.0.0.1:17493/v1/audio/speech \
 
 ### MCP server
 
-Tonebox ships a built-in **Model Context Protocol** server so any MCP-aware agent (Claude Code, Cursor, Windsurf, Cline, VS Code MCP extensions) can speak, transcribe, and browse captures and profiles.
+Tunebox ships a built-in **Model Context Protocol** server so any MCP-aware agent (Claude Code, Cursor, Windsurf, Cline, VS Code MCP extensions) can speak, transcribe, and browse captures and profiles.
 
 **Claude Code one-liner:**
 
 ```
-claude mcp add --transport http tonebox \
+claude mcp add --transport http tunebox \
   http://127.0.0.1:17493/mcp \
-  --header "X-Tonebox-Client-Id: claude-code"
+  --header "X-Tunebox-Client-Id: claude-code"
 ```
 
 **Any HTTP MCP client** (Cursor, Windsurf, VS Code, etc.):
@@ -288,32 +288,32 @@ claude mcp add --transport http tonebox \
 ```json
 {
   "mcpServers": {
-    "tonebox": {
+    "tunebox": {
       "url": "http://127.0.0.1:17493/mcp",
-      "headers": { "X-Tonebox-Client-Id": "cursor" }
+      "headers": { "X-Tunebox-Client-Id": "cursor" }
     }
   }
 }
 ```
 
-**Stdio fallback** for clients that don't speak HTTP MCP — point at the bundled `tonebox-mcp` binary inside the app:
+**Stdio fallback** for clients that don't speak HTTP MCP — point at the bundled `tunebox-mcp` binary inside the app:
 
 ```json
 {
   "mcpServers": {
-    "tonebox": {
-      "command": "/Applications/Tonebox.app/Contents/MacOS/tonebox-mcp",
-      "env": { "TONEBOX_CLIENT_ID": "claude-desktop" }
+    "tunebox": {
+      "command": "/Applications/Tunebox.app/Contents/MacOS/tunebox-mcp",
+      "env": { "TUNEBOX_CLIENT_ID": "claude-desktop" }
     }
   }
 }
 ```
 
-Four tools ship: `tonebox_speak`, `tonebox_transcribe`, `tonebox_list_captures`, `tonebox_list_profiles`. Per-client voice bindings are managed in **Tonebox → Settings → MCP**. See the [full MCP guide](docs/content/docs/overview/mcp-server.mdx) for tool signatures, resolution precedence, the speaking-pill contract, and security notes.
+Four tools ship: `tunebox_speak`, `tunebox_transcribe`, `tunebox_list_captures`, `tunebox_list_profiles`. Per-client voice bindings are managed in **Tunebox → Settings → MCP**. See the [full MCP guide](docs/content/docs/overview/mcp-server.mdx) for tool signatures, resolution precedence, the speaking-pill contract, and security notes.
 
 ```ts
 // In any MCP-aware agent:
-await tonebox_speak({
+await tunebox_speak({
   text: "Tests passing. Ready to merge.",
   profile: "Morgan",      // optional — falls back to the per-client binding
   personality: true,      // optional — rewrites text through the profile's personality LLM first
@@ -358,7 +358,7 @@ Full API documentation available at `http://127.0.0.1:17493/docs`.
 | **Long-form capture**              | Dual-stream recorder (mic + system audio) with summary LLM transform     |
 | **Platform sinks**                 | Apple Notes, Obsidian, and other opt-in integrations                     |
 | **Plugin architecture**            | Extend with custom models, transforms, and sinks                         |
-| **Mobile companion**               | Control Tonebox from your phone                                         |
+| **Mobile companion**               | Control Tunebox from your phone                                         |
 
 For the **full engineering status, open-issue triage, and prioritized work queue**, see [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) — a living document that tracks what's shipped, what's in-flight, candidate TTS engines under evaluation, and why we've accepted or backlogged specific integrations.
 
@@ -371,8 +371,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed setup and contribution guide
 ### Quick Start
 
 ```bash
-git clone https://github.com/trapporomeu/tonebox.git
-cd tonebox
+git clone https://github.com/trapporomeu/tunebox.git
+cd tunebox
 
 just setup   # creates Python venv, installs all deps
 just dev     # starts backend + desktop app
@@ -382,7 +382,7 @@ Install [just](https://github.com/casey/just): `brew install just` or `cargo ins
 
 **Prerequisites:** [Bun](https://bun.sh), [Rust](https://rustup.rs), [Python 3.12](https://python.org), [Tauri Prerequisites](https://v2.tauri.app/start/prerequisites/), and [Xcode](https://developer.apple.com/xcode/) on macOS.
 
-The repo ships a pre-wired `.mcp.json` at the root — running Claude Code inside this checkout picks up the Tonebox MCP tools automatically once the dev app is running.
+The repo ships a pre-wired `.mcp.json` at the root — running Claude Code inside this checkout picks up the Tunebox MCP tools automatically once the dev app is running.
 
 ### Building Locally
 
@@ -400,7 +400,7 @@ The guide is optimized for AI coding agents. An [agent skill](.agents/skills/add
 ### Project Structure
 
 ```
-tonebox/
+tunebox/
 ├── app/              # Shared React frontend
 ├── tauri/            # Desktop app (Tauri + Rust)
 ├── web/              # Web deployment
@@ -427,7 +427,7 @@ Found a security vulnerability? Please report it responsibly. See [SECURITY.md](
 
 ## Model licences
 
-Tonebox's code is MIT, but each model's weights carry their own licence. Where an engine's code and weights are licensed differently, this table lists the weights licence, which is what governs the audio and text you generate. The Models page and the engine picker show the same licence as a badge.
+Tunebox's code is MIT, but each model's weights carry their own licence. Where an engine's code and weights are licensed differently, this table lists the weights licence, which is what governs the audio and text you generate. The Models page and the engine picker show the same licence as a badge.
 
 | Model | Licence | Commercial use | Weights |
 | --- | --- | --- | --- |
@@ -460,4 +460,4 @@ Tonebox's code is MIT, but each model's weights carry their own licence. Where a
 
 ## License
 
-Tonebox's source code is MIT licensed; see [LICENSE](LICENSE). The distributed desktop and server binaries bundle GPL-3.0 components (pedalboard, espeak-ng, phonemizer, pykakasi) and are distributed under GPL-3.0. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), the [GPL-3.0 text](legal/GPL-3.0.txt) and the [source offer](legal/SOURCE_OFFER.md). The exact source of each GPL-3.0 component is attached to every GitHub release.
+Tunebox's source code is MIT licensed; see [LICENSE](LICENSE). The distributed desktop and server binaries bundle GPL-3.0 components (pedalboard, espeak-ng, phonemizer, pykakasi) and are distributed under GPL-3.0. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), the [GPL-3.0 text](legal/GPL-3.0.txt) and the [source offer](legal/SOURCE_OFFER.md). The exact source of each GPL-3.0 component is attached to every GitHub release.

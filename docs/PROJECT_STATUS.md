@@ -1,12 +1,12 @@
-# Tonebox — project status
+# Tunebox — project status
 
-This file tracks the engineering status of Tonebox: what has shipped, what is
+This file tracks the engineering status of Tunebox: what has shipped, what is
 in progress, and what is planned next. Keep it short and update it when you
 pick up or finish a piece of work.
 
 ## Current version
 
-- **0.7.1** — first Tonebox release, based on the Voicebox 0.7.1 codebase
+- **0.7.1** — first Tunebox release, based on the Voicebox 0.7.1 codebase
   (MIT). Renamed, re-pointed to this repository, and made independent of the
   original project's servers, releases and crates.
 

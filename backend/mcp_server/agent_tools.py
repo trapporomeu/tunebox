@@ -65,7 +65,7 @@ def _check_name(name: str, db) -> str:
         raise tool_error("`name` must be 1 to 100 characters.", code="invalid_name", param="name")
     if db.query(VoiceProfile).filter_by(name=name).first() is not None:
         raise tool_error(
-            f"A voice named '{name}' already exists. Pick another name; tonebox_list_voices lists the taken ones.",
+            f"A voice named '{name}' already exists. Pick another name; tunebox_list_voices lists the taken ones.",
             code="name_taken",
             param="name",
         )
@@ -96,9 +96,9 @@ async def _readiness() -> dict[str, Any]:
             groups["tts"].append(status)
 
     hints = {
-        "tts": "Download a TTS model in Tonebox → Models, or POST /models/download.",
-        "stt": 'Download a Whisper model in Tonebox → Models, or POST /models/download {"model_name": "whisper-turbo"}.',
-        "llm": "Only needed for personality rewrites and dictation cleanup. Download one in Tonebox → Models.",
+        "tts": "Download a TTS model in Tunebox → Models, or POST /models/download.",
+        "stt": 'Download a Whisper model in Tunebox → Models, or POST /models/download {"model_name": "whisper-turbo"}.',
+        "llm": "Only needed for personality rewrites and dictation cleanup. Download one in Tunebox → Models.",
     }
     readiness = {}
     for capability, models in groups.items():
@@ -170,16 +170,16 @@ def register_agent_tools(mcp: FastMCP) -> None:
     """Attach the voice-discovery, voice-creation and health tools and the history resource."""
 
     @mcp.tool(
-        name="tonebox_list_voices",
+        name="tunebox_list_voices",
         description=(
             "List saved voice profiles (cloned, designed, preset) and the built-in preset voices of the "
-            "Kokoro and Qwen CustomVoice engines. Entries with source 'profile' work as tonebox_speak(profile=...). "
+            "Kokoro and Qwen CustomVoice engines. Entries with source 'profile' work as tunebox_speak(profile=...). "
             "Built-in entries (source 'engine', ids like 'kokoro:af_heart') work only as `voice` in "
-            "POST /v1/audio/speech; to speak one with tonebox_speak, save it as a preset profile in "
-            "Tonebox first. Filter by `engine` or `kind`."
+            "POST /v1/audio/speech; to speak one with tunebox_speak, save it as a preset profile in "
+            "Tunebox first. Filter by `engine` or `kind`."
         ),
     )
-    async def tonebox_list_voices(
+    async def tunebox_list_voices(
         engine: str | None = None,
         kind: Literal["cloned", "designed", "preset"] | None = None,
     ) -> dict[str, Any]:
@@ -202,13 +202,13 @@ def register_agent_tools(mcp: FastMCP) -> None:
         return {"voices": voices, "total": len(voices)}
 
     @mcp.tool(
-        name="tonebox_list_languages",
+        name="tunebox_list_languages",
         description=(
-            "List the languages Tonebox can speak, with the TTS engines that support each, the codes a "
+            "List the languages Tunebox can speak, with the TTS engines that support each, the codes a "
             "voice profile accepts, and the transcription languages Whisper knows."
         ),
     )
-    async def tonebox_list_languages() -> dict[str, Any]:
+    async def tunebox_list_languages() -> dict[str, Any]:
         from ..backends import TTS_ENGINES, get_tts_model_configs
         from ..routes.openai_compat import _whisper_languages
 
@@ -232,14 +232,14 @@ def register_agent_tools(mcp: FastMCP) -> None:
         }
 
     @mcp.tool(
-        name="tonebox_health",
+        name="tunebox_health",
         description=(
-            "Check whether Tonebox is ready: version, compute device, and per-capability readiness "
+            "Check whether Tunebox is ready: version, compute device, and per-capability readiness "
             "(tts, stt, llm) with the downloaded and loaded models and a hint when something is missing. "
-            "Also reports the voice tonebox_speak uses when no profile is passed."
+            "Also reports the voice tunebox_speak uses when no profile is passed."
         ),
     )
-    async def tonebox_health() -> dict[str, Any]:
+    async def tunebox_health() -> dict[str, Any]:
         from .. import __version__
         from ..routes.health import health as health_route
         from .resolve import resolve_profile
@@ -269,25 +269,25 @@ def register_agent_tools(mcp: FastMCP) -> None:
         }
 
     @mcp.tool(
-        name="tonebox_capabilities",
+        name="tunebox_capabilities",
         description=(
-            "Return the server's capability document (the same JSON as GET /.well-known/tonebox): the "
+            "Return the server's capability document (the same JSON as GET /.well-known/tunebox): the "
             "OpenAI-compatible endpoints, the MCP URL, the auth mode, and the supported models and formats."
         ),
     )
-    async def tonebox_capabilities() -> dict[str, Any]:
+    async def tunebox_capabilities() -> dict[str, Any]:
         from ..services.capabilities import build_capabilities
 
         return build_capabilities(_base_url())
 
     @mcp.tool(
-        name="tonebox_describe_voice",
+        name="tunebox_describe_voice",
         description=(
-            "Preview how Tonebox reads a voice description before designing it: returns the gender, age, "
+            "Preview how Tunebox reads a voice description before designing it: returns the gender, age, "
             "pitch, pace, accent and tone it finds, plus tips for anything missing. Saves nothing."
         ),
     )
-    async def tonebox_describe_voice(description: str) -> dict[str, Any]:
+    async def tunebox_describe_voice(description: str) -> dict[str, Any]:
         from ..services.profiles import DEFAULT_DESIGN_ENGINE
         from ..services.voice_design import describe_voice
 
@@ -298,14 +298,14 @@ def register_agent_tools(mcp: FastMCP) -> None:
         return {**result, "engine": DEFAULT_DESIGN_ENGINE, "saved": False}
 
     @mcp.tool(
-        name="tonebox_design_voice",
+        name="tunebox_design_voice",
         description=(
             "Create a new voice from a text description (no audio needed) and save it as a voice profile. "
-            "Use the returned `name` with tonebox_speak(profile=...). The first generation needs the "
+            "Use the returned `name` with tunebox_speak(profile=...). The first generation needs the "
             "Qwen VoiceDesign model downloaded."
         ),
     )
-    async def tonebox_design_voice(name: str, description: str, language: str = "en") -> dict[str, Any]:
+    async def tunebox_design_voice(name: str, description: str, language: str = "en") -> dict[str, Any]:
         from ..models import VoiceProfileCreate
         from ..services import profiles as profiles_service
         from ..services.voice_design import describe_voice
@@ -335,7 +335,7 @@ def register_agent_tools(mcp: FastMCP) -> None:
         return {**_voice_summary(profile), "attributes": described["attributes"], "tips": described["tips"]}
 
     @mcp.tool(
-        name="tonebox_clone_voice",
+        name="tunebox_clone_voice",
         description=(
             "Clone a voice from a reference clip and save it as a voice profile. Pass exactly one of "
             "`audio_base64` or `audio_path` (absolute path, loopback callers only). A clean 5 to 30 second "
@@ -343,7 +343,7 @@ def register_agent_tools(mcp: FastMCP) -> None:
             "transcribes the clip."
         ),
     )
-    async def tonebox_clone_voice(
+    async def tunebox_clone_voice(
         name: str,
         audio_base64: str | None = None,
         audio_path: str | None = None,

@@ -14,7 +14,7 @@ class TestMainConfiguresUtf8Stdio(unittest.TestCase):
         text = "ação, coração, você"
         request = {
             "jsonrpc": "2.0",
-            "method": "tonebox_speak",
+            "method": "tunebox_speak",
             "params": {"text": text, "language": "pt"},
         }
         stdin = io.TextIOWrapper(
@@ -295,7 +295,7 @@ class TestSessionRecovery(unittest.IsolatedAsyncioTestCase):
                     "jsonrpc": "2.0",
                     "id": 7,
                     "method": "tools/call",
-                    "params": {"name": "tonebox_speak", "arguments": {"text": "hi"}},
+                    "params": {"name": "tunebox_speak", "arguments": {"text": "hi"}},
                 }
             )
         )

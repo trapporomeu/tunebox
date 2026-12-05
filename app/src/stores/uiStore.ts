@@ -143,7 +143,7 @@ export const useUIStore = create<UIStore>()(
       },
     }),
     {
-      name: 'tonebox-ui',
+      name: 'tunebox-ui',
       partialize: (state) => ({
         selectedProfileId: state.selectedProfileId,
         theme: state.theme,

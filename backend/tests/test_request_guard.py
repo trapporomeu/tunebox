@@ -49,8 +49,8 @@ def _build_app() -> FastAPI:
 
 @pytest.fixture(autouse=True)
 def _clean_env(monkeypatch):
-    monkeypatch.delenv("TONEBOX_ALLOWED_HOSTS", raising=False)
-    monkeypatch.delenv("TONEBOX_CORS_ORIGINS", raising=False)
+    monkeypatch.delenv("TUNEBOX_ALLOWED_HOSTS", raising=False)
+    monkeypatch.delenv("TUNEBOX_CORS_ORIGINS", raising=False)
 
 
 def _client(base_url: str = "http://127.0.0.1:17493") -> TestClient:
@@ -94,7 +94,7 @@ class TestHost:
     def test_testserver_default_host_rejected(self):
         assert TestClient(_build_app()).get("/health").status_code == 403
 
-    @pytest.mark.parametrize("host", ["192.168.1.20:17493", "tonebox.lan:17493", "gpu-box"])
+    @pytest.mark.parametrize("host", ["192.168.1.20:17493", "tunebox.lan:17493", "gpu-box"])
     def test_any_host_allowed_on_non_loopback_address(self, host):
         client = _client("http://192.168.1.20:17493")
         assert client.get("/health", headers={"Host": host}).status_code == 200
@@ -104,21 +104,21 @@ class TestHost:
         assert client.get("/health", headers={"Host": "attacker.example"}).status_code == 403
 
     def test_allowed_hosts_extends_loopback_list(self, monkeypatch):
-        monkeypatch.setenv("TONEBOX_ALLOWED_HOSTS", "tonebox.lan, Proxy.Example:443")
+        monkeypatch.setenv("TUNEBOX_ALLOWED_HOSTS", "tunebox.lan, Proxy.Example:443")
         client = _client()
-        assert client.get("/health", headers={"Host": "tonebox.lan:17493"}).status_code == 200
+        assert client.get("/health", headers={"Host": "tunebox.lan:17493"}).status_code == 200
         assert client.get("/health", headers={"Host": "proxy.example"}).status_code == 200
         assert client.get("/health", headers={"Host": "localhost:17493"}).status_code == 200
         assert client.get("/health", headers={"Host": "attacker.example"}).status_code == 403
 
     def test_allowed_hosts_applies_on_every_address(self, monkeypatch):
-        monkeypatch.setenv("TONEBOX_ALLOWED_HOSTS", "tonebox.lan")
+        monkeypatch.setenv("TUNEBOX_ALLOWED_HOSTS", "tunebox.lan")
         client = _client("http://192.168.1.20:17493")
-        assert client.get("/health", headers={"Host": "tonebox.lan"}).status_code == 200
+        assert client.get("/health", headers={"Host": "tunebox.lan"}).status_code == 200
         assert client.get("/health", headers={"Host": "attacker.example"}).status_code == 403
 
     def test_allowed_hosts_wildcard_disables_check(self, monkeypatch):
-        monkeypatch.setenv("TONEBOX_ALLOWED_HOSTS", "*")
+        monkeypatch.setenv("TUNEBOX_ALLOWED_HOSTS", "*")
         assert _client().get("/health", headers={"Host": "anything.example"}).status_code == 200
 
 
@@ -163,7 +163,7 @@ class TestOrigin:
         assert response.status_code == 403
 
     def test_cors_origins_env_extends_list(self, monkeypatch):
-        monkeypatch.setenv("TONEBOX_CORS_ORIGINS", "https://custom.example.com/")
+        monkeypatch.setenv("TUNEBOX_CORS_ORIGINS", "https://custom.example.com/")
         client = _client()
         response = client.post("/generate", json={}, headers={"Origin": "https://custom.example.com"})
         assert response.status_code == 200

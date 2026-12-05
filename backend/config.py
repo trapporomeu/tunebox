@@ -1,5 +1,5 @@
 """
-Configuration module for tonebox backend.
+Configuration module for tunebox backend.
 
 Handles data directory configuration for production bundling.
 """
@@ -11,9 +11,9 @@ from pathlib import Path
 logger = logging.getLogger(__name__)
 
 # Allow users to override the HuggingFace model download directory.
-# Set TONEBOX_MODELS_DIR to an absolute path before starting the server.
+# Set TUNEBOX_MODELS_DIR to an absolute path before starting the server.
 # This sets HF_HUB_CACHE so all huggingface_hub downloads go to that path.
-_custom_models_dir = os.environ.get("TONEBOX_MODELS_DIR")
+_custom_models_dir = os.environ.get("TUNEBOX_MODELS_DIR")
 if _custom_models_dir:
     os.environ["HF_HUB_CACHE"] = _custom_models_dir
     logger.info("Model download path set to: %s", _custom_models_dir)
@@ -107,7 +107,7 @@ def resolve_storage_path(path: str | Path | None) -> Path | None:
 
 def get_db_path() -> Path:
     """Get database file path."""
-    return _data_dir / "tonebox.db"
+    return _data_dir / "tunebox.db"
 
 
 def get_profiles_dir() -> Path:
@@ -139,12 +139,12 @@ def get_cache_dir() -> Path:
 
 
 # Where the app downloads its GPU backends (CUDA / ROCm) from. Each release
-# tag (e.g. v0.7.1) must carry the tonebox-server-cuda-*/cuda-libs-*/rocm
+# tag (e.g. v0.7.1) must carry the tunebox-server-cuda-*/cuda-libs-*/rocm
 # archives built by scripts/package_cuda.py and scripts/package_rocm.py.
-# Point this at your own GitHub repository; TONEBOX_RELEASES_URL overrides it
+# Point this at your own GitHub repository; TUNEBOX_RELEASES_URL overrides it
 # without a rebuild.
 RELEASES_DOWNLOAD_URL = os.environ.get(
-    "TONEBOX_RELEASES_URL", "https://github.com/trapporomeu/tonebox/releases/download"
+    "TUNEBOX_RELEASES_URL", "https://github.com/trapporomeu/tunebox/releases/download"
 ).rstrip("/")
 
 
@@ -155,26 +155,26 @@ def get_models_dir() -> Path:
     return path
 
 
-# Tonebox Cloud (backup & sync). Two hosts: the web app owns auth + device
-# pairing, the API owns sync + account endpoints. There is no hosted Tonebox
+# Tunebox Cloud (backup & sync). Two hosts: the web app owns auth + device
+# pairing, the API owns sync + account endpoints. There is no hosted Tunebox
 # Cloud yet, so both default to local development servers; set these
 # variables to your own hosts if you ever build one, e.g.
-# TONEBOX_CLOUD_URL=http://localhost:17592 TONEBOX_CLOUD_API_URL=http://localhost:17593
+# TUNEBOX_CLOUD_URL=http://localhost:17592 TUNEBOX_CLOUD_API_URL=http://localhost:17593
 def get_cloud_web_url() -> str:
-    """Base URL of the Tonebox Cloud web app (auth + /connect + exchange)."""
-    return os.environ.get("TONEBOX_CLOUD_URL", "http://localhost:17592").rstrip("/")
+    """Base URL of the Tunebox Cloud web app (auth + /connect + exchange)."""
+    return os.environ.get("TUNEBOX_CLOUD_URL", "http://localhost:17592").rstrip("/")
 
 
 def get_cloud_api_url() -> str:
-    """Base URL of the Tonebox Cloud API (bearer-authenticated sync/account)."""
-    return os.environ.get("TONEBOX_CLOUD_API_URL", "http://localhost:17593").rstrip("/")
+    """Base URL of the Tunebox Cloud API (bearer-authenticated sync/account)."""
+    return os.environ.get("TUNEBOX_CLOUD_API_URL", "http://localhost:17593").rstrip("/")
 
 
-# Cloud is off by default until the service is deployed. TONEBOX_CLOUD_ENABLED=1
+# Cloud is off by default until the service is deployed. TUNEBOX_CLOUD_ENABLED=1
 # (or true/yes/on) turns on the /cloud routes and the Settings → General section;
 # the desktop sidecar inherits the launcher's environment, so the same variable
 # works for a shipped build without a rebuild. Read per request, not at import,
 # so a test or a long-lived process sees the current value.
 def is_cloud_enabled() -> bool:
-    """Whether Tonebox Cloud login/sync is enabled for this backend."""
-    return os.environ.get("TONEBOX_CLOUD_ENABLED", "").strip().lower() in ("1", "true", "yes", "on")
+    """Whether Tunebox Cloud login/sync is enabled for this backend."""
+    return os.environ.get("TUNEBOX_CLOUD_ENABLED", "").strip().lower() in ("1", "true", "yes", "on")

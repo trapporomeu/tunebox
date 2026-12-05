@@ -3,7 +3,7 @@
 Thin wrappers over the dub service (the same code the /dub routes run).
 Failures are a ``ToolError`` carrying OpenAI's error envelope, like
 ``agent_tools``. Long work runs as a dub job: a tool returns at once and
-the agent polls ``tonebox_dub_status``.
+the agent polls ``tunebox_dub_status``.
 
 Independent implementation; mirrors VoiceStudio behaviour only.
 """
@@ -22,7 +22,7 @@ from .agent_tools import tool_error
 from .context import request_is_loopback
 from .resolve import resolve_profile
 
-# How long tonebox_dub_export waits for an MP4/WAV export before handing back the job to poll.
+# How long tunebox_dub_export waits for an MP4/WAV export before handing back the job to poll.
 EXPORT_WAIT_SECONDS = 25.0
 
 # Rough CPU speeds measured on a 4-core x86 machine, in seconds of work per second of media.
@@ -75,11 +75,11 @@ def _readiness(project: DubProject | None = None) -> list[dict[str, str]]:
 
     problems = []
     if not media.available():
-        problems.append({"problem": "ffmpeg_missing", "fix": "Install ffmpeg or reinstall Tonebox; the app bundles it."})
+        problems.append({"problem": "ffmpeg_missing", "fix": "Install ffmpeg or reinstall Tunebox; the app bundles it."})
     if not _whisper_status()["ready"]:
         problems.append({
             "problem": "speech_recognition_missing",
-            "fix": 'Download a Whisper model in Tonebox → Models, or POST /models/download {"model_name": "whisper-turbo"}.',
+            "fix": 'Download a Whisper model in Tunebox → Models, or POST /models/download {"model_name": "whisper-turbo"}.',
         })
     separation = dub_models.status(dub_models.SEPARATOR_STANDARD)
     wants_bed = project is None or (project.options or {}).get("background", "separate") == "separate"
@@ -87,7 +87,7 @@ def _readiness(project: DubProject | None = None) -> list[dict[str, str]]:
         problems.append({
             "problem": "separation_missing",
             "fix": f"Background separation isn't installed, so the dub uses voice-over (the original ducked). "
-            f"Install it in Tonebox → Models → Dubbing, or POST /dub/models/{dub_models.SEPARATOR_STANDARD}/install.",
+            f"Install it in Tunebox → Models → Dubbing, or POST /dub/models/{dub_models.SEPARATOR_STANDARD}/install.",
         })
     llm = translate.llm_status()
     if llm.get("notice"):
@@ -175,7 +175,7 @@ def register_dub_tools(mcp: FastMCP) -> None:
     """Attach the dubbing tools to the given FastMCP instance."""
 
     @mcp.tool(
-        name="tonebox_dub_start",
+        name="tunebox_dub_start",
         description=(
             "Start dubbing a local video or audio file into one or more languages. "
             "`path` is an absolute path on this machine (loopback callers only). "
@@ -183,10 +183,10 @@ def register_dub_tools(mcp: FastMCP) -> None:
             "`consent` must be true: it records that you may clone the voice in the video. "
             "With `auto_generate` the whole pipeline runs (transcribe, translate, voice, fit, mix); "
             "otherwise it stops after analysis so the lines can be reviewed. "
-            "Returns at once; poll tonebox_dub_status, then call tonebox_dub_export."
+            "Returns at once; poll tunebox_dub_status, then call tunebox_dub_export."
         ),
     )
-    async def tonebox_dub_start(
+    async def tunebox_dub_start(
         path: str,
         target_languages: list[str],
         consent: bool,
@@ -223,7 +223,7 @@ def register_dub_tools(mcp: FastMCP) -> None:
                 profile = resolve_profile(voice, None, db)
                 if profile is None:
                     raise tool_error(
-                        f"No voice named '{voice}'. Use \"clone\" or a name from tonebox_list_voices.",
+                        f"No voice named '{voice}'. Use \"clone\" or a name from tunebox_list_voices.",
                         code="voice_not_found",
                         param="voice",
                     )
@@ -267,26 +267,26 @@ def register_dub_tools(mcp: FastMCP) -> None:
         }
 
     @mcp.tool(
-        name="tonebox_dub_status",
+        name="tunebox_dub_status",
         description=(
             "State of a dub project: the stage running now and its progress, each language's "
             "translation, takes and issues, readiness problems with a fix hint, and every exported file. "
-            "Pass the `job_id` tonebox_dub_export returned to get that job as `requested_job`; its file is "
+            "Pass the `job_id` tunebox_dub_export returned to get that job as `requested_job`; its file is "
             "ready when that job's status is \"done\"; keep polling only while it is \"queued\" or \"running\"."
         ),
     )
-    async def tonebox_dub_status(project_id: str, job_id: str | None = None) -> dict[str, Any]:
+    async def tunebox_dub_status(project_id: str, job_id: str | None = None) -> dict[str, Any]:
         return await asyncio.to_thread(_status_in_worker, project_id, job_id)
 
     @mcp.tool(
-        name="tonebox_dub_get_lines",
+        name="tunebox_dub_get_lines",
         description=(
             "The project's lines: timing, source text and, for `language`, the translation, take and fit "
             "state with any issues. `format` \"srt\" returns subtitles instead. "
             "`only_issues` keeps the lines that need attention (JSON only)."
         ),
     )
-    async def tonebox_dub_get_lines(
+    async def tunebox_dub_get_lines(
         project_id: str,
         language: str | None = None,
         format: Literal["json", "srt"] = "json",  # noqa: A002
@@ -313,15 +313,15 @@ def register_dub_tools(mcp: FastMCP) -> None:
             db.close()
 
     @mcp.tool(
-        name="tonebox_dub_export",
+        name="tunebox_dub_export",
         description=(
             "Export a dub: \"mp4\" (video copied unchanged, the dub as the default language-tagged track), "
             "\"wav\", \"srt\", \"vtt\" or \"txt\". `output_path` is an absolute file or folder "
             "(refused if the file exists unless `overwrite`); by default it goes to the project's export folder. "
-            "Returns the file path; an MP4/WAV still rendering returns its job to poll with tonebox_dub_status."
+            "Returns the file path; an MP4/WAV still rendering returns its job to poll with tunebox_dub_status."
         ),
     )
-    async def tonebox_dub_export(
+    async def tunebox_dub_export(
         project_id: str,
         format: Literal["mp4", "wav", "srt", "vtt", "txt"],  # noqa: A002
         language: str | None = None,
@@ -395,7 +395,7 @@ def register_dub_tools(mcp: FastMCP) -> None:
                 raise tool_error(job["error"] or f"Export {job['status']}.", code=job["error_code"] or "export_failed")
             if loop.time() >= deadline:
                 return {"status": job["status"], "path": str(dest), "job_id": job_id,
-                        "hint": "Still rendering. Call tonebox_dub_status with this job_id while requested_job.status "
+                        "hint": "Still rendering. Call tunebox_dub_status with this job_id while requested_job.status "
                                 "is \"queued\" or \"running\". \"done\" means the file is ready; for any other status read "
                                 "requested_job.error and check the path before retrying, since a late cancel can "
                                 "land after the file was written."}

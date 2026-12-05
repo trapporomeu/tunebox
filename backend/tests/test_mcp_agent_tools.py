@@ -29,17 +29,17 @@ from backend.database import Base, Generation, ProfileSample, VoiceProfile
 from backend.mcp_server import agent_tools, resolve, tools
 from backend.mcp_server.server import build_mcp_server
 
-ORIGINAL_TOOLS = ["tonebox_speak", "tonebox_transcribe", "tonebox_list_captures", "tonebox_list_profiles"]
+ORIGINAL_TOOLS = ["tunebox_speak", "tunebox_transcribe", "tunebox_list_captures", "tunebox_list_profiles"]
 NEW_TOOLS = [
-    "tonebox_list_voices",
-    "tonebox_list_languages",
-    "tonebox_health",
-    "tonebox_capabilities",
-    "tonebox_describe_voice",
-    "tonebox_design_voice",
-    "tonebox_clone_voice",
+    "tunebox_list_voices",
+    "tunebox_list_languages",
+    "tunebox_health",
+    "tunebox_capabilities",
+    "tunebox_describe_voice",
+    "tunebox_design_voice",
+    "tunebox_clone_voice",
 ]
-DUB_TOOLS = ["tonebox_dub_start", "tonebox_dub_status", "tonebox_dub_get_lines", "tonebox_dub_export"]
+DUB_TOOLS = ["tunebox_dub_start", "tunebox_dub_status", "tunebox_dub_get_lines", "tunebox_dub_export"]
 
 
 @pytest.fixture
@@ -107,7 +107,7 @@ async def test_tools_list_keeps_original_four_first_and_adds_new_tools(mcp):
 async def test_original_tool_schemas_are_unchanged(mcp):
     async with Client(mcp) as client:
         schemas = {t.name: t.inputSchema for t in await client.list_tools()}
-    assert set(schemas["tonebox_speak"]["properties"]) == {
+    assert set(schemas["tunebox_speak"]["properties"]) == {
         "text",
         "profile",
         "engine",
@@ -115,36 +115,36 @@ async def test_original_tool_schemas_are_unchanged(mcp):
         "language",
         "model_size",
     }
-    assert schemas["tonebox_speak"]["required"] == ["text"]
+    assert schemas["tunebox_speak"]["required"] == ["text"]
     # D0 added the optional `format`; nothing new is required, so old calls still validate.
-    assert set(schemas["tonebox_transcribe"]["properties"]) == {"audio_base64", "audio_path", "language", "model", "format"}
-    assert not schemas["tonebox_transcribe"].get("required")
-    assert schemas["tonebox_transcribe"]["properties"]["format"]["enum"] == ["text", "json", "srt", "vtt"]
-    assert set(schemas["tonebox_list_captures"]["properties"]) == {"limit", "offset"}
-    assert schemas["tonebox_list_profiles"].get("properties", {}) == {}
+    assert set(schemas["tunebox_transcribe"]["properties"]) == {"audio_base64", "audio_path", "language", "model", "format"}
+    assert not schemas["tunebox_transcribe"].get("required")
+    assert schemas["tunebox_transcribe"]["properties"]["format"]["enum"] == ["text", "json", "srt", "vtt"]
+    assert set(schemas["tunebox_list_captures"]["properties"]) == {"limit", "offset"}
+    assert schemas["tunebox_list_profiles"].get("properties", {}) == {}
 
 
 async def test_new_tool_schemas(mcp):
     async with Client(mcp) as client:
         schemas = {t.name: t.inputSchema for t in await client.list_tools()}
-    assert schemas["tonebox_design_voice"]["required"] == ["name", "description"]
-    assert schemas["tonebox_describe_voice"]["required"] == ["description"]
-    assert schemas["tonebox_clone_voice"]["required"] == ["name"]
-    assert set(schemas["tonebox_clone_voice"]["properties"]) == {
+    assert schemas["tunebox_design_voice"]["required"] == ["name", "description"]
+    assert schemas["tunebox_describe_voice"]["required"] == ["description"]
+    assert schemas["tunebox_clone_voice"]["required"] == ["name"]
+    assert set(schemas["tunebox_clone_voice"]["properties"]) == {
         "name",
         "audio_base64",
         "audio_path",
         "ref_text",
         "language",
     }
-    assert set(schemas["tonebox_list_voices"]["properties"]) == {"engine", "kind"}
+    assert set(schemas["tunebox_list_voices"]["properties"]) == {"engine", "kind"}
 
 
-# ─── tonebox_list_voices ─────────────────────────────────────────────────
+# ─── tunebox_list_voices ─────────────────────────────────────────────────
 
 
 async def test_list_voices_returns_profiles_and_presets(mcp, sessions):
-    data = (await _call(mcp, "tonebox_list_voices")).data
+    data = (await _call(mcp, "tunebox_list_voices")).data
     ids = [v["id"] for v in data["voices"]]
     assert ids[0] == "p-morgan"
     assert "kokoro:af_heart" in ids
@@ -152,25 +152,25 @@ async def test_list_voices_returns_profiles_and_presets(mcp, sessions):
 
 
 async def test_list_voices_filters(mcp, sessions):
-    kokoro = (await _call(mcp, "tonebox_list_voices", {"engine": "kokoro"})).data["voices"]
+    kokoro = (await _call(mcp, "tunebox_list_voices", {"engine": "kokoro"})).data["voices"]
     assert kokoro
     assert all(v["engine"] == "kokoro" for v in kokoro)
-    cloned = (await _call(mcp, "tonebox_list_voices", {"kind": "cloned"})).data["voices"]
+    cloned = (await _call(mcp, "tunebox_list_voices", {"kind": "cloned"})).data["voices"]
     assert [v["id"] for v in cloned] == ["p-morgan"]
 
 
 async def test_list_voices_unknown_engine_names_choices(mcp, sessions):
-    error = _error(await _call(mcp, "tonebox_list_voices", {"engine": "eleven"}))
+    error = _error(await _call(mcp, "tunebox_list_voices", {"engine": "eleven"}))
     assert error["code"] == "engine_not_found"
     assert error["param"] == "engine"
     assert "kokoro" in error["message"]
 
 
-# ─── tonebox_list_languages ──────────────────────────────────────────────
+# ─── tunebox_list_languages ──────────────────────────────────────────────
 
 
 async def test_list_languages(mcp):
-    data = (await _call(mcp, "tonebox_list_languages")).data
+    data = (await _call(mcp, "tunebox_list_languages")).data
     by_code = {lang["code"]: lang for lang in data["languages"]}
     assert by_code["en"]["name"] == "English"
     assert "kokoro" in by_code["en"]["engines"]
@@ -179,7 +179,7 @@ async def test_list_languages(mcp):
     assert "de" in data["transcription_languages"]
 
 
-# ─── tonebox_health / tonebox_capabilities ──────────────────────────────
+# ─── tunebox_health / tunebox_capabilities ──────────────────────────────
 
 
 @pytest.fixture
@@ -221,7 +221,7 @@ def stub_status(monkeypatch):
 
 async def test_health_reports_per_capability_readiness(mcp, sessions, stub_status, monkeypatch):
     monkeypatch.setattr(resolve, "resolve_profile", lambda explicit, client_id, db: SimpleNamespace(name="Morgan"))
-    data = (await _call(mcp, "tonebox_health")).data
+    data = (await _call(mcp, "tunebox_health")).data
     assert data["status"] == "healthy"
     assert data["device"]["backend"] == "pytorch"
     tts, stt, llm = (data["capabilities"][k] for k in ("tts", "stt", "llm"))
@@ -237,19 +237,19 @@ async def test_health_reports_per_capability_readiness(mcp, sessions, stub_statu
 
 
 async def test_capabilities_matches_well_known_document(mcp):
-    data = (await _call(mcp, "tonebox_capabilities")).data
-    assert data["name"] == "Tonebox"
+    data = (await _call(mcp, "tunebox_capabilities")).data
+    assert data["name"] == "Tunebox"
     assert data["mcp"]["url"] == "http://127.0.0.1:17493/mcp"
     assert data["openai"]["base_url"] == "http://127.0.0.1:17493/v1"
 
 
-# ─── tonebox_describe_voice / tonebox_design_voice ──────────────────────
+# ─── tunebox_describe_voice / tunebox_design_voice ──────────────────────
 
 
 async def test_describe_voice_returns_attributes_and_saves_nothing(mcp, sessions):
     data = (
         await _call(
-            mcp, "tonebox_describe_voice", {"description": "A warm, gravelly older man with a slow Scottish lilt."}
+            mcp, "tunebox_describe_voice", {"description": "A warm, gravelly older man with a slow Scottish lilt."}
         )
     ).data
     assert data["attributes"] == {
@@ -268,12 +268,12 @@ async def test_describe_voice_returns_attributes_and_saves_nothing(mcp, sessions
 
 
 async def test_describe_voice_tips_for_vague_description(mcp):
-    data = (await _call(mcp, "tonebox_describe_voice", {"description": "robot"})).data
+    data = (await _call(mcp, "tunebox_describe_voice", {"description": "robot"})).data
     assert len(data["tips"]) == 3
 
 
 async def test_describe_voice_empty_is_structured_error(mcp):
-    error = _error(await _call(mcp, "tonebox_describe_voice", {"description": "   "}))
+    error = _error(await _call(mcp, "tunebox_describe_voice", {"description": "   "}))
     assert error["code"] == "invalid_description"
     assert error["type"] == "invalid_request_error"
 
@@ -282,7 +282,7 @@ async def test_design_voice_saves_designed_profile(mcp, sessions):
     data = (
         await _call(
             mcp,
-            "tonebox_design_voice",
+            "tunebox_design_voice",
             {"name": "Narrator", "description": "A calm, deep middle-aged woman.", "language": "de"},
         )
     ).data
@@ -306,19 +306,19 @@ async def test_design_voice_saves_designed_profile(mcp, sessions):
     ],
 )
 async def test_design_voice_errors(mcp, sessions, args, code, param, needle):
-    error = _error(await _call(mcp, "tonebox_design_voice", args))
+    error = _error(await _call(mcp, "tunebox_design_voice", args))
     assert (error["code"], error["param"]) == (code, param)
     assert needle in error["message"]
 
 
-# ─── tonebox_clone_voice ─────────────────────────────────────────────────
+# ─── tunebox_clone_voice ─────────────────────────────────────────────────
 
 
 async def test_clone_voice_with_ref_text(mcp, sessions):
     data = (
         await _call(
             mcp,
-            "tonebox_clone_voice",
+            "tunebox_clone_voice",
             {"name": "Sam", "audio_base64": _wav_b64(), "ref_text": "Hello there, this is Sam."},
         )
     ).data
@@ -341,7 +341,7 @@ async def test_clone_voice_transcribes_when_ref_text_missing(mcp, sessions, monk
 
     monkeypatch.setattr(tools, "_transcribe_file", fake_transcribe)
     data = (
-        await _call(mcp, "tonebox_clone_voice", {"name": "Sam", "audio_base64": _wav_b64(), "language": "fr"})
+        await _call(mcp, "tunebox_clone_voice", {"name": "Sam", "audio_base64": _wav_b64(), "language": "fr"})
     ).data
     assert data["reference_text"] == "Transcribed words."
     assert data["reference_text_transcribed"] is True
@@ -350,10 +350,10 @@ async def test_clone_voice_transcribes_when_ref_text_missing(mcp, sessions, monk
 
 async def test_clone_voice_whisper_missing_reuses_model_not_downloaded(mcp, sessions, monkeypatch):
     async def fake_transcribe(path, language, model):
-        raise ValueError("Whisper model 'turbo' is not yet downloaded. Open Tonebox → Settings → Models.")
+        raise ValueError("Whisper model 'turbo' is not yet downloaded. Open Tunebox → Settings → Models.")
 
     monkeypatch.setattr(tools, "_transcribe_file", fake_transcribe)
-    error = _error(await _call(mcp, "tonebox_clone_voice", {"name": "Sam", "audio_base64": _wav_b64()}))
+    error = _error(await _call(mcp, "tunebox_clone_voice", {"name": "Sam", "audio_base64": _wav_b64()}))
     assert error["code"] == "model_not_downloaded"
     assert "ref_text" in error["message"]
     with sessions() as db:
@@ -362,7 +362,7 @@ async def test_clone_voice_whisper_missing_reuses_model_not_downloaded(mcp, sess
 
 async def test_clone_voice_bad_audio_rolls_back_profile(mcp, sessions):
     error = _error(
-        await _call(mcp, "tonebox_clone_voice", {"name": "Sam", "audio_base64": _wav_b64(0.5), "ref_text": "Hi."})
+        await _call(mcp, "tunebox_clone_voice", {"name": "Sam", "audio_base64": _wav_b64(0.5), "ref_text": "Hi."})
     )
     assert error["code"] == "invalid_audio"
     assert "too short" in error["message"]
@@ -378,20 +378,20 @@ async def test_clone_voice_sample_write_failure_rolls_back_profile(mcp, sessions
 
     monkeypatch.setattr(profiles_svc, "save_audio", failing_save)
     error = _error(
-        await _call(mcp, "tonebox_clone_voice", {"name": "Sam", "audio_base64": _wav_b64(), "ref_text": "Hi."})
+        await _call(mcp, "tunebox_clone_voice", {"name": "Sam", "audio_base64": _wav_b64(), "ref_text": "Hi."})
     )
     assert error["code"] == "sample_save_failed"
     assert error["type"] == "server_error"
     assert "disk full" in error["message"]
     with sessions() as db:
         assert db.query(VoiceProfile).filter_by(name="Sam").count() == 0
-    retry = await _call(mcp, "tonebox_clone_voice", {"name": "Sam", "audio_base64": _wav_b64(), "ref_text": "Hi."})
+    retry = await _call(mcp, "tunebox_clone_voice", {"name": "Sam", "audio_base64": _wav_b64(), "ref_text": "Hi."})
     assert _error(retry)["code"] == "sample_save_failed"
 
 
 async def test_list_voices_description_marks_engine_presets_http_only(mcp):
     async with Client(mcp) as client:
-        tool = next(t for t in await client.list_tools() if t.name == "tonebox_list_voices")
+        tool = next(t for t in await client.list_tools() if t.name == "tunebox_list_voices")
     assert "only as `voice` in POST /v1/audio/speech" in tool.description
 
 
@@ -399,7 +399,7 @@ async def test_clone_voice_audio_path_loopback_only(mcp, sessions, tmp_path):
     clip = tmp_path / "clip.wav"
     clip.write_bytes(base64.b64decode(_wav_b64()))
     error = _error(
-        await _call(mcp, "tonebox_clone_voice", {"name": "Sam", "audio_path": str(clip), "ref_text": "Hi."})
+        await _call(mcp, "tunebox_clone_voice", {"name": "Sam", "audio_path": str(clip), "ref_text": "Hi."})
     )
     assert error["code"] == "audio_path_not_allowed"
 
@@ -408,7 +408,7 @@ async def test_clone_voice_audio_path_from_loopback(mcp, sessions, tmp_path, mon
     monkeypatch.setattr(agent_tools, "request_is_loopback", lambda: True)
     clip = tmp_path / "clip.wav"
     clip.write_bytes(base64.b64decode(_wav_b64()))
-    data = (await _call(mcp, "tonebox_clone_voice", {"name": "Sam", "audio_path": str(clip), "ref_text": "Hi."})).data
+    data = (await _call(mcp, "tunebox_clone_voice", {"name": "Sam", "audio_path": str(clip), "ref_text": "Hi."})).data
     assert data["name"] == "Sam"
     assert clip.exists()
 
@@ -423,7 +423,7 @@ async def test_clone_voice_audio_path_from_loopback(mcp, sessions, tmp_path, mon
     ],
 )
 async def test_clone_voice_errors(mcp, sessions, args, code):
-    assert _error(await _call(mcp, "tonebox_clone_voice", args))["code"] == code
+    assert _error(await _call(mcp, "tunebox_clone_voice", args))["code"] == code
 
 
 # ─── history://recent ─────────────────────────────────────────────────────

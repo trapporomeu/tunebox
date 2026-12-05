@@ -375,7 +375,7 @@ class GenerationSettingsUpdate(BaseModel):
 
 class MCPClientBindingResponse(BaseModel):
     """Per-MCP-client voice binding — what voice / engine the server should
-    use when a given client_id calls tonebox_speak without args, plus an
+    use when a given client_id calls tunebox_speak without args, plus an
     opt-in personality-rewrite default."""
 
     client_id: str
@@ -412,7 +412,7 @@ class MCPClientBindingListResponse(BaseModel):
 
 
 class SpeakRequest(BaseModel):
-    """Body for POST /speak — non-MCP REST surface that mirrors tonebox_speak."""
+    """Body for POST /speak — non-MCP REST surface that mirrors tunebox_speak."""
 
     text: str = Field(..., min_length=1, max_length=10000)
     profile: Optional[str] = Field(
@@ -511,7 +511,7 @@ class HealthResponse(BaseModel):
     backend_variant: Optional[str] = None  # Binary variant (cpu, cuda, or rocm)
     supports_rocm: bool = False  # AMD GPU on Windows or Linux (/dev/kfd) — ROCm backend applicable
     gpu_compatibility_warning: Optional[str] = None  # Warning if GPU arch unsupported
-    cloud_enabled: bool = False  # TONEBOX_CLOUD_ENABLED — the app shows the Cloud section only when true
+    cloud_enabled: bool = False  # TUNEBOX_CLOUD_ENABLED — the app shows the Cloud section only when true
     accelerator: Optional["AcceleratorReport"] = None  # GPU self-test result, see services/accelerator
 
 
@@ -968,7 +968,7 @@ class CloudLoginStartResponse(BaseModel):
 
 
 class CloudStatusResponse(BaseModel):
-    """Current link between this device and a Tonebox Cloud account."""
+    """Current link between this device and a Tunebox Cloud account."""
 
     connected: bool
     device_name: Optional[str] = None

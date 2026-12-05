@@ -1,6 +1,6 @@
 # Source offer
 
-Tonebox's own source code is MIT licensed. The installers and server archives
+Tunebox's own source code is MIT licensed. The installers and server archives
 that we distribute bundle GPL-3.0 components, so those binaries are distributed
 under the GNU General Public License, version 3 (the full text is in
 `GPL-3.0.txt`, next to this file).
@@ -25,15 +25,15 @@ sidecars in the desktop app", which also says where to find `FFMPEG-NOTICE.txt`
 
 The Corresponding Source for every release is public:
 
-1. **Tonebox:** the source code for a release is the repository at the matching
-   tag, https://github.com/trapporomeu/tonebox, with the build scripts
-   `backend/build_binary.py`, `backend/tonebox-server.spec` and
+1. **Tunebox:** the source code for a release is the repository at the matching
+   tag, https://github.com/trapporomeu/tunebox, with the build scripts
+   `backend/build_binary.py`, `backend/tunebox-server.spec` and
    `.github/workflows/release.yml`.
 2. **The GPL-3.0 components:** the exact source archives we bundled are attached
    to the same GitHub release as `gpl-sources-<version>.tar.gz` (individual
    files are named after the component and its version).
 
 Both are free of charge. If you cannot reach either location, open an issue at
-https://github.com/trapporomeu/tonebox/issues or write to the maintainers and we
+https://github.com/trapporomeu/tunebox/issues or write to the maintainers and we
 will send you the source. This offer is valid for at least three years from the
 date of each release.

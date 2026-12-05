@@ -131,11 +131,11 @@ export function useExportProfile() {
       // Get profile name for filename
       const profile = await apiClient.getProfile(profileId);
       const safeName = toFileNameSlug(profile.name, 50);
-      const filename = `profile-${safeName}.tonebox.zip`;
+      const filename = `profile-${safeName}.tunebox.zip`;
 
       await platform.filesystem.saveFile(filename, blob, [
         {
-          name: 'Tonebox Profile',
+          name: 'Tunebox Profile',
           extensions: ['zip'],
         },
       ]);

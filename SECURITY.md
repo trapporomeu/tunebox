@@ -31,7 +31,7 @@ We will:
 
 ### For Users
 
-- **Keep Tonebox updated** - Updates include security patches
+- **Keep Tunebox updated** - Updates include security patches
 - **Verify downloads** - Only download from official releases
 - **Local processing** - Voice data stays on your machine
 - **Network security** - Use HTTPS when connecting to remote servers
@@ -47,7 +47,7 @@ We will:
 
 ### Local Processing
 
-Tonebox processes all audio locally by default. Your voice data never leaves your machine unless you explicitly enable remote server mode.
+Tunebox processes all audio locally by default. Your voice data never leaves your machine unless you explicitly enable remote server mode.
 
 ### Remote Server Mode
 
@@ -89,4 +89,4 @@ Security updates will be:
 
 ---
 
-Thank you for helping keep Tonebox secure! 🔒
+Thank you for helping keep Tunebox secure! 🔒

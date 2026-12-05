@@ -1,5 +1,5 @@
 """Tests for the 0.8.0 OpenAI-compatible additions: ``/v1/audio/voices``,
-``/v1/audio/transcriptions``, ``/.well-known/tonebox`` and the OpenAI error
+``/v1/audio/transcriptions``, ``/.well-known/tunebox`` and the OpenAI error
 envelope on every ``/v1`` path.
 
 Routes are mounted the way ``backend/routes/__init__.py`` mounts them, behind
@@ -36,7 +36,7 @@ SAMPLE_RATE = 16000
 
 
 class _FakeWhisper:
-    def __init__(self, cached=True, text=" Hello from Tonebox. "):
+    def __init__(self, cached=True, text=" Hello from Tunebox. "):
         self.model_size = "turbo"
         self.cached = cached
         self.text = text
@@ -190,7 +190,7 @@ async def test_voices_lists_profiles_then_presets(client):
 
 async def test_transcription_json_with_openai_alias_uses_configured_size(client, whisper):
     result = await client.audio.transcriptions.create(model="whisper-1", file=("clip.wav", _wav_bytes()))
-    assert result.text == "Hello from Tonebox."
+    assert result.text == "Hello from Tunebox."
     call = whisper.calls[0]
     assert call["model_size"] == "turbo"
     assert call["language"] is None
@@ -210,25 +210,25 @@ async def test_transcription_text_format(client):
     result = await client.audio.transcriptions.create(
         model="whisper-1", file=("clip.wav", _wav_bytes()), response_format="text"
     )
-    assert result.strip() == "Hello from Tonebox."
+    assert result.strip() == "Hello from Tunebox."
 
 
 async def test_transcription_srt_and_vtt_carry_one_cue_for_the_clip(client):
     srt = await client.audio.transcriptions.create(
         model="whisper-1", file=("clip.wav", _wav_bytes(1.5)), response_format="srt"
     )
-    assert srt == "1\n00:00:00,000 --> 00:00:01,500\nHello from Tonebox.\n"
+    assert srt == "1\n00:00:00,000 --> 00:00:01,500\nHello from Tunebox.\n"
     vtt = await client.audio.transcriptions.create(
         model="whisper-1", file=("clip.wav", _wav_bytes(1.5)), response_format="vtt"
     )
-    assert vtt == "WEBVTT\n\n00:00:00.000 --> 00:00:01.500\nHello from Tonebox.\n"
+    assert vtt == "WEBVTT\n\n00:00:00.000 --> 00:00:01.500\nHello from Tunebox.\n"
 
 
 async def test_transcription_verbose_json(client):
     result = await client.audio.transcriptions.create(
         model="whisper-1", file=("clip.wav", _wav_bytes(1.5)), response_format="verbose_json", language="de"
     )
-    assert result.text == "Hello from Tonebox."
+    assert result.text == "Hello from Tunebox."
     assert result.language == "german"
     assert result.duration == pytest.approx(1.5)
     assert len(result.segments) == 1
@@ -245,9 +245,9 @@ async def test_transcription_non_wav_upload_is_reencoded_for_whisper(client, whi
 
 async def test_transcription_accepts_and_ignores_prompt_and_temperature(client):
     result = await client.audio.transcriptions.create(
-        model="whisper-1", file=("clip.wav", _wav_bytes()), prompt="Tonebox", temperature=0.2
+        model="whisper-1", file=("clip.wav", _wav_bytes()), prompt="Tunebox", temperature=0.2
     )
-    assert result.text == "Hello from Tonebox."
+    assert result.text == "Hello from Tunebox."
 
 
 async def test_transcription_unknown_model_is_404_listing_models(client):
@@ -317,14 +317,14 @@ def test_transcription_model_not_downloaded(raw, whisper):
     assert whisper.calls == []
 
 
-# ─── GET /.well-known/tonebox ────────────────────────────────────────────
+# ─── GET /.well-known/tunebox ────────────────────────────────────────────
 
 
 def test_well_known_document(raw):
-    response = raw.get("/.well-known/tonebox")
+    response = raw.get("/.well-known/tunebox")
     assert response.status_code == 200
     doc = response.json()
-    assert doc["name"] == "Tonebox"
+    assert doc["name"] == "Tunebox"
     assert doc["schema_version"] == 1
     assert doc["base_url"] == "http://127.0.0.1:17493"
     assert doc["openai"]["base_url"] == "http://127.0.0.1:17493/v1"
@@ -339,7 +339,7 @@ def test_well_known_document(raw):
 
 def test_well_known_endpoints_all_exist(raw):
     routes = {(m, r.path) for r in openai_compat.router.routes for m in r.methods}
-    for endpoint in raw.get("/.well-known/tonebox").json()["openai"]["endpoints"]:
+    for endpoint in raw.get("/.well-known/tunebox").json()["openai"]["endpoints"]:
         assert (endpoint["method"], endpoint["path"]) in routes
 
 
@@ -348,7 +348,7 @@ def test_well_known_endpoints_all_exist(raw):
 
 @pytest.mark.parametrize(
     ("method", "path"),
-    [("GET", "/v1/audio/voices"), ("POST", "/v1/audio/transcriptions"), ("GET", "/.well-known/tonebox")],
+    [("GET", "/v1/audio/voices"), ("POST", "/v1/audio/transcriptions"), ("GET", "/.well-known/tunebox")],
 )
 def test_guard_rejects_rebound_host(raw, method, path):
     response = raw.request(method, path, headers={"Host": "attacker.example"})
@@ -363,7 +363,7 @@ def test_guard_rejects_foreign_origin_with_openai_envelope(raw, method, path):
 
 
 def test_guard_rejection_outside_v1_keeps_detail(raw):
-    response = raw.get("/.well-known/tonebox", headers={"Origin": "https://evil.example"})
+    response = raw.get("/.well-known/tunebox", headers={"Origin": "https://evil.example"})
     assert response.status_code == 403
     assert "detail" in response.json()
 

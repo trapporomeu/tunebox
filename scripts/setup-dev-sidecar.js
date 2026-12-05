@@ -47,7 +47,7 @@ function getTargetTriple() {
 
 // Create a minimal executable for the platform. ``baseName`` is the
 // sidecar identifier as declared in tauri.conf.json's ``externalBin``
-// (e.g. "tonebox-server", "tonebox-mcp"). Tauri appends the target
+// (e.g. "tunebox-server", "tunebox-mcp"). Tauri appends the target
 // triple to that name at compile time.
 function createPlaceholderBinary(targetTriple, baseName) {
   const isWindows = targetTriple.includes('windows');
@@ -381,7 +381,7 @@ function findOnPath(name) {
 }
 
 // ffmpeg/ffprobe sidecars: copy the host's ffmpeg so dev builds can use it
-// via TONEBOX_FFMPEG_DIR, or fall back to a placeholder (which main.rs
+// via TUNEBOX_FFMPEG_DIR, or fall back to a placeholder (which main.rs
 // ignores, so the backend keeps searching PATH).
 function setupFfmpegSidecar(targetTriple, baseName) {
   const isWindows = targetTriple.includes('windows');
@@ -419,7 +419,7 @@ function ensureFfmpegNotice() {
 // Every sidecar listed in tauri.conf.json's ``externalBin`` needs a
 // file on disk at compile time, even in dev. Add to this list whenever
 // a new sidecar is introduced.
-const SIDECAR_BASE_NAMES = ['tonebox-server', 'tonebox-mcp'];
+const SIDECAR_BASE_NAMES = ['tunebox-server', 'tunebox-mcp'];
 const FFMPEG_BASE_NAMES = ['ffmpeg', 'ffprobe'];
 
 function main() {

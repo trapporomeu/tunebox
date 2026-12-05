@@ -1,7 +1,7 @@
 """Read a free-text voice description into structured attributes.
 
-Used by the ``tonebox_describe_voice`` MCP tool, which shows an agent how
-Tonebox reads a description before ``tonebox_design_voice`` saves it. The
+Used by the ``tunebox_describe_voice`` MCP tool, which shows an agent how
+Tunebox reads a description before ``tunebox_design_voice`` saves it. The
 design engine itself takes the whole description as its prompt; these
 attributes are a preview and a checklist, not a second model.
 """
@@ -120,7 +120,7 @@ def _first(text: str, table) -> str | None:
 
 
 def describe_voice(description: str) -> dict[str, Any]:
-    """Return the attributes Tonebox reads from ``description`` and tips for what is missing.
+    """Return the attributes Tunebox reads from ``description`` and tips for what is missing.
 
     Raises ``ValueError`` for an empty or over-long description.
     """
@@ -229,7 +229,7 @@ STARTING_POINTS: tuple[tuple[str, str], ...] = (
 
 
 def starting_points() -> list[dict[str, Any]]:
-    """Each starting point with the attributes Tonebox reads from its description."""
+    """Each starting point with the attributes Tunebox reads from its description."""
     return [
         {"id": point_id, **describe_voice(description)}
         for point_id, description in STARTING_POINTS

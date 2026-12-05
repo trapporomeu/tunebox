@@ -2,7 +2,7 @@ import { ArrowUpRight } from 'lucide-react';
 import type { CSSProperties, ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import toneboxLogo from '@/assets/tonebox-logo.png';
+import tuneboxLogo from '@/assets/tunebox-logo.png';
 import { usePlatform } from '@/platform/PlatformContext';
 import { LegalNoticesDialog } from './LegalNoticesDialog';
 
@@ -47,12 +47,12 @@ export function AboutPage() {
       <div className="max-w-md mx-auto h-full flex items-center">
         <div className="flex flex-col items-center text-center space-y-5">
           <FadeIn delay={0}>
-            <img src={toneboxLogo} alt="Tonebox" className="w-20 h-20 object-contain" />
+            <img src={tuneboxLogo} alt="Tunebox" className="w-20 h-20 object-contain" />
           </FadeIn>
 
           <FadeIn delay={80}>
             <div className="space-y-1.5">
-              <h1 className="text-lg font-semibold">Tonebox</h1>
+              <h1 className="text-lg font-semibold">Tunebox</h1>
               <p className="text-xs text-muted-foreground/60 h-4">
                 {version ? `v${version}` : '\u00A0'}
               </p>
@@ -84,7 +84,7 @@ export function AboutPage() {
           <FadeIn delay={320}>
             <div className="flex flex-wrap justify-center gap-3 pt-2">
               <a
-                href="https://github.com/trapporomeu/tonebox"
+                href="https://github.com/trapporomeu/tunebox"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2 rounded-lg border border-border/60 px-4 py-2 text-sm transition-colors hover:bg-muted/50"

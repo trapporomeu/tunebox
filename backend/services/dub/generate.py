@@ -1,4 +1,4 @@
-"""Synthesize each line's take through Tonebox's generation queue, then fit it.
+"""Synthesize each line's take through Tunebox's generation queue, then fit it.
 
 Every take is an ordinary Generation (source "dub", hidden from History) made
 by the same queue interactive Generate and MCP speak use. The dub job

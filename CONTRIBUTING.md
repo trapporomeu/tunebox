@@ -1,6 +1,6 @@
-# Contributing to Tonebox
+# Contributing to Tunebox
 
-Thank you for your interest in contributing to Tonebox! This document provides guidelines and instructions for contributing.
+Thank you for your interest in contributing to Tunebox! This document provides guidelines and instructions for contributing.
 
 ## Code of Conduct
 
@@ -18,7 +18,7 @@ Thank you for your interest in contributing to Tonebox! This document provides g
   curl -fsSL https://bun.sh/install | bash
   ```
 
-- **[Python 3.12](https://python.org)** - For backend development. Tonebox pins its
+- **[Python 3.12](https://python.org)** - For backend development. Tunebox pins its
   virtual environment to 3.12 to match CI, because some dependencies have no 3.13
   release yet. On Debian/Ubuntu also install `python3.12-venv`.
   ```bash
@@ -38,8 +38,8 @@ Thank you for your interest in contributing to Tonebox! This document provides g
 Install [just](https://github.com/casey/just) (`brew install just`, `cargo install just`, or `winget install Casey.Just`), then:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/tonebox.git
-cd tonebox
+git clone https://github.com/YOUR_USERNAME/tunebox.git
+cd tunebox
 
 just setup   # creates venv, installs Python + JS deps
 just dev     # starts backend + desktop app
@@ -93,7 +93,7 @@ On Windows, to build with CUDA support for local testing:
 just build-local  # Build CPU + CUDA server binaries + Tauri installer
 ```
 
-This builds the CPU sidecar (bundled with the app), the CUDA binary (placed in `%APPDATA%/sh.tonebox.app/backends/` for runtime GPU switching), and the installable Tauri app.
+This builds the CPU sidecar (bundled with the app), the CUDA binary (placed in `%APPDATA%/sh.tunebox.app/backends/` for runtime GPU switching), and the installable Tauri app.
 
 Creates platform-specific installers (`.dmg`, `.msi`, `.AppImage`) in `tauri/src-tauri/target/release/bundle/`.
 
@@ -237,7 +237,7 @@ def create_profile(name, language):
 ## Project Structure
 
 ```
-tonebox/
+tunebox/
 ├── app/              # Shared React frontend
 │   └── src/
 │       ├── components/   # UI components
@@ -391,4 +391,4 @@ By contributing, you agree that your contributions will be licensed under the MI
 
 ---
 
-Thank you for contributing to Tonebox! 🎉
+Thank you for contributing to Tunebox! 🎉

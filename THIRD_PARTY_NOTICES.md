@@ -1,8 +1,8 @@
 # Third-party notices
 
-<!-- inputs-sha256: 01beaa25b0d9b45c189cc23d1e8f246fd4f62bf5fa67a1da71113ade13d15a8c -->
+<!-- inputs-sha256: ba7563e3a72f69c79aa94226ba0dadb6b7590d23499ac95014e4fe8210d870a0 -->
 
-Tonebox's own source code is MIT licensed (see `LICENSE`). The distributed
+Tunebox's own source code is MIT licensed (see `LICENSE`). The distributed
 desktop installers and server archives bundle the third-party software below.
 Several components are licensed under the GNU General Public License,
 version 3 (`legal/GPL-3.0.txt`), so **the distributed binaries are distributed
@@ -38,7 +38,7 @@ from source with an LGPL configuration (no `--enable-gpl`, no `--enable-nonfree`
 `FFMPEG-NOTICE.txt` records the exact configure line. It is in the app's resource
 folder: `Contents/Resources` on macOS, the install folder on Windows, the app's
 folder under `/usr/lib` for the `.deb`, and inside the AppImage (unpack it with
-`./Tonebox_*_amd64.AppImage --appimage-extract` and look in `squashfs-root/usr/lib`).
+`./Tunebox_*_amd64.AppImage --appimage-extract` and look in `squashfs-root/usr/lib`).
 
 | Package | Version | Licence | Source |
 | --- | --- | --- | --- |
@@ -608,7 +608,7 @@ read from an installed environment.
 | json-patch | 3.0.1 | MIT/Apache-2.0 | https://github.com/idubrov/json-patch |
 | jsonptr | 0.6.3 | MIT OR Apache-2.0 | https://github.com/chanced/jsonptr |
 | keyboard-types | 0.7.0 | MIT OR Apache-2.0 | https://github.com/pyfisch/keyboard-types |
-| keytap | 0.4.0 | MIT OR Apache-2.0 | vendored in `tauri/src-tauri/vendor/keytap` (originally https://github.com/jamiepine/keytap) |
+| keytap | 0.4.0 | MIT OR Apache-2.0 | vendored in `tauri/src-tauri/vendor/keytap` |
 | kuchikiki | 0.8.8-speedreader | MIT | https://github.com/brave/kuchikiki |
 | lazy_static | 1.5.0 | MIT OR Apache-2.0 | https://github.com/rust-lang-nursery/lazy-static.rs |
 | libappindicator | 0.9.0 | Apache-2.0 OR MIT | - |

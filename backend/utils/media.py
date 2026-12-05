@@ -28,7 +28,7 @@ VIDEO_EXTS = {".mp4", ".mov", ".mkv", ".webm", ".m4v"}
 AUDIO_EXTS = {".wav", ".mp3", ".m4a", ".flac", ".ogg", ".opus", ".aac"}
 SUBTITLE_EXTS = {".srt", ".vtt"}
 
-# Codecs every webview Tonebox runs in can decode without a proxy.
+# Codecs every webview Tunebox runs in can decode without a proxy.
 WEB_VIDEO_CODECS = {"h264", "vp8", "vp9", "av1"}
 # Webviews decode 8-bit 4:2:0 reliably; 10-bit and 4:2:2/4:4:4 variants of the same codecs often fail.
 WEB_PIXEL_FORMATS = {"yuv420p", "yuvj420p"}

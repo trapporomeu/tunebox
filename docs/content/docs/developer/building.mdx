@@ -1,11 +1,11 @@
 ---
 title: "Building"
-description: "How Tonebox is built for production"
+description: "How Tunebox is built for production"
 ---
 
 ## Overview
 
-Tonebox uses a two-stage build process:
+Tunebox uses a two-stage build process:
 
 1. **Python Server Binary** — PyInstaller bundles the FastAPI backend into a standalone executable
 2. **Tauri Desktop App** — Bundles the React frontend, Rust wrapper, and Python server as a sidecar
@@ -33,7 +33,7 @@ cd backend
 python build_binary.py
 
 # Copy to Tauri's binaries directory
-cp dist/tonebox-server ../tauri/src-tauri/binaries/tonebox-server-${PLATFORM}
+cp dist/tunebox-server ../tauri/src-tauri/binaries/tunebox-server-${PLATFORM}
 ```
 
 ### PyInstaller Configuration
@@ -119,13 +119,13 @@ The server binary is declared as an external binary in `tauri.conf.json`:
 {
   "tauri": {
     "bundle": {
-      "externalBin": ["binaries/tonebox-server"]
+      "externalBin": ["binaries/tunebox-server"]
     }
   }
 }
 ```
 
-Tauri looks for `tonebox-server-${PLATFORM}` in `src-tauri/binaries/` and bundles it.
+Tauri looks for `tunebox-server-${PLATFORM}` in `src-tauri/binaries/` and bundles it.
 
 ## GitHub Actions Release
 
@@ -162,11 +162,11 @@ The `build-cuda-windows` job runs separately:
 1. Install PyTorch with CUDA 12.8
 2. Build with `build_binary.py --cuda` (produces `--onedir` output)
 3. Package with `scripts/package_cuda.py` into two archives:
-   - `tonebox-server-cuda-windows-x86_64.tar.gz` — server core (~945 MB)
+   - `tunebox-server-cuda-windows-x86_64.tar.gz` — server core (~945 MB)
    - `cuda-libs-windows-x86_64-cu128-v1.tar.gz` — NVIDIA runtime libraries (~1.7 GB, cached independently)
 4. Upload archives as release artifacts
 
-The `build-gpu-linux` matrix job does the same on `ubuntu-latest` for CUDA (cu128) and ROCm (PyTorch rocm7.2 index), producing `tonebox-server-{cuda,rocm}-linux-x86_64.tar.gz` and `{cuda,rocm}-libs-linux-x86_64-<version>.tar.gz`.
+The `build-gpu-linux` matrix job does the same on `ubuntu-latest` for CUDA (cu128) and ROCm (PyTorch rocm7.2 index), producing `tunebox-server-{cuda,rocm}-linux-x86_64.tar.gz` and `{cuda,rocm}-libs-linux-x86_64-<version>.tar.gz`.
 
 This binary is downloaded on-demand by users who enable CUDA in settings. The CUDA libs archive is only re-downloaded when the CUDA toolkit version changes, not on every app update.
 
@@ -189,6 +189,6 @@ This binary is downloaded on-demand by users who enable CUDA in settings. The CU
   </Accordion>
 
   <Accordion title="Tauri can't find sidecar">
-    Ensure binary exists at `tauri/src-tauri/binaries/tonebox-server-${PLATFORM}` before running Tauri build.
+    Ensure binary exists at `tauri/src-tauri/binaries/tunebox-server-${PLATFORM}` before running Tauri build.
   </Accordion>
 </AccordionGroup>

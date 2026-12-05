@@ -1,13 +1,13 @@
-"""tonebox-mcp — stdio ↔ Streamable-HTTP MCP proxy.
+"""tunebox-mcp — stdio ↔ Streamable-HTTP MCP proxy.
 
 Some MCP clients only speak stdio. They spawn this binary, we pipe each
 JSON-RPC message to ``http://127.0.0.1:<port>/mcp/``, and stream the
-server's response back. The Tonebox server does all the real work.
+server's response back. The Tunebox server does all the real work.
 
 Environment variables:
-  TONEBOX_PORT       Tonebox server port (default 17493).
-  TONEBOX_HOST       Host (default 127.0.0.1).
-  TONEBOX_CLIENT_ID  Forwarded as X-Tonebox-Client-Id on every request.
+  TUNEBOX_PORT       Tunebox server port (default 17493).
+  TUNEBOX_HOST       Host (default 127.0.0.1).
+  TUNEBOX_CLIENT_ID  Forwarded as X-Tunebox-Client-Id on every request.
 
 Stdout is JSON-RPC only. Diagnostics go to stderr.
 Exit 0 on clean EOF, 1 on transport error, 2 if backend never answers.
@@ -27,7 +27,7 @@ from typing import Any
 import httpx
 
 
-CLIENT_ID_HEADER = "X-Tonebox-Client-Id"
+CLIENT_ID_HEADER = "X-Tunebox-Client-Id"
 SESSION_HEADER = "mcp-session-id"
 HEALTH_TIMEOUT_S = 30.0
 DEFAULT_PORT = 17493
@@ -38,12 +38,12 @@ RETRYABLE_ERRORS = (httpx.ConnectError, httpx.ConnectTimeout)
 
 
 def _err(msg: str) -> None:
-    print(f"tonebox-mcp: {msg}", file=sys.stderr, flush=True)
+    print(f"tunebox-mcp: {msg}", file=sys.stderr, flush=True)
 
 
 def _base_url() -> tuple[str, str]:
-    host = os.environ.get("TONEBOX_HOST", "127.0.0.1")
-    port = int(os.environ.get("TONEBOX_PORT", str(DEFAULT_PORT)))
+    host = os.environ.get("TUNEBOX_HOST", "127.0.0.1")
+    port = int(os.environ.get("TUNEBOX_PORT", str(DEFAULT_PORT)))
     return f"http://{host}:{port}/mcp/", f"http://{host}:{port}/health"
 
 
@@ -252,7 +252,7 @@ async def _handle_request(
 
     def fail(reason: str) -> None:
         if not is_notification:
-            _write_error(request_id, f"Tonebox MCP proxy: {reason}")
+            _write_error(request_id, f"Tunebox MCP proxy: {reason}")
 
     if session.stale and session.initialize and method != "initialize":
         # An earlier recovery failed: this message gets the one handshake
@@ -307,13 +307,13 @@ async def _reconnect_and_send(
         fail(f"got HTTP {exc.status} after reconnecting")
     except (_SessionLost, _Unreachable, httpx.HTTPError) as exc:
         _err(f"retry failed: {exc!r}")
-        fail("Tonebox server unavailable; retry after reconnecting failed")
+        fail("Tunebox server unavailable; retry after reconnecting failed")
 
 
 async def _run() -> int:
     url, health_url = _base_url()
     forward_headers: dict[str, str] = {}
-    client_id = os.environ.get("TONEBOX_CLIENT_ID")
+    client_id = os.environ.get("TUNEBOX_CLIENT_ID")
     if client_id:
         forward_headers[CLIENT_ID_HEADER] = client_id
 
@@ -322,7 +322,7 @@ async def _run() -> int:
     async with httpx.AsyncClient(timeout=httpx.Timeout(300.0)) as client:
         if not await _wait_for_backend(client, health_url):
             _err(
-                f"timed out waiting for Tonebox at {health_url} — is the app open?"
+                f"timed out waiting for Tunebox at {health_url} — is the app open?"
             )
             return 2
 

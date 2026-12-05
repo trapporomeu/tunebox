@@ -117,7 +117,7 @@ async def list_design_starting_points():
 
 @router.post("/profiles/design/describe")
 async def describe_design_prompt(data: models.DescribeVoiceRequest):
-    """The attributes Tonebox reads from a voice description, exactly as it would be saved."""
+    """The attributes Tunebox reads from a voice description, exactly as it would be saved."""
     from ..services.voice_design import describe_voice
 
     try:
@@ -336,7 +336,7 @@ async def export_profile(
         safe_name = "".join(c for c in profile.name if c.isalnum() or c in (" ", "-", "_")).strip()
         if not safe_name:
             safe_name = "profile"
-        filename = f"profile-{safe_name}.tonebox.zip"
+        filename = f"profile-{safe_name}.tunebox.zip"
 
         return StreamingResponse(
             io.BytesIO(zip_bytes),

@@ -1,7 +1,7 @@
-"""Tonebox MCP tool implementations.
+"""Tunebox MCP tool implementations.
 
 Thin wrappers over existing services/routes. Tools are registered with
-underscore-separated names (``tonebox_speak`` etc.): MCP clients such as
+underscore-separated names (``tunebox_speak`` etc.): MCP clients such as
 Claude Desktop validate tool names against ``^[a-zA-Z0-9_-]{1,64}$`` and
 reject the whole tool list if any name contains a dot (#790).
 """
@@ -37,19 +37,19 @@ MCP_TRANSCRIBE_FORMATS = ("text", "json", "srt", "vtt")
 
 
 def register_tools(mcp: FastMCP) -> None:
-    """Attach all Tonebox tools to the given FastMCP instance."""
+    """Attach all Tunebox tools to the given FastMCP instance."""
 
     @mcp.tool(
-        name="tonebox_speak",
+        name="tunebox_speak",
         description=(
-            "Speak text in a Tonebox voice profile. Returns a generation id "
+            "Speak text in a Tunebox voice profile. Returns a generation id "
             "the caller can poll at /generate/{id}/status. Audio plays on the "
             "user's speakers and is saved to the Captures / History tab. "
             "Markdown (headings, emphasis, links, lists, code fences) is "
             "converted to plain speech first."
         ),
     )
-    async def tonebox_speak(
+    async def tunebox_speak(
         text: str,
         profile: str | None = None,
         engine: str | None = None,
@@ -89,7 +89,7 @@ def register_tools(mcp: FastMCP) -> None:
                 raise ValueError(
                     "No voice profile resolved. Pass `profile=` with a "
                     "voice profile name or id, or set a default voice in "
-                    "Tonebox → Settings → MCP."
+                    "Tunebox → Settings → MCP."
                 )
 
             binding = None
@@ -123,16 +123,16 @@ def register_tools(mcp: FastMCP) -> None:
             db.close()
 
     @mcp.tool(
-        name="tonebox_transcribe",
+        name="tunebox_transcribe",
         description=(
-            "Transcribe an audio clip to text using Tonebox's local Whisper. "
+            "Transcribe an audio clip to text using Tunebox's local Whisper. "
             "Pass exactly one of `audio_base64` (bytes as base64) or "
             "`audio_path` (absolute local file path — loopback callers only). "
             "`format` is `text` (default), `json` (adds timed `segments`), "
             "`srt` or `vtt` (adds the subtitle file as `subtitles`)."
         ),
     )
-    async def tonebox_transcribe(
+    async def tunebox_transcribe(
         audio_base64: str | None = None,
         audio_path: str | None = None,
         language: str | None = None,
@@ -149,7 +149,7 @@ def register_tools(mcp: FastMCP) -> None:
             )
 
         # Absolute-path mode: validate and transcribe in place. Restricted
-        # to loopback callers so a Tonebox bound on 0.0.0.0 doesn't double
+        # to loopback callers so a Tunebox bound on 0.0.0.0 doesn't double
         # as an unauthenticated arbitrary-local-file read primitive.
         if audio_path is not None:
             if not request_is_loopback():
@@ -188,13 +188,13 @@ def register_tools(mcp: FastMCP) -> None:
             tmp_path.unlink(missing_ok=True)
 
     @mcp.tool(
-        name="tonebox_list_captures",
+        name="tunebox_list_captures",
         description=(
             "List recent voice captures (dictations, recordings, uploads) "
             "with their transcripts. Most-recent first."
         ),
     )
-    async def tonebox_list_captures(
+    async def tunebox_list_captures(
         limit: int = 20, offset: int = 0
     ) -> dict[str, Any]:
         if not (1 <= limit <= 200):
@@ -216,13 +216,13 @@ def register_tools(mcp: FastMCP) -> None:
             db.close()
 
     @mcp.tool(
-        name="tonebox_list_profiles",
+        name="tunebox_list_profiles",
         description=(
             "List available voice profiles (both cloned voices and presets). "
-            "Use the returned `name` with tonebox_speak(profile=...)."
+            "Use the returned `name` with tunebox_speak(profile=...)."
         ),
     )
-    async def tonebox_list_profiles() -> dict[str, Any]:
+    async def tunebox_list_profiles() -> dict[str, Any]:
         db = next(get_db())
         try:
             profiles = await profiles_service.list_profiles(db)
@@ -335,7 +335,7 @@ async def _transcribe_file(
     ) and not whisper._is_model_cached(model_size):
         raise ValueError(
             f"Whisper model '{model_size}' is not yet downloaded. Open "
-            "Tonebox → Settings → Models to download it first."
+            "Tunebox → Settings → Models to download it first."
         )
 
     await load_stt_model(whisper, model_size)

@@ -2,7 +2,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Check } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import toneboxLogo from '@/assets/tonebox-logo.png';
+import tuneboxLogo from '@/assets/tunebox-logo.png';
 import { TitleBarDragRegion } from '@/components/TitleBarDragRegion';
 import { Button } from '@/components/ui/button';
 import { apiClient } from '@/lib/api/client';
@@ -180,7 +180,7 @@ export function SetupWizard() {
       <div className="flex flex-1 min-h-0">
         <aside className="w-64 shrink-0 border-r border-border bg-sidebar px-6 py-8 flex flex-col gap-8">
           <div className="flex items-center gap-3">
-            <img src={toneboxLogo} alt="" className="h-10 w-10 object-contain" />
+            <img src={tuneboxLogo} alt="" className="h-10 w-10 object-contain" />
             <span className="text-base font-semibold">{t('setup.title')}</span>
           </div>
           <ol className="space-y-1" aria-label={t('setup.title')}>

@@ -1,8 +1,8 @@
-"""The capability document served at ``GET /.well-known/tonebox``.
+"""The capability document served at ``GET /.well-known/tunebox``.
 
 Agents and SDK wrappers read it to find the OpenAI-compatible base URL, the
 MCP endpoint, the auth rules and the formats this server can produce, without
-probing each route. The ``tonebox_capabilities`` MCP tool returns the same
+probing each route. The ``tunebox_capabilities`` MCP tool returns the same
 document.
 """
 
@@ -35,14 +35,14 @@ def build_capabilities(base_url: str) -> dict[str, Any]:
 
     return {
         "schema_version": SCHEMA_VERSION,
-        "name": "Tonebox",
+        "name": "Tunebox",
         "version": __version__,
         "base_url": base_url,
         "auth": {
             "mode": "none",
             "description": (
                 "No API keys; an Authorization header is accepted and ignored. Browser requests must "
-                "name an allowed Host and Origin (TONEBOX_ALLOWED_HOSTS, TONEBOX_CORS_ORIGINS)."
+                "name an allowed Host and Origin (TUNEBOX_ALLOWED_HOSTS, TUNEBOX_CORS_ORIGINS)."
             ),
         },
         "openai": {
@@ -56,8 +56,8 @@ def build_capabilities(base_url: str) -> dict[str, Any]:
         "mcp": {
             "url": f"{base_url}/mcp",
             "transport": "streamable-http",
-            "stdio_shim": "tonebox-mcp",
-            "client_id_header": "X-Tonebox-Client-Id",
+            "stdio_shim": "tunebox-mcp",
+            "client_id_header": "X-Tunebox-Client-Id",
         },
         "speech": {
             "models": [*OPENAI_MODEL_ALIASES, *TTS_ENGINES],

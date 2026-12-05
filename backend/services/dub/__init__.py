@@ -1,5 +1,5 @@
 """Video and audio dubbing: projects, the staged job pipeline and its artifacts.
 
 Independent implementation; it mirrors VoiceStudio's dubbing behaviour only
-(see docs in the Tonebox dubbing spec), and shares no code with it.
+(see docs in the Tunebox dubbing spec), and shares no code with it.
 """

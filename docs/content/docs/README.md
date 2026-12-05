@@ -1,9 +1,9 @@
 ---
 title: "Documentation README"
-description: "Tonebox documentation development guide"
+description: "Tunebox documentation development guide"
 ---
 
-This directory contains the documentation for Tonebox, built with [Fumadocs](https://fumadocs.dev).
+This directory contains the documentation for Tunebox, built with [Fumadocs](https://fumadocs.dev).
 
 ## Development
 

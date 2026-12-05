@@ -1,5 +1,5 @@
 # ============================================================
-# Tonebox — Local TTS Server with Web UI
+# Tunebox — Local TTS Server with Web UI
 # 3-stage build: Frontend → Python deps → Runtime
 #
 # Build variants:
@@ -72,16 +72,16 @@ RUN pip install --no-cache-dir --prefix=/install \
 FROM python:3.12-slim
 
 # Create non-root user; the entrypoint joins GPU device groups at runtime.
-RUN groupadd -r tonebox && \
-    useradd -r -g tonebox -m -s /bin/bash tonebox
+RUN groupadd -r tunebox && \
+    useradd -r -g tunebox -m -s /bin/bash tunebox
 
 # Create HuggingFace cache directory for the named volume
-RUN mkdir -p /home/tonebox/.cache/huggingface \
-    && chown -R tonebox:tonebox /home/tonebox/.cache/huggingface
+RUN mkdir -p /home/tunebox/.cache/huggingface \
+    && chown -R tunebox:tunebox /home/tunebox/.cache/huggingface
 
 # Create voice generations directory for the named volume
 RUN mkdir -p /app/data/generations \
-    && chown -R tonebox:tonebox /app/data/generations
+    && chown -R tunebox:tunebox /app/data/generations
 
 WORKDIR /app
 
@@ -105,18 +105,18 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY --from=backend-builder /install /usr/local
 
 # Copy backend application code
-COPY --chown=tonebox:tonebox backend/ /app/backend/
+COPY --chown=tunebox:tunebox backend/ /app/backend/
 
 # GPL-3.0 text, source offer and third-party notices
 COPY legal/ /app/legal/
 COPY THIRD_PARTY_NOTICES.md /app/legal/THIRD_PARTY_NOTICES.md
 
 # Copy built frontend from frontend stage
-COPY --from=frontend --chown=tonebox:tonebox /build/web/dist /app/frontend/
+COPY --from=frontend --chown=tunebox:tunebox /build/web/dist /app/frontend/
 
 # Create data directories owned by non-root user
 RUN mkdir -p /app/data/generations /app/data/profiles /app/data/cache \
-    && chown -R tonebox:tonebox /app/data
+    && chown -R tunebox:tunebox /app/data
 
 # Expose the API port
 EXPOSE 17493
@@ -125,7 +125,7 @@ EXPOSE 17493
 HEALTHCHECK --interval=30s --timeout=10s --retries=3 --start-period=60s \
     CMD curl -f http://localhost:17493/health || exit 1
 
-# Entrypoint joins GPU groups then drops to the tonebox user.
+# Entrypoint joins GPU groups then drops to the tunebox user.
 # Normalize CRLF (a Windows checkout otherwise leaves the shebang as
 # `#!/bin/sh\r`, which Linux can't resolve — reported as a misleading
 # "no such file or directory" even though the file exists).

@@ -396,7 +396,7 @@ def recover_interrupted(db: Session) -> int:
     rows = db.query(DubJob).filter(DubJob.status.in_(ACTIVE_STATUSES)).all()
     for job in rows:
         job.status = "interrupted"
-        job.message = "Tonebox closed before this finished. Resume to continue."
+        job.message = "Tunebox closed before this finished. Resume to continue."
     db.commit()
     return len(rows)
 

@@ -1,7 +1,7 @@
 """
-Regression tests for the TONEBOX_CLOUD_ENABLED gate.
+Regression tests for the TUNEBOX_CLOUD_ENABLED gate.
 
-Tonebox Cloud ships off by default: the /cloud routes stay mounted but answer
+Tunebox Cloud ships off by default: the /cloud routes stay mounted but answer
 404 and never call out to the cloud host, and /health reports ``cloud_enabled`` so
 the app can hide the Settings → General section. Setting the variable turns
 both back on without a rebuild.
@@ -22,7 +22,7 @@ from backend import config
 from backend.database import get_db
 from backend.routes import cloud as cloud_routes
 
-CLOUD_ENV_VAR = "TONEBOX_CLOUD_ENABLED"
+CLOUD_ENV_VAR = "TUNEBOX_CLOUD_ENABLED"
 
 
 @pytest.fixture

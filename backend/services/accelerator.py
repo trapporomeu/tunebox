@@ -14,8 +14,8 @@ and ``/system/accelerator`` so the app can explain the fallback and suggest
 a fix.
 
 Overrides, strongest first:
-  1. ``TONEBOX_FORCE_CPU=1`` (documented escape hatch, see backends/base.py)
-  2. ``TONEBOX_DEVICE=auto|cpu|cuda|xpu|directml|mps|mlx``
+  1. ``TUNEBOX_FORCE_CPU=1`` (documented escape hatch, see backends/base.py)
+  2. ``TUNEBOX_DEVICE=auto|cpu|cuda|xpu|directml|mps|mlx``
   3. the persisted ``device_preference`` generation setting
 """
 
@@ -33,8 +33,8 @@ from typing import Any, Callable, Optional
 
 logger = logging.getLogger(__name__)
 
-DEVICE_ENV_VAR = "TONEBOX_DEVICE"
-FORCE_CPU_ENV_VAR = "TONEBOX_FORCE_CPU"
+DEVICE_ENV_VAR = "TUNEBOX_DEVICE"
+FORCE_CPU_ENV_VAR = "TUNEBOX_FORCE_CPU"
 DEVICE_PREFERENCES = ("auto", "cpu", "cuda", "xpu", "directml", "mps", "mlx")
 
 # Probe budget per device. Generous because the first CUDA call also pays for
@@ -136,18 +136,18 @@ def _classify_runtime_error(exc: BaseException, label: str) -> ProbeFailure:
         return ProbeFailure(
             "unsupported_arch",
             f"{label} has no compiled kernels in this build ({message}).",
-            "Your GPU architecture is not supported by the installed GPU backend. Update the GPU backend in Settings → GPU; if it still fails, Tonebox keeps running on CPU.",
+            "Your GPU architecture is not supported by the installed GPU backend. Update the GPU backend in Settings → GPU; if it still fails, Tunebox keeps running on CPU.",
         )
     if "driver" in lowered:
         return ProbeFailure(
             "driver_error",
             f"{label} driver error during the self-test ({message}).",
-            "Update your GPU driver to the latest version, then restart Tonebox.",
+            "Update your GPU driver to the latest version, then restart Tunebox.",
         )
     return ProbeFailure(
         "op_failed",
         f"{label} failed a basic compute test ({message}).",
-        "Update your GPU driver and restart Tonebox. Set the device to CPU in Settings to silence this check.",
+        "Update your GPU driver and restart Tunebox. Set the device to CPU in Settings to silence this check.",
     )
 
 
@@ -156,7 +156,7 @@ def _check_result(value: float, label: str) -> None:
         raise ProbeFailure(
             "wrong_result",
             f"{label} returned a wrong result in the self-test (got {value}, expected {_PROBE_EXPECTED:.0f}).",
-            "Update your GPU driver and restart Tonebox.",
+            "Update your GPU driver and restart Tunebox.",
         )
 
 
@@ -164,7 +164,7 @@ def _check_result(value: float, label: str) -> None:
 
 
 def _backend_variant() -> str:
-    return (os.environ.get("TONEBOX_BACKEND_VARIANT") or "").strip().lower()
+    return (os.environ.get("TUNEBOX_BACKEND_VARIANT") or "").strip().lower()
 
 
 def _detect_torch_candidates() -> list[SelfTestResult]:
@@ -249,12 +249,12 @@ def _probe_cuda(result: SelfTestResult) -> None:
             raise ProbeFailure(
                 "driver_missing",
                 "ROCm driver not found: the ROCm backend is installed but no AMD GPU is visible to it.",
-                "Install or update the AMD GPU driver (Adrenalin on Windows, amdgpu with ROCm on Linux), then restart Tonebox.",
+                "Install or update the AMD GPU driver (Adrenalin on Windows, amdgpu with ROCm on Linux), then restart Tunebox.",
             )
         raise ProbeFailure(
             "driver_missing",
             "NVIDIA driver not found: the CUDA backend is installed but no CUDA GPU is visible to it.",
-            "Install or update the NVIDIA driver to one that supports CUDA 12.8, then restart Tonebox.",
+            "Install or update the NVIDIA driver to one that supports CUDA 12.8, then restart Tunebox.",
         )
 
     if not rocm:
@@ -271,7 +271,7 @@ def _probe_cuda(result: SelfTestResult) -> None:
             if sm_archs and cc < sm_archs[0]:
                 fix = (
                     "This GPU is older than the oldest architecture the bundled CUDA build supports "
-                    f"(sm_{sm_archs[0]}). Tonebox runs on CPU on this machine."
+                    f"(sm_{sm_archs[0]}). Tunebox runs on CPU on this machine."
                 )
             else:
                 fix = "Update the CUDA backend in Settings → GPU to get a build with kernels for this GPU."
@@ -359,7 +359,7 @@ def _probe_mps(result: SelfTestResult) -> None:
         raise ProbeFailure(
             "driver_missing",
             "Metal Performance Shaders are not available on this Mac.",
-            "Update macOS to 14 or newer, then restart Tonebox.",
+            "Update macOS to 14 or newer, then restart Tunebox.",
         )
     result.details["bf16_supported"] = None
     try:

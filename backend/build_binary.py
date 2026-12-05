@@ -61,9 +61,9 @@ def build_server(cuda=False, rocm=False):
 
     Args:
         cuda: If True, build with CUDA support and name the binary
-              tonebox-server-cuda instead of tonebox-server.
+              tunebox-server-cuda instead of tunebox-server.
         rocm: If True, build with ROCm support and name the binary
-              tonebox-server-rocm instead of tonebox-server.
+              tunebox-server-rocm instead of tunebox-server.
     """
     if cuda and rocm:
         raise ValueError("Cannot build with both CUDA and ROCm support")
@@ -71,11 +71,11 @@ def build_server(cuda=False, rocm=False):
     backend_dir = Path(__file__).parent
 
     if rocm:
-        binary_name = "tonebox-server-rocm"
+        binary_name = "tunebox-server-rocm"
     elif cuda:
-        binary_name = "tonebox-server-cuda"
+        binary_name = "tunebox-server-cuda"
     else:
-        binary_name = "tonebox-server"
+        binary_name = "tunebox-server"
 
     # PyInstaller arguments
     # CUDA and ROCm builds use --onedir so we can split the output into two archives:
@@ -393,7 +393,7 @@ def build_server(cuda=False, rocm=False):
             "pykakasi",
             "--hidden-import",
             "loguru",
-            # MCP server — Streamable-HTTP endpoint and the 4 tonebox.* tools.
+            # MCP server — Streamable-HTTP endpoint and the 4 tunebox.* tools.
             # FastMCP pulls in a chain of deps (mcp, cyclopts, openapi-pydantic,
             # etc.) that don't auto-discover cleanly under PyInstaller, so we
             # collect them whole. Small compared to torch.
@@ -771,10 +771,10 @@ def build_server(cuda=False, rocm=False):
 
 
 def build_shim():
-    """Build the tonebox-mcp stdio shim as a tiny standalone binary.
+    """Build the tunebox-mcp stdio shim as a tiny standalone binary.
 
     This is the bridge for MCP clients that only speak stdio — it proxies
-    JSON-RPC to the main tonebox-server's /mcp endpoint. Keep it small: no
+    JSON-RPC to the main tunebox-server's /mcp endpoint. Keep it small: no
     torch, no ML deps, just httpx + asyncio.
     """
     backend_dir = Path(__file__).parent
@@ -783,7 +783,7 @@ def build_shim():
         "mcp_shim/__main__.py",
         "--onefile",
         "--name",
-        "tonebox-mcp",
+        "tunebox-mcp",
         # Stdio-only — no console hiding needed on Windows since the parent
         # MCP client is spawning this as a child process and wants stdio.
         "--hidden-import",
@@ -857,25 +857,25 @@ def build_shim():
 
     os.chdir(backend_dir)
     PyInstaller.__main__.run(args)
-    logger.info("Shim built: %s", backend_dir / "dist" / "tonebox-mcp")
+    logger.info("Shim built: %s", backend_dir / "dist" / "tunebox-mcp")
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Build tonebox binaries")
+    parser = argparse.ArgumentParser(description="Build tunebox binaries")
     parser.add_argument(
         "--cuda",
         action="store_true",
-        help="Build CUDA-enabled binary (tonebox-server-cuda)",
+        help="Build CUDA-enabled binary (tunebox-server-cuda)",
     )
     parser.add_argument(
         "--rocm",
         action="store_true",
-        help="Build ROCm-enabled binary (tonebox-server-rocm) for AMD GPUs",
+        help="Build ROCm-enabled binary (tunebox-server-rocm) for AMD GPUs",
     )
     parser.add_argument(
         "--shim",
         action="store_true",
-        help="Build the tonebox-mcp stdio shim binary instead of the server",
+        help="Build the tunebox-mcp stdio shim binary instead of the server",
     )
     cli_args = parser.parse_args()
     if cli_args.shim:

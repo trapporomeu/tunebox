@@ -88,7 +88,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='tonebox-server',
+    name='tunebox-server',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

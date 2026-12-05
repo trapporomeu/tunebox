@@ -1,7 +1,7 @@
 """Turn agent-written markdown into plain text a TTS engine can read aloud.
 
 Agents routinely send ``**bold**``, headings, links, code fences and bullet
-lists through the speak surfaces (POST /speak, the MCP ``tonebox_speak``
+lists through the speak surfaces (POST /speak, the MCP ``tunebox_speak``
 tool and the OpenAI-compatible POST /v1/audio/speech). Engines read the
 markup literally, so those entry points pass their text through
 :func:`to_speakable` first. POST /generate from the UI is left alone: people

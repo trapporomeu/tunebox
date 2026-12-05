@@ -60,7 +60,7 @@ export function isLocalServerUrl(url: string): boolean {
   }
 }
 
-export function isLoopbackToneboxServerUrl(url: string): boolean {
+export function isLoopbackTuneboxServerUrl(url: string): boolean {
   try {
     const parsed = new URL(url);
     return (
@@ -100,7 +100,7 @@ export const useServerStore = create<ServerStore>()(
       setCustomModelsDir: (dir) => set({ customModelsDir: dir }),
     }),
     {
-      name: 'tonebox-server',
+      name: 'tunebox-server',
     },
   ),
 );

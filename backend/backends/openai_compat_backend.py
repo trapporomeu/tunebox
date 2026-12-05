@@ -65,7 +65,7 @@ class OpenAICompatLLMBackend:
     def is_loaded(self) -> bool:
         """Return ``True`` unconditionally — the remote server owns model state.
 
-        Tonebox's shared plumbing polls ``is_loaded`` to decide whether
+        Tunebox's shared plumbing polls ``is_loaded`` to decide whether
         to show a "downloading model…" progress bar; since a remote
         endpoint has nothing to page in from this process's point of
         view, the answer is always yes.

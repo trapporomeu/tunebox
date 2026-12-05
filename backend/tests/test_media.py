@@ -59,16 +59,16 @@ def _streams(path: Path) -> list[dict]:
 def test_bundled_dir_wins_over_path(tmp_path, monkeypatch):
     fake = tmp_path / ("ffmpeg.exe" if sys.platform == "win32" else "ffmpeg")
     fake.write_text("")
-    monkeypatch.setenv("TONEBOX_FFMPEG_DIR", str(tmp_path))
+    monkeypatch.setenv("TUNEBOX_FFMPEG_DIR", str(tmp_path))
     assert ffmpeg_util.find_ffmpeg("ffmpeg") == str(fake)
 
 
 def test_frozen_build_looks_next_to_the_server(tmp_path, monkeypatch):
     fake = tmp_path / ("ffprobe.exe" if sys.platform == "win32" else "ffprobe")
     fake.write_text("")
-    monkeypatch.delenv("TONEBOX_FFMPEG_DIR", raising=False)
+    monkeypatch.delenv("TUNEBOX_FFMPEG_DIR", raising=False)
     monkeypatch.setattr(sys, "frozen", True, raising=False)
-    monkeypatch.setattr(sys, "executable", str(tmp_path / "tonebox-server"))
+    monkeypatch.setattr(sys, "executable", str(tmp_path / "tunebox-server"))
     assert ffmpeg_util.find_ffmpeg("ffprobe") == str(fake)
 
 

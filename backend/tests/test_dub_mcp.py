@@ -23,7 +23,7 @@ from backend.tests.test_dub_voice import (  # noqa: F401 - fixtures
     speechy,
 )
 
-DUB_TOOLS = ["tonebox_dub_start", "tonebox_dub_status", "tonebox_dub_get_lines", "tonebox_dub_export"]
+DUB_TOOLS = ["tunebox_dub_start", "tunebox_dub_status", "tunebox_dub_get_lines", "tunebox_dub_export"]
 
 
 def _call(client, name: str, args: dict):  # noqa: F811
@@ -72,9 +72,9 @@ async def test_dub_tools_are_listed_with_schemas():
         listed = {t.name: t for t in await mcp_client.list_tools()}
     for name in DUB_TOOLS:
         assert listed[name].description
-    start = listed["tonebox_dub_start"].inputSchema
+    start = listed["tunebox_dub_start"].inputSchema
     assert set(start["required"]) == {"path", "target_languages", "consent"}
-    assert listed["tonebox_dub_get_lines"].inputSchema["properties"]["format"]["enum"] == ["json", "srt"]
+    assert listed["tunebox_dub_get_lines"].inputSchema["properties"]["format"]["enum"] == ["json", "srt"]
 
 
 def test_start_refuses_without_consent_or_file(client, tmp_path, monkeypatch):  # noqa: F811
@@ -84,17 +84,17 @@ def test_start_refuses_without_consent_or_file(client, tmp_path, monkeypatch):  
     talk = tmp_path / "talk.wav"
     sf.write(talk, np.zeros(16000, dtype=np.float32), 16000)
 
-    err = _error(client, "tonebox_dub_start", {"path": str(talk), "target_languages": ["es"], "consent": False})
+    err = _error(client, "tunebox_dub_start", {"path": str(talk), "target_languages": ["es"], "consent": False})
     assert err["code"] == "consent_required"
-    err = _error(client, "tonebox_dub_start",
+    err = _error(client, "tunebox_dub_start",
                  {"path": str(tmp_path / "missing.mp4"), "target_languages": ["es"], "consent": True})
     assert err["code"] == "file_not_found"
-    err = _error(client, "tonebox_dub_start",
+    err = _error(client, "tunebox_dub_start",
                  {"path": str(talk), "target_languages": ["es"], "consent": True, "voice": "Nobody"})
     assert err["code"] == "voice_not_found"
-    assert _error(client, "tonebox_dub_status", {"project_id": "nope"})["code"] == "not_found"
+    assert _error(client, "tunebox_dub_status", {"project_id": "nope"})["code"] == "not_found"
     monkeypatch.setattr(dub_tools, "request_is_loopback", lambda: False)
-    err = _error(client, "tonebox_dub_start", {"path": str(talk), "target_languages": ["es"], "consent": True})
+    err = _error(client, "tunebox_dub_start", {"path": str(talk), "target_languages": ["es"], "consent": True})
     assert err["code"] == "path_not_allowed"
 
 
@@ -108,7 +108,7 @@ def test_mcp_flow_returns_a_playable_mp4(client, talk, tmp_path):  # noqa: F811
     db.commit()
     db.close()
 
-    started = _call(client, "tonebox_dub_start", {
+    started = _call(client, "tunebox_dub_start", {
         "path": str(talk), "target_languages": ["es"], "consent": True, "voice": "Me", "auto_generate": True,
     })
     assert started["expected_stages"][-1] == "mix@es"
@@ -117,7 +117,7 @@ def test_mcp_flow_returns_a_playable_mp4(client, talk, tmp_path):  # noqa: F811
 
     deadline = time.monotonic() + 180
     while True:
-        status = _call(client, "tonebox_dub_status", {"project_id": pid})
+        status = _call(client, "tunebox_dub_status", {"project_id": pid})
         if status["status"] not in ("preparing", "generating", "working"):
             break
         assert time.monotonic() < deadline, status
@@ -126,22 +126,22 @@ def test_mcp_flow_returns_a_playable_mp4(client, talk, tmp_path):  # noqa: F811
     assert status["languages"]["es"]["takes"]["ready"] == 2
     assert status["languages"]["es"]["mixed"] is True
 
-    lines = _call(client, "tonebox_dub_get_lines", {"project_id": pid, "language": "es"})["lines"]
+    lines = _call(client, "tunebox_dub_get_lines", {"project_id": pid, "language": "es"})["lines"]
     assert len(lines) == 2
     assert all(line["translation"]["text"] for line in lines)
-    srt = _call(client, "tonebox_dub_get_lines", {"project_id": pid, "language": "es", "format": "srt"})["srt"]
+    srt = _call(client, "tunebox_dub_get_lines", {"project_id": pid, "language": "es", "format": "srt"})["srt"]
     assert srt.startswith("1\n00:00:00")
-    assert _call(client, "tonebox_dub_get_lines", {"project_id": pid, "language": "es", "only_issues": True})[
+    assert _call(client, "tunebox_dub_get_lines", {"project_id": pid, "language": "es", "only_issues": True})[
         "lines"] == []
-    assert _error(client, "tonebox_dub_get_lines", {"project_id": pid, "language": "de"})["code"] == "unknown_language"
+    assert _error(client, "tunebox_dub_get_lines", {"project_id": pid, "language": "de"})["code"] == "unknown_language"
 
     out = tmp_path / "out" / "talk.es.mp4"
     out.parent.mkdir()
-    exported = _call(client, "tonebox_dub_export",
+    exported = _call(client, "tunebox_dub_export",
                      {"project_id": pid, "format": "mp4", "output_path": str(out)})
     if exported["status"] != "done":
         deadline = time.monotonic() + 120
-        while (job := _call(client, "tonebox_dub_status", {"project_id": pid, "job_id": exported["job_id"]})[
+        while (job := _call(client, "tunebox_dub_status", {"project_id": pid, "job_id": exported["job_id"]})[
                 "requested_job"])["status"] != "done":
             assert job["status"] in ("queued", "running"), job
             assert time.monotonic() < deadline
@@ -149,14 +149,14 @@ def test_mcp_flow_returns_a_playable_mp4(client, talk, tmp_path):  # noqa: F811
     assert exported["path"] == str(out)
     assert out.is_file()
     assert media.video_stream_hash(out) == media.video_stream_hash(talk)
-    assert str(out) in [e["path"] for e in _call(client, "tonebox_dub_status", {"project_id": pid})["exports"]]
+    assert str(out) in [e["path"] for e in _call(client, "tunebox_dub_status", {"project_id": pid})["exports"]]
 
-    err = _error(client, "tonebox_dub_export", {"project_id": pid, "format": "mp4", "output_path": str(out)})
+    err = _error(client, "tunebox_dub_export", {"project_id": pid, "format": "mp4", "output_path": str(out)})
     assert err["code"] == "exists"
-    srt_out = _call(client, "tonebox_dub_export", {"project_id": pid, "format": "srt", "language": "ES"})
+    srt_out = _call(client, "tunebox_dub_export", {"project_id": pid, "format": "srt", "language": "ES"})
     assert Path(srt_out["path"]).read_text(encoding="utf-8").startswith("1\n")
-    assert srt_out["path"] in [e["path"] for e in _call(client, "tonebox_dub_status", {"project_id": pid})["exports"]]
-    err = _error(client, "tonebox_dub_get_lines", {"project_id": pid, "language": "es", "format": "srt",
+    assert srt_out["path"] in [e["path"] for e in _call(client, "tunebox_dub_status", {"project_id": pid})["exports"]]
+    err = _error(client, "tunebox_dub_get_lines", {"project_id": pid, "language": "es", "format": "srt",
                                                     "only_issues": True})
     assert err["code"] == "invalid_request"
 

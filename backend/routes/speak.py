@@ -1,9 +1,9 @@
-"""POST /speak — REST wrapper around tonebox_speak for non-MCP callers.
+"""POST /speak — REST wrapper around tunebox_speak for non-MCP callers.
 
 Shell scripts, ACP, A2A, or any agent that doesn't speak MCP can hit this
 endpoint to play text through a cloned voice. Uses the same profile
 resolution and generation pipeline as the MCP tool, so per-client
-bindings (via X-Tonebox-Client-Id) work identically.
+bindings (via X-Tunebox-Client-Id) work identically.
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ async def speak(
     request: Request,
     db: Session = Depends(get_db),
 ):
-    """Speak text in a voice profile. Mirrors tonebox_speak (MCP).
+    """Speak text in a voice profile. Mirrors tunebox_speak (MCP).
 
     Response shape matches POST /generate — a ``GenerationResponse`` with
     ``status="generating"`` and an ``id`` the caller polls at
@@ -44,7 +44,7 @@ async def speak(
             detail="Nothing left to speak after removing markdown formatting.",
         )
 
-    client_id = request.headers.get("X-Tonebox-Client-Id")
+    client_id = request.headers.get("X-Tunebox-Client-Id")
     profile = resolve_profile(data.profile, client_id, db)
     if profile is None:
         if data.profile:
@@ -56,7 +56,7 @@ async def speak(
             status_code=400,
             detail=(
                 "No voice profile resolved. Pass `profile` (name or id), "
-                "or configure a default in Tonebox → Settings → MCP."
+                "or configure a default in Tunebox → Settings → MCP."
             ),
         )
 

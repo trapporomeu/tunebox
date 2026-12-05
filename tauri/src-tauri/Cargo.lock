@@ -5022,6 +5022,39 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e421abadd41a4225275504ea4d6566923418b7f05506fbc9c0fe86ba7396114b"
 
 [[package]]
+name = "tunebox"
+version = "0.7.1"
+dependencies = [
+ "base64 0.22.1",
+ "core-foundation-sys",
+ "coreaudio-sys",
+ "cpal",
+ "hound",
+ "keytap",
+ "objc",
+ "regex",
+ "reqwest",
+ "scopeguard",
+ "screencapturekit",
+ "serde",
+ "serde_json",
+ "symphonia",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-dialog",
+ "tauri-plugin-fs",
+ "tauri-plugin-process",
+ "tauri-plugin-shell",
+ "tauri-plugin-updater",
+ "tokio",
+ "wasapi",
+ "webkit2gtk",
+ "webview2-com",
+ "windows 0.62.2",
+ "windows-core 0.61.2",
+]
+
+[[package]]
 name = "typeid"
 version = "1.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5158,39 +5191,6 @@ name = "version_check"
 version = "0.9.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
-
-[[package]]
-name = "tonebox"
-version = "0.7.1"
-dependencies = [
- "base64 0.22.1",
- "core-foundation-sys",
- "coreaudio-sys",
- "cpal",
- "hound",
- "keytap",
- "objc",
- "regex",
- "reqwest",
- "scopeguard",
- "screencapturekit",
- "serde",
- "serde_json",
- "symphonia",
- "tauri",
- "tauri-build",
- "tauri-plugin-dialog",
- "tauri-plugin-fs",
- "tauri-plugin-process",
- "tauri-plugin-shell",
- "tauri-plugin-updater",
- "tokio",
- "wasapi",
- "webkit2gtk",
- "webview2-com",
- "windows 0.62.2",
- "windows-core 0.61.2",
-]
 
 [[package]]
 name = "vswhom"

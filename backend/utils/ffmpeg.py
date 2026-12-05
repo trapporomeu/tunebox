@@ -1,7 +1,7 @@
 """Locate ffmpeg and transcode WAV exports into compressed containers.
 
 Desktop builds ship an LGPL ffmpeg/ffprobe next to the server binary for
-dubbing; the Tauri shell also passes their folder as ``TONEBOX_FFMPEG_DIR``.
+dubbing; the Tauri shell also passes their folder as ``TUNEBOX_FFMPEG_DIR``.
 Source runs and Docker use whatever the user has installed. Export paths that
 need ffmpeg raise a clear ``RuntimeError`` when it is missing so the API can
 turn that into an actionable 503.
@@ -30,7 +30,7 @@ if sys.platform == "win32":
 MISSING_MESSAGE = (
     "ffmpeg is required for MP3/M4B export but was not found. Install it "
     "(macOS: brew install ffmpeg; Windows: winget install Gyan.FFmpeg; "
-    "Linux: apt install ffmpeg) and restart Tonebox, or export as WAV."
+    "Linux: apt install ffmpeg) and restart Tunebox, or export as WAV."
 )
 
 ENCODERS = {
@@ -49,7 +49,7 @@ def _exe_name(name: str) -> str:
 def bundled_dirs() -> list[Path]:
     """Folders that may hold the ffmpeg shipped with the app, most specific first."""
     dirs: list[Path] = []
-    override = os.environ.get("TONEBOX_FFMPEG_DIR")
+    override = os.environ.get("TUNEBOX_FFMPEG_DIR")
     if override:
         dirs.append(Path(override))
     if getattr(sys, "frozen", False):

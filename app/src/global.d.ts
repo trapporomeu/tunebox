@@ -1,5 +1,5 @@
 interface Window {
-  __toneboxServerStartedByApp?: boolean;
+  __tuneboxServerStartedByApp?: boolean;
 }
 
 declare module 'virtual:changelog' {

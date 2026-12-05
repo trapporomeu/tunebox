@@ -66,7 +66,7 @@ export interface EngineCapabilities {
   unavailable_reason: string | null;
 }
 
-/** What Tonebox reads from a voice description (backend services/voice_design.py). */
+/** What Tunebox reads from a voice description (backend services/voice_design.py). */
 export interface VoiceDesignAttributes {
   gender: string | null;
   age: string | null;
@@ -363,7 +363,7 @@ export interface HealthResponse {
   backend_type?: string;
   backend_variant?: string; // "cpu", "cuda", or "rocm"
   supports_rocm?: boolean; // AMD GPU on Windows or Linux (/dev/kfd) — the ROCm backend is applicable
-  cloud_enabled?: boolean; // TONEBOX_CLOUD_ENABLED on the backend — show the Cloud section
+  cloud_enabled?: boolean; // TUNEBOX_CLOUD_ENABLED on the backend — show the Cloud section
   accelerator?: AcceleratorReport;
 }
 

@@ -36,7 +36,7 @@ export const useAudioChannelStore = create<AudioChannelStore>()(
         })),
     }),
     {
-      name: 'tonebox-audio-channels',
+      name: 'tunebox-audio-channels',
     },
   ),
 );

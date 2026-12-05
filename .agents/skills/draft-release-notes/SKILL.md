@@ -65,7 +65,7 @@ Tie it to concrete shipped changes. No vague hype.>
 
 ### <Feature/Theme Group>
 - Bullet points with specifics
-- Reference PRs where available: ([#123](https://github.com/trapporomeu/tonebox/pull/123))
+- Reference PRs where available: ([#123](https://github.com/trapporomeu/tunebox/pull/123))
 
 ### <Another Group>
 - ...
@@ -73,7 +73,7 @@ Tie it to concrete shipped changes. No vague hype.>
 ### Bug Fixes
 - ...
 
-_Tonebox is free and open source._
+_Tunebox is free and open source._
 ```
 
 ### Style Guidelines

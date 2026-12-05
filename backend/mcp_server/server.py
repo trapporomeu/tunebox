@@ -2,7 +2,7 @@
 
 The MCP endpoint lives at ``/mcp`` (Streamable HTTP transport). Modern MCP
 clients (Claude Code, Cursor, Windsurf, VS Code MCP extensions) connect
-directly via URL; older stdio-only clients use the ``tonebox-mcp`` shim
+directly via URL; older stdio-only clients use the ``tunebox-mcp`` shim
 binary bundled with the desktop app.
 """
 
@@ -24,19 +24,19 @@ logger = logging.getLogger(__name__)
 
 
 def build_mcp_server() -> FastMCP:
-    """Create the FastMCP instance with Tonebox tools registered."""
+    """Create the FastMCP instance with Tunebox tools registered."""
     mcp = FastMCP(
-        name="tonebox",
+        name="tunebox",
         instructions=(
-            "Tonebox is a local voice I/O layer. Use `tonebox_speak` to "
-            "play text in a voice profile, `tonebox_transcribe` for "
+            "Tunebox is a local voice I/O layer. Use `tunebox_speak` to "
+            "play text in a voice profile, `tunebox_transcribe` for "
             "audio→text, and the `list_*` tools to discover voices, profiles, "
-            "languages and captures. `tonebox_design_voice` and "
-            "`tonebox_clone_voice` create voices; `tonebox_health` and "
-            "`tonebox_capabilities` report readiness and the API surface. "
-            "`tonebox_dub_start` dubs a video into other languages; poll "
-            "`tonebox_dub_status`, review `tonebox_dub_get_lines` and finish "
-            "with `tonebox_dub_export`. "
+            "languages and captures. `tunebox_design_voice` and "
+            "`tunebox_clone_voice` create voices; `tunebox_health` and "
+            "`tunebox_capabilities` report readiness and the API surface. "
+            "`tunebox_dub_start` dubs a video into other languages; poll "
+            "`tunebox_dub_status`, review `tunebox_dub_get_lines` and finish "
+            "with `tunebox_dub_export`. "
             "The `history://recent` resource holds the last 20 generations."
         ),
     )
@@ -72,7 +72,7 @@ def mount_into(
 def compose_lifespan(*lifespans):
     """Combine multiple async context managers into a single FastAPI lifespan.
 
-    Used by ``create_app`` to run the existing Tonebox startup/shutdown
+    Used by ``create_app`` to run the existing Tunebox startup/shutdown
     together with FastMCP's session manager (which MUST run in the
     ASGI lifespan for Streamable HTTP to work).
     """

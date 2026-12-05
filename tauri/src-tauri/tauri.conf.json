@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Tonebox",
+  "productName": "Tunebox",
   "version": "0.7.1",
-  "identifier": "com.trapporomeu.tonebox",
+  "identifier": "com.trapporomeu.tunebox",
   "build": {
     "beforeDevCommand": "bun run dev",
     "beforeBuildCommand": "bun run build",
@@ -14,8 +14,8 @@
     "targets": "all",
     "createUpdaterArtifacts": "v1Compatible",
     "externalBin": [
-      "binaries/tonebox-server",
-      "binaries/tonebox-mcp",
+      "binaries/tunebox-server",
+      "binaries/tunebox-mcp",
       "binaries/ffmpeg",
       "binaries/ffprobe"
     ],
@@ -42,7 +42,7 @@
     },
     "resources": {
       "gen/Assets.car": "./",
-      "gen/tonebox.icns": "./",
+      "gen/tunebox.icns": "./",
       "gen/partial.plist": "./",
       "../../legal/GPL-3.0.txt": "legal/GPL-3.0.txt",
       "../../legal/SOURCE_OFFER.md": "legal/SOURCE_OFFER.md",
@@ -77,8 +77,8 @@
       "open": "^(https?://|mailto:).+"
     },
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDZBQjBEQzUxMjdBQ0I1MTQKUldRVXRhd25VZHl3YWxmYnBiaXpZLzRyeTVGTzZsdHFLYUdGV2Y4QmNTN09wR3FKVDJCcXZLbFgK",
-      "endpoints": ["https://github.com/trapporomeu/tonebox/releases/latest/download/latest.json"]
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEQ2MDlCQTg5NUUxRTM2NkUKUldSdU5oNWVpYm9KMXUva0wvcnB5ZE5XSHhrSS83d1d0K1RNUDBjWnU4Z1kwaThFa1FWL0RCUVMK",
+      "endpoints": ["https://github.com/trapporomeu/tunebox/releases/latest/download/latest.json"]
     }
   }
 }

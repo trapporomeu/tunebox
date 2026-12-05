@@ -1,4 +1,4 @@
-// Shared TypeScript types for the tonebox application
+// Shared TypeScript types for the tunebox application
 
 export interface VoiceProfile {
   id: string;

@@ -1,11 +1,11 @@
 ---
 title: "Installation"
-description: "Download and install Tonebox on macOS, Windows, or Linux"
+description: "Download and install Tunebox on macOS, Windows, or Linux"
 ---
 
 ## Download
 
-Tonebox is available for macOS, Windows and Linux (x86_64).
+Tunebox is available for macOS, Windows and Linux (x86_64).
 
 <Cards>
   <Card title="macOS" icon={<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2c-1.5 0-2.8.4-3.9 1.1A5.5 5.5 0 0 0 4 2.5C2.5 2.5 1 4 1 6c0 3.5 2.5 6 5 7.5C5 16 4 18 4 20c0 1.5.5 2.5 1.5 3C6.5 23.5 8 24 9.5 24c2 0 3.5-.5 5-2 1.5 1.5 3 2 5 2 1.5 0 3-.5 4-1 1-.5 1.5-1.5 1.5-3 0-2-1-4-2-6.5 2.5-1.5 5-4 5-7.5 0-2-1.5-3.5-3-3.5-.9 0-2.1.4-3.1 1.1A6.5 6.5 0 0 0 12 2Z"/></svg>}>
@@ -23,25 +23,25 @@ Tonebox is available for macOS, Windows and Linux (x86_64).
 
 <Tabs items={["Apple Silicon", "Intel"]}>
   <Tab value="Apple Silicon">
-    Download: [tonebox_aarch64.app.tar.gz](https://github.com/trapporomeu/tonebox/releases/latest/download/tonebox_aarch64.app.tar.gz)
+    Download: [tunebox_aarch64.app.tar.gz](https://github.com/trapporomeu/tunebox/releases/latest/download/tunebox_aarch64.app.tar.gz)
 
     ```bash
     # Extract the archive
-    tar -xzf tonebox_aarch64.app.tar.gz
+    tar -xzf tunebox_aarch64.app.tar.gz
 
     # Move to Applications
-    mv Tonebox.app /Applications/
+    mv Tunebox.app /Applications/
     ```
   </Tab>
   <Tab value="Intel">
-    Download: [tonebox_x64.app.tar.gz](https://github.com/trapporomeu/tonebox/releases/latest/download/tonebox_x64.app.tar.gz)
+    Download: [tunebox_x64.app.tar.gz](https://github.com/trapporomeu/tunebox/releases/latest/download/tunebox_x64.app.tar.gz)
 
     ```bash
     # Extract the archive
-    tar -xzf tonebox_x64.app.tar.gz
+    tar -xzf tunebox_x64.app.tar.gz
 
     # Move to Applications
-    mv Tonebox.app /Applications/
+    mv Tunebox.app /Applications/
     ```
   </Tab>
 </Tabs>
@@ -50,12 +50,12 @@ Tonebox is available for macOS, Windows and Linux (x86_64).
 
 <Tabs items={["MSI Installer", "Setup Executable"]}>
   <Tab value="MSI Installer">
-    Download: [tonebox_x64_en-US.msi](https://github.com/trapporomeu/tonebox/releases/latest/download/tonebox_x64_en-US.msi)
+    Download: [tunebox_x64_en-US.msi](https://github.com/trapporomeu/tunebox/releases/latest/download/tunebox_x64_en-US.msi)
 
     Double-click the MSI file and follow the installation wizard.
   </Tab>
   <Tab value="Setup Executable">
-    Download: [tonebox_x64-setup.exe](https://github.com/trapporomeu/tonebox/releases/latest/download/tonebox_x64-setup.exe)
+    Download: [tunebox_x64-setup.exe](https://github.com/trapporomeu/tunebox/releases/latest/download/tunebox_x64-setup.exe)
 
     Run the executable and follow the installation wizard.
   </Tab>
@@ -63,25 +63,25 @@ Tonebox is available for macOS, Windows and Linux (x86_64).
 
 ### Linux
 
-Download `Tonebox_<version>_amd64.AppImage` or `Tonebox_<version>_amd64.deb` from the [latest release](https://github.com/trapporomeu/tonebox/releases/latest). Both are built for x86_64 and bundle the CPU server. Install the CUDA or ROCm backend from **Settings → GPU** (see [GPU Acceleration](/overview/gpu-acceleration)).
+Download `Tunebox_<version>_amd64.AppImage` or `Tunebox_<version>_amd64.deb` from the [latest release](https://github.com/trapporomeu/tunebox/releases/latest). Both are built for x86_64 and bundle the CPU server. Install the CUDA or ROCm backend from **Settings → GPU** (see [GPU Acceleration](/overview/gpu-acceleration)).
 
 <Tabs items={["AppImage", "Debian / Ubuntu"]}>
   <Tab value="AppImage">
     Runs on any distribution with glibc 2.35 or newer (Ubuntu 22.04+, Debian 12+, Fedora, Arch).
 
     ```bash
-    chmod +x Tonebox_*_amd64.AppImage
-    ./Tonebox_*_amd64.AppImage
+    chmod +x Tunebox_*_amd64.AppImage
+    ./Tunebox_*_amd64.AppImage
     ```
 
     The AppImage updates itself from inside the app. If it fails to mount because FUSE is not available (common in containers), run it with `APPIMAGE_EXTRACT_AND_RUN=1`.
   </Tab>
   <Tab value="Debian / Ubuntu">
     ```bash
-    sudo apt install ./Tonebox_*_amd64.deb
+    sudo apt install ./Tunebox_*_amd64.deb
     ```
 
-    Then start **Tonebox** from your application menu, or run `tonebox`. The app updates a deb install too: it downloads the next `.deb` and installs it with `dpkg`, asking for your password through `pkexec`.
+    Then start **Tunebox** from your application menu, or run `tunebox`. The app updates a deb install too: it downloads the next `.deb` and installs it with `dpkg`, asking for your password through `pkexec`.
   </Tab>
 </Tabs>
 
@@ -89,13 +89,13 @@ To build from source instead, see [Development setup](/developer/setup).
 
 ## First Launch
 
-When you launch Tonebox for the first time:
+When you launch Tunebox for the first time:
 
 1. **Model Download** — The TTS engine you generate with first will download its model automatically. Sizes range from ~350 MB (Kokoro) to ~8 GB (TADA 3B). Most users start with Qwen 1.7B (~3.5 GB).
 2. **Data Directory** — Voice profiles and generated audio are stored in:
-   - macOS: `~/Library/Application Support/sh.tonebox.app/`
-   - Windows: `%APPDATA%/sh.tonebox.app/`
-   - Linux: `~/.local/share/sh.tonebox.app/`
+   - macOS: `~/Library/Application Support/sh.tunebox.app/`
+   - Windows: `%APPDATA%/sh.tunebox.app/`
+   - Linux: `~/.local/share/sh.tunebox.app/`
 
 3. **Backend Server** — The bundled Python server starts automatically
 
@@ -126,7 +126,7 @@ When you launch Tonebox for the first time:
 
 After installation, verify everything works:
 
-1. Launch Tonebox
+1. Launch Tunebox
 2. Check the server status indicator in the bottom-left corner (should be green)
 3. Navigate to **Profiles** and create a test profile
 4. Generate a short audio clip to verify the TTS engine works

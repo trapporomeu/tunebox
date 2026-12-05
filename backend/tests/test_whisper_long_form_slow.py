@@ -5,11 +5,11 @@ speech ("I know.") between short silences. With Whisper's
 condition_on_previous_text on, turbo (PyTorch, CPU) repeats that phrase 29
 times there; with it off the longest repeat is 1-2.
 
-Runs only when TONEBOX_SLOW_STT_TESTS=1 and the turbo Whisper model is already
+Runs only when TUNEBOX_SLOW_STT_TESTS=1 and the turbo Whisper model is already
 in the Hugging Face cache, on whichever STT backend this platform uses (MLX on
 Apple Silicon, PyTorch elsewhere):
 
-    TONEBOX_SLOW_STT_TESTS=1 python -m pytest backend/tests/test_whisper_long_form_slow.py -v
+    TUNEBOX_SLOW_STT_TESTS=1 python -m pytest backend/tests/test_whisper_long_form_slow.py -v
 """
 
 import os
@@ -24,8 +24,8 @@ FIXTURE = Path(__file__).parent / "fixtures" / "long_form_final_window.ogg"
 MAX_REPEATS = 4
 
 pytestmark = pytest.mark.skipif(
-    os.environ.get("TONEBOX_SLOW_STT_TESTS") != "1",
-    reason="set TONEBOX_SLOW_STT_TESTS=1 to run the slow Whisper transcription test",
+    os.environ.get("TUNEBOX_SLOW_STT_TESTS") != "1",
+    reason="set TUNEBOX_SLOW_STT_TESTS=1 to run the slow Whisper transcription test",
 )
 
 

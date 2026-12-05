@@ -2,7 +2,7 @@ import { Link, useMatchRoute } from '@tanstack/react-router';
 import { AudioLines, Box, Captions, Film, type LucideIcon, Mic, Settings, Volume2, Wand2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import toneboxLogo from '@/assets/tonebox-logo.png';
+import tuneboxLogo from '@/assets/tunebox-logo.png';
 import { ReadinessStatusButton } from '@/components/Readiness/ReadinessStatusButton';
 import { cn } from '@/lib/utils/cn';
 import { usePlatform } from '@/platform/PlatformContext';
@@ -49,7 +49,7 @@ export function Sidebar({ isMacOS }: SidebarProps) {
     >
       {/* Logo: goes to the home (generate) page */}
       <Link to="/" className="mb-2 rounded-full" aria-label={t('nav.generate')}>
-        <img src={toneboxLogo} alt="Tonebox" className="sidebar-logo w-12 h-12 object-contain" />
+        <img src={tuneboxLogo} alt="Tunebox" className="sidebar-logo w-12 h-12 object-contain" />
       </Link>
 
       {/* Navigation Buttons */}

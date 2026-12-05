@@ -1,4 +1,4 @@
-//! Mirrors Tonebox's push-to-talk chord usage: MetaRight+AltRight fires
+//! Mirrors Tunebox's push-to-talk chord usage: MetaRight+AltRight fires
 //! a "recording started / stopped" log.
 
 use std::time::{Duration, Instant};

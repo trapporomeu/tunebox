@@ -91,7 +91,7 @@ def test_every_build_variant_uses_pyi_hooks_dir(variant):
 
 
 def test_committed_spec_uses_pyi_hooks_dir():
-    tree = ast.parse((BACKEND_DIR / "tonebox-server.spec").read_text())
+    tree = ast.parse((BACKEND_DIR / "tunebox-server.spec").read_text())
     hookspath = next(
         keyword.value
         for node in ast.walk(tree)

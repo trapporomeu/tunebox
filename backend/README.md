@@ -1,4 +1,4 @@
-# Tonebox Backend
+# Tunebox Backend
 
 FastAPI server powering voice cloning, speech generation, and audio processing. Runs locally as a Tauri sidecar or standalone via `python -m backend.main`.
 
@@ -120,7 +120,7 @@ curl "http://localhost:17493/captures/{id}/transcript?format=vtt"
 | Method | Path | Body | Returns |
 |--------|------|------|---------|
 | `GET` | `/profiles/design/starting-points` | none | `{"starting_points": [{"id", "description", "attributes", "tips"}]}`, the starting points the Describe a voice form offers |
-| `POST` | `/profiles/design/describe` | `{"description": string}` (at most 2000 characters) | `{"description", "attributes": {"gender", "age", "pitch", "pace", "accent", "tone"}, "tips": [...]}`, what Tonebox reads from the description. Unset attributes are `null`; `tone` is a list. Empty or whitespace-only text returns 400 |
+| `POST` | `/profiles/design/describe` | `{"description": string}` (at most 2000 characters) | `{"description", "attributes": {"gender", "age", "pitch", "pace", "accent", "tone"}, "tips": [...]}`, what Tunebox reads from the description. Unset attributes are `null`; `tone` is a list. Empty or whitespace-only text returns 400 |
 
 ### Engine capabilities
 
@@ -159,14 +159,14 @@ A dub project holds one source file, its lines, and a translation and take per t
 
 ```
 {data_dir}/
-  tonebox.db             # SQLite database
+  tunebox.db             # SQLite database
   profiles/{id}/          # Voice samples per profile
   generations/            # Generated audio files
   cache/                  # Voice prompt cache (memory + disk)
   backends/               # Downloaded CUDA binary (if applicable)
 ```
 
-Default location is the OS-specific app data directory. Override with `--data-dir` or the `TONEBOX_DATA_DIR` environment variable.
+Default location is the OS-specific app data directory. Override with `--data-dir` or the `TUNEBOX_DATA_DIR` environment variable.
 
 ## Code quality
 

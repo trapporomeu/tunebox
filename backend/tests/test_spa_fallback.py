@@ -15,7 +15,7 @@ BROWSER = {"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;
 
 
 def _client(tmp_path):
-    (tmp_path / "index.html").write_text("<!doctype html><title>Tonebox</title>")
+    (tmp_path / "index.html").write_text("<!doctype html><title>Tunebox</title>")
     (tmp_path / "favicon.ico").write_bytes(b"icon")
     app = FastAPI()
 

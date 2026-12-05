@@ -4,8 +4,8 @@
     {
       "layers": [
         {
-          "image-name": "Tonebox_Microphone.png",
-          "name": "Tonebox_Microphone",
+          "image-name": "Tunebox_Microphone.png",
+          "name": "Tunebox_Microphone",
           "position": {
             "scale": 0.36,
             "translation-in-points": [0.140625, 270.1875]

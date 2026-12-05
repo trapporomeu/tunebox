@@ -8,7 +8,7 @@ program header asks for an executable stack ("cannot enable executable stack
 as shared object requires: Invalid argument"). A Linux sidecar that bundles
 such a library (libpython among them on some Python builds) then fails to
 start on Fedora 42+, Arch and other current distributions. None of the
-libraries Tonebox bundles execute code on the stack, so the flag is cleared
+libraries Tunebox bundles execute code on the stack, so the flag is cleared
 in place.
 
 Usage:

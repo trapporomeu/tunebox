@@ -6,7 +6,7 @@ set -e
 # Determine platform
 PLATFORM=$(rustc --print host-tuple 2>/dev/null || echo "unknown")
 
-echo "Building Tonebox sidecars for platform: $PLATFORM"
+echo "Building Tunebox sidecars for platform: $PLATFORM"
 
 # Build Python binary
 # Resolve PATH to absolute paths before changing directory
@@ -39,9 +39,9 @@ copy_sidecar() {
 }
 
 python build_binary.py
-copy_sidecar tonebox-server
+copy_sidecar tunebox-server
 
 python build_binary.py --shim
-copy_sidecar tonebox-mcp
+copy_sidecar tunebox-mcp
 
 echo "Build complete!"

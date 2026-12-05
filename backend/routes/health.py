@@ -28,7 +28,7 @@ async def root():
     index = _frontend_dir / "index.html"
     if index.is_file():
         return FileResponse(index, media_type="text/html")
-    return {"message": "tonebox API", "version": __version__}
+    return {"message": "tunebox API", "version": __version__}
 
 
 @router.post("/shutdown")
@@ -221,7 +221,7 @@ def _collect_health() -> models.HealthResponse:
         gpu_type=gpu_type,
         vram_used_mb=vram_used,
         backend_type=backend_type,
-        backend_variant=os.environ.get("TONEBOX_BACKEND_VARIANT", default_variant),
+        backend_variant=os.environ.get("TUNEBOX_BACKEND_VARIANT", default_variant),
         supports_rocm=is_amd_rocm_capable(),
         gpu_compatibility_warning=gpu_compat_warning,
         cloud_enabled=config.is_cloud_enabled(),
@@ -280,7 +280,7 @@ async def filesystem_health():
         writable = False
         error = None
         if exists:
-            probe = dir_path / ".tonebox_probe"
+            probe = dir_path / ".tunebox_probe"
             try:
                 probe.write_text("ok")
                 probe.unlink()

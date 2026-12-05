@@ -28,7 +28,7 @@
       "needsAttention": "Algo precisa de atenção"
     },
     "serverDown": {
-      "title": "O mecanismo do Tonebox não está em execução.",
+      "title": "O mecanismo do Tunebox não está em execução.",
       "openLogs": "Abrir logs"
     },
     "dictate": {
@@ -174,13 +174,13 @@
       },
       "inputMonitoring": {
         "label": "Permissão de Monitoramento de Entrada",
-        "ready": "O macOS permite que o Tonebox detecte seu atalho global.",
-        "missing": "O macOS precisa permitir que o Tonebox detecte o atalho global.",
+        "ready": "O macOS permite que o Tunebox detecte seu atalho global.",
+        "missing": "O macOS precisa permitir que o Tunebox detecte o atalho global.",
         "openSettings": "Abrir Ajustes"
       },
       "accessibility": {
         "label": "Permissão de Acessibilidade",
-        "ready": "O Tonebox pode colar transcrições em outros apps.",
+        "ready": "O Tunebox pode colar transcrições em outros apps.",
         "missing": "Necessária para que as transcrições possam ser coladas no app em foco.",
         "openSettings": "Abrir Ajustes"
       }
@@ -188,19 +188,19 @@
     "permissions": {
       "accessibility": {
         "title": "Conceda a permissão de Acessibilidade para ativar a colagem automática",
-        "body": "O Tonebox precisa de <path>Ajustes do Sistema → Privacidade e Segurança → Acessibilidade</path> para colar transcrições em outros apps. Seu ditado ainda aparece na aba Capturas sem isso.",
+        "body": "O Tunebox precisa de <path>Ajustes do Sistema → Privacidade e Segurança → Acessibilidade</path> para colar transcrições em outros apps. Seu ditado ainda aparece na aba Capturas sem isso.",
         "openSettings": "Abrir Ajustes",
         "recheck": "Já ativei",
         "rechecking": "Verificando…",
-        "stillMissing": "Ainda não detectado. O macOS geralmente exige fechar e reabrir o Tonebox depois de alternar a permissão."
+        "stillMissing": "Ainda não detectado. O macOS geralmente exige fechar e reabrir o Tunebox depois de alternar a permissão."
       },
       "inputMonitoring": {
         "title": "Conceda Monitoramento de Entrada para ativar o atalho global",
-        "body": "O Tonebox precisa de <path>Ajustes do Sistema → Privacidade e Segurança → Monitoramento de Entrada</path> para detectar sua combinação de ditado. A opção está ligada, mas o macOS está bloqueando os eventos de tecla até você permitir.",
+        "body": "O Tunebox precisa de <path>Ajustes do Sistema → Privacidade e Segurança → Monitoramento de Entrada</path> para detectar sua combinação de ditado. A opção está ligada, mas o macOS está bloqueando os eventos de tecla até você permitir.",
         "openSettings": "Abrir Ajustes",
         "recheck": "Já ativei",
         "rechecking": "Verificando…",
-        "stillMissing": "Ainda não detectado. O macOS geralmente exige fechar e reabrir o Tonebox depois de alternar a permissão."
+        "stillMissing": "Ainda não detectado. O macOS geralmente exige fechar e reabrir o Tunebox depois de alternar a permissão."
       }
     }
   },
@@ -956,7 +956,7 @@
     "createVoice": "Criar Voz",
     "import": {
       "invalidTitle": "Tipo de arquivo inválido",
-      "invalidDescription": "Selecione um arquivo .tonebox.zip válido",
+      "invalidDescription": "Selecione um arquivo .tunebox.zip válido",
       "successTitle": "Perfil importado",
       "successDescription": "Perfil de voz importado com sucesso",
       "failedTitle": "Falha ao importar o perfil",
@@ -979,7 +979,7 @@
     },
     "language": {
       "label": "Idioma",
-      "description": "Escolha o idioma de exibição do Tonebox."
+      "description": "Escolha o idioma de exibição do Tunebox."
     },
     "theme": {
       "label": "Tema",
@@ -1000,7 +1000,7 @@
       },
       "serverUrl": {
         "title": "URL do Servidor",
-        "description": "O endereço do seu servidor backend do Tonebox.",
+        "description": "O endereço do seu servidor backend do Tunebox.",
         "invalidUrl": "Digite uma URL válida",
         "updatedTitle": "URL do servidor atualizada",
         "updatedDescription": "Conectado a {{url}}"
@@ -1055,7 +1055,7 @@
       },
       "api": {
         "title": "Acesso à API",
-        "description": "Integre o Tonebox ao seu fluxo de trabalho via API REST em <code>{{url}}</code>",
+        "description": "Integre o Tunebox ao seu fluxo de trabalho via API REST em <code>{{url}}</code>",
         "viewReference": "Ver a referência completa da API",
         "endpoints": {
           "generate": "Gerar fala",
@@ -1149,7 +1149,7 @@
         },
         "autoPaste": {
           "title": "Colar automaticamente no campo de texto em foco",
-          "description": "Se um campo de texto estiver em foco em outro app, cola diretamente nele. O Tonebox salva e restaura o que estava na sua área de transferência."
+          "description": "Se um campo de texto estiver em foco em outro app, cola diretamente nele. O Tunebox salva e restaura o que estava na sua área de transferência."
         }
       },
       "transcription": {
@@ -1157,7 +1157,7 @@
         "description": "Escolha qual modelo de fala para texto roda nas suas capturas.",
         "model": {
           "title": "Modelo de transcrição",
-          "description": "O Whisper vem com o Tonebox e roda inteiramente na sua máquina.",
+          "description": "O Whisper vem com o Tunebox e roda inteiramente na sua máquina.",
           "base": "Whisper Base · 74M · {{tail}}",
           "small": "Whisper Small · 244M · {{tail}}",
           "medium": "Whisper Medium · 769M · {{tail}}",
@@ -1233,7 +1233,7 @@
       },
       "storage": {
         "title": "Armazenamento",
-        "description": "As capturas são salvas como arquivos pareados de áudio e transcrição no seu diretório de dados do Tonebox.",
+        "description": "As capturas são salvas como arquivos pareados de áudio e transcrição no seu diretório de dados do Tunebox.",
         "retention": {
           "title": "Retenção",
           "description": "Por quanto tempo manter as capturas. Vale tanto para áudio quanto para transcrições.",
@@ -1250,7 +1250,7 @@
       },
       "sidebar": {
         "aboutTitle": "Sobre as Capturas",
-        "aboutBody": "Segure um atalho em qualquer lugar da sua máquina, fale, e o Tonebox transforma sua voz em texto. Reproduza-o em qualquer voz clonada, cole-o em qualquer app ou envie-o ao seu agente de programação.",
+        "aboutBody": "Segure um atalho em qualquer lugar da sua máquina, fale, e o Tunebox transforma sua voz em texto. Reproduza-o em qualquer voz clonada, cole-o em qualquer app ou envie-o ao seu agente de programação.",
         "differencesTitle": "O que muda",
         "local": {
           "title": "Totalmente local.",
@@ -1266,14 +1266,14 @@
         },
         "windowsCaveat": {
           "title": "Atenção no Windows",
-          "body": "O atalho não dispara enquanto o próprio Tonebox ou qualquer app rodando como administrador estiver em foco. Estamos trabalhando nisso."
+          "body": "O atalho não dispara enquanto o próprio Tunebox ou qualquer app rodando como administrador estiver em foco. Estamos trabalhando nisso."
         }
       }
     },
     "mcp": {
       "install": {
         "title": "Instalar no seu agente",
-        "description": "O Tonebox expõe um servidor MCP local sempre que o app está aberto. Cole um destes trechos na configuração de MCP do seu agente.",
+        "description": "O Tunebox expõe um servidor MCP local sempre que o app está aberto. Cole um destes trechos na configuração de MCP do seu agente.",
         "http": {
           "title": "HTTP (recomendado)",
           "description": "Para clientes que falam MCP via HTTP — Claude Code, Cursor, Windsurf, VS Code."
@@ -1291,15 +1291,15 @@
       },
       "defaultVoice": {
         "title": "Voz padrão",
-        "description": "Usada quando um agente chama tonebox_speak sem um perfil específico e não tem vínculo por cliente.",
+        "description": "Usada quando um agente chama tunebox_speak sem um perfil específico e não tem vínculo por cliente.",
         "label": "Voz de reprodução padrão",
         "labelHint": "Compartilhada com o menu 'Reproduzir como voz' da aba Capturas — uma voz padrão para reprodução passiva.",
         "none": "(nenhuma)"
       },
       "bindings": {
         "title": "Voz por agente",
-        "description": "Vincule agentes específicos a vozes específicas para saber quem está falando sem olhar. O agente se identifica pelo cabeçalho X-Tonebox-Client-Id (ou pela variável de ambiente TONEBOX_CLIENT_ID no stdio).",
-        "empty": "Nenhum vínculo ainda. Adicione um abaixo e configure seu cliente MCP para enviar o <code>X-Tonebox-Client-Id</code> correspondente.",
+        "description": "Vincule agentes específicos a vozes específicas para saber quem está falando sem olhar. O agente se identifica pelo cabeçalho X-Tunebox-Client-Id (ou pela variável de ambiente TUNEBOX_CLIENT_ID no stdio).",
+        "empty": "Nenhum vínculo ainda. Adicione um abaixo e configure seu cliente MCP para enviar o <code>X-Tunebox-Client-Id</code> correspondente.",
         "lastSeen": "visto pela última vez {{when}}",
         "lastSeenTitle": "Visto pela última vez {{when}}",
         "neverConnected": "nunca conectado",
@@ -1314,7 +1314,7 @@
       },
       "sidebar": {
         "aboutTitle": "Sobre o MCP",
-        "aboutBody": "O Model Context Protocol permite que seu agente de programação com IA — Claude Code, Cursor, Windsurf — chame as ferramentas do Tonebox. Fale em uma voz clonada, transcreva áudio, navegue pelas capturas.",
+        "aboutBody": "O Model Context Protocol permite que seu agente de programação com IA — Claude Code, Cursor, Windsurf — chame as ferramentas do Tunebox. Fale em uma voz clonada, transcreva áudio, navegue pelas capturas.",
         "toolsTitle": "Ferramentas disponíveis",
         "tools": {
           "speak": "Falar texto em um perfil de voz.",
@@ -1375,7 +1375,7 @@
         "switchCpu": "Falha ao mudar para CPU",
         "deleteCuda": "Falha ao excluir o backend CUDA"
       },
-      "footer": "O Tonebox detecta e usa automaticamente a melhor GPU disponível no seu sistema. Em Macs com Apple Silicon, o backend MLX roda nativamente no Neural Engine e na GPU via Metal Performance Shaders (MPS), sem configuração adicional. No Windows e no Linux, você pode baixar backends opcionais CUDA (NVIDIA) ou ROCm (AMD) para inferência acelerada por hardware. Intel XPU e DirectML também são suportados quando disponíveis através do PyTorch. Quando nenhuma GPU é detectada, o Tonebox recorre à CPU — todos os motores ainda funcionam, só que mais devagar."
+      "footer": "O Tunebox detecta e usa automaticamente a melhor GPU disponível no seu sistema. Em Macs com Apple Silicon, o backend MLX roda nativamente no Neural Engine e na GPU via Metal Performance Shaders (MPS), sem configuração adicional. No Windows e no Linux, você pode baixar backends opcionais CUDA (NVIDIA) ou ROCm (AMD) para inferência acelerada por hardware. Intel XPU e DirectML também são suportados quando disponíveis através do PyTorch. Quando nenhuma GPU é detectada, o Tunebox recorre à CPU — todos os motores ainda funcionam, só que mais devagar."
     },
     "logs": {
       "title": "Logs do Servidor",
@@ -1398,7 +1398,7 @@
       "legal": {
         "open": "Licenses and source offer",
         "title": "Licenses and source offer",
-        "description": "Tonebox's source is MIT. The distributed binaries bundle GPL-3.0 components and are distributed under GPL-3.0.",
+        "description": "Tunebox's source is MIT. The distributed binaries bundle GPL-3.0 components and are distributed under GPL-3.0.",
         "sourceOffer": "Source offer",
         "gpl": "GPL-3.0",
         "thirdParty": "Third-party notices"
@@ -1513,21 +1513,21 @@
     "title": "O acesso ao microfone está bloqueado",
     "blockedError": "O acesso ao microfone está bloqueado.",
     "body": {
-      "windows": "O Tonebox não pode usar seu microfone porque o acesso foi negado. Se o Windows estiver bloqueando, escolha Abrir configurações de privacidade, ative Acesso ao microfone e Permitir que aplicativos da área de trabalho acessem seu microfone e depois escolha Tentar novamente.",
-      "macos": "O Tonebox não pode usar seu microfone porque o acesso foi negado. Escolha Abrir configurações de privacidade e ative o Tonebox em Privacidade e Segurança → Microfone. O macOS aplica a alteração depois que você fecha e abre o Tonebox novamente.",
-      "linux": "O Tonebox não pode usar seu microfone porque o acesso foi negado. Verifique se há um microfone conectado e se as configurações de som ou privacidade do seu desktop permitem que o Tonebox o use, depois escolha Tentar novamente.",
+      "windows": "O Tunebox não pode usar seu microfone porque o acesso foi negado. Se o Windows estiver bloqueando, escolha Abrir configurações de privacidade, ative Acesso ao microfone e Permitir que aplicativos da área de trabalho acessem seu microfone e depois escolha Tentar novamente.",
+      "macos": "O Tunebox não pode usar seu microfone porque o acesso foi negado. Escolha Abrir configurações de privacidade e ative o Tunebox em Privacidade e Segurança → Microfone. O macOS aplica a alteração depois que você fecha e abre o Tunebox novamente.",
+      "linux": "O Tunebox não pode usar seu microfone porque o acesso foi negado. Verifique se há um microfone conectado e se as configurações de som ou privacidade do seu desktop permitem que o Tunebox o use, depois escolha Tentar novamente.",
       "browser": "Seu navegador bloqueou o acesso ao microfone nesta página. Clique no ícone de configurações do site ao lado da barra de endereços, permita o microfone e depois escolha Tentar novamente."
     },
     "stillBlocked": {
       "default": "O acesso ao microfone continua bloqueado. Verifique as configurações acima e tente novamente.",
-      "macos": "O acesso ao microfone continua bloqueado. Se você acabou de ativá-lo, feche e abra o Tonebox novamente."
+      "macos": "O acesso ao microfone continua bloqueado. Se você acabou de ativá-lo, feche e abra o Tunebox novamente."
     },
     "retry": "Tentar novamente",
     "retrying": "Tentando…",
     "openSettings": "Abrir configurações de privacidade"
   },
   "setup": {
-    "title": "Configurar o Tonebox",
+    "title": "Configurar o Tunebox",
     "subtitle": "Alguns passos rápidos até sua primeira voz. Você pode pular qualquer um deles.",
     "stepOf": "Etapa {{current}} de {{total}}",
     "steps": {
@@ -1540,7 +1540,7 @@
       "skip": "Pular configuração",
       "back": "Voltar",
       "continue": "Continuar",
-      "finish": "Abrir o Tonebox",
+      "finish": "Abrir o Tunebox",
       "recheck": "Verificar de novo",
       "download": "Baixar {{size}}",
       "useVoice": "Usar esta voz",
@@ -1551,7 +1551,7 @@
     },
     "check": {
       "title": "Verificando este computador",
-      "description": "O Tonebox analisa seu hardware para escolher um mecanismo de voz que funcione bem aqui.",
+      "description": "O Tunebox analisa seu hardware para escolher um mecanismo de voz que funcione bem aqui.",
       "running": "Verificando…",
       "failed": "Não foi possível fazer a verificação: {{error}}",
       "probe": {
@@ -1567,7 +1567,7 @@
       "cacheNotWritable": "Não é possível gravar aqui: {{error}}",
       "diskLow": "{{value}} · apertado para baixar modelos",
       "cpuOnly": "Roda na CPU. Espere alguns segundos por frase. Escolhemos um mecanismo leve para você.",
-      "selfTestFailed": "O autoteste da GPU falhou, então o Tonebox usa a CPU. {{reason}}",
+      "selfTestFailed": "O autoteste da GPU falhou, então o Tunebox usa a CPU. {{reason}}",
       "selfTestPending": "Testando a GPU…",
       "networkOk": "{{host}} · {{latency}} ms",
       "networkSlow": "{{host}} · {{latency}} ms, os downloads podem ficar lentos",
@@ -1613,7 +1613,7 @@
     "privacy": {
       "title": "Sua voz fica neste computador",
       "local": "Textos, gravações e vozes são processados e armazenados neste computador. Nada é enviado.",
-      "network": "O Tonebox só se conecta à internet para baixar os modelos que você escolher e, no app para desktop, para verificar atualizações.",
+      "network": "O Tunebox só se conecta à internet para baixar os modelos que você escolher e, no app para desktop, para verificar atualizações.",
       "noAccount": "Não há conta para criar nem rastreamento de uso para desativar."
     },
     "try": {
@@ -1625,7 +1625,7 @@
       "renderedIn": "Gerado em {{seconds}} s",
       "play": "Ouvir de novo",
       "failed": "Não funcionou: {{error}}",
-      "noVoice": "Ainda não há uma voz inicial. Volte para escolher uma ou abra o Tonebox e baixe uma depois.",
+      "noVoice": "Ainda não há uma voz inicial. Volte para escolher uma ou abra o Tunebox e baixe uma depois.",
       "sttTitle": "Teste de ditado",
       "sttAction": "Reproduzir uma amostra",
       "sttRunning": "Transcrevendo…",
@@ -1666,7 +1666,7 @@
   },
   "shortcuts": {
     "title": "Atalhos de teclado",
-    "description": "Os atalhos que funcionam agora no Tonebox.",
+    "description": "Os atalhos que funcionam agora no Tunebox.",
     "scopes": {
       "global": "Em qualquer lugar",
       "generate": "Gerar",
@@ -1723,7 +1723,7 @@
     },
     "empty": {
       "title": "Dub a video into another language",
-      "description": "Tonebox transcribes it, translates each line, and speaks it in the original voice.",
+      "description": "Tunebox transcribes it, translates each line, and speaks it in the original voice.",
       "drop": "Drop a video or audio file here",
       "browse": "Choose a file",
       "formats": "MP4, MOV, MKV, WebM, M4V, WAV, MP3, M4A, FLAC or OGG"
@@ -1741,7 +1741,7 @@
       "setUp": "Set up",
       "builtin": "Built-in",
       "custom": "Custom",
-      "noFfmpeg": "ffmpeg wasn't found, so video and audio can't be read. Install ffmpeg and restart Tonebox."
+      "noFfmpeg": "ffmpeg wasn't found, so video and audio can't be read. Install ffmpeg and restart Tunebox."
     },
     "import": {
       "title": "New dub",

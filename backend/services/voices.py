@@ -1,6 +1,6 @@
 """One voice list for every API surface: saved profiles plus engine preset voices.
 
-``GET /v1/audio/voices`` and the ``tonebox_list_voices`` MCP tool both read
+``GET /v1/audio/voices`` and the ``tunebox_list_voices`` MCP tool both read
 it. Every ``id`` it returns is accepted as ``voice`` by
 ``POST /v1/audio/speech``: a profile id as is, and a built-in preset voice as
 ``<engine>:<voice_id>`` (for example ``kokoro:af_heart``).

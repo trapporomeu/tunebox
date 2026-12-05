@@ -1,8 +1,8 @@
 """Per-request client identity for MCP calls.
 
-MCP clients identify themselves via an ``X-Tonebox-Client-Id`` HTTP header
+MCP clients identify themselves via an ``X-Tunebox-Client-Id`` HTTP header
 (direct-HTTP clients set it in their MCP config; the stdio shim forwards it
-from the ``TONEBOX_CLIENT_ID`` env var). Middleware copies the value into a
+from the ``TUNEBOX_CLIENT_ID`` env var). Middleware copies the value into a
 ContextVar so tool implementations can read it without plumbing the request
 object through every service call.
 """
@@ -25,7 +25,7 @@ logger = logging.getLogger(__name__)
 # don't get garbage-collected mid-flight (cf. asyncio.create_task docs).
 _pending_stamps: set[asyncio.Task] = set()
 
-CLIENT_ID_HEADER = "X-Tonebox-Client-Id"
+CLIENT_ID_HEADER = "X-Tunebox-Client-Id"
 
 # Tool handlers read this to apply per-client voice bindings.
 current_client_id: ContextVar[str | None] = ContextVar(
@@ -33,7 +33,7 @@ current_client_id: ContextVar[str | None] = ContextVar(
 )
 
 # Remote address of the in-flight request. Used by tools that gate
-# host-filesystem access to loopback callers (see tonebox_transcribe).
+# host-filesystem access to loopback callers (see tunebox_transcribe).
 current_remote_addr: ContextVar[str | None] = ContextVar(
     "current_remote_addr", default=None
 )
@@ -54,26 +54,26 @@ def request_is_loopback() -> bool:
     except ValueError:
         return False
 
-# Endpoints that consume X-Tonebox-Client-Id for its MCP-semantic
+# Endpoints that consume X-Tunebox-Client-Id for its MCP-semantic
 # meaning (per-client profile resolution + per-client default_personality).
 # These are the paths where a stamp into last_seen_at is accurate.
 # Unrelated REST traffic that happens to set the header is intentionally
 # ignored so the Settings UI's "last heard from" column only reflects
 # calls that actually acted on the client's bindings.
 #
-# - /mcp — FastMCP tool calls (tonebox_speak, tonebox_transcribe, …)
+# - /mcp — FastMCP tool calls (tunebox_speak, tunebox_transcribe, …)
 #   and the /mcp/bindings admin surface. The admin surface is never
 #   called with the header in practice (the frontend manages bindings
 #   over plain REST), so the `startswith("/mcp")` match doesn't cause
 #   false stamps.
-# - /speak — REST mirror of tonebox_speak for non-MCP agents (shell
+# - /speak — REST mirror of tunebox_speak for non-MCP agents (shell
 #   scripts, ACP, A2A). Uses the same per-client binding lookup, so its
 #   callers belong in the last-seen list too.
 _STAMPED_PATH_PREFIXES: tuple[str, ...] = ("/mcp", "/speak")
 
 
 class ClientIdMiddleware(BaseHTTPMiddleware):
-    """Copy X-Tonebox-Client-Id into a ContextVar and stamp last_seen_at
+    """Copy X-Tunebox-Client-Id into a ContextVar and stamp last_seen_at
     for requests that act on the caller's MCP bindings."""
 
     def __init__(self, app: ASGIApp) -> None:

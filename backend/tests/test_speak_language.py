@@ -59,7 +59,7 @@ class _FakeRequest:
     """Stands in for starlette's Request — only headers are read."""
 
     def __init__(self, client_id=None):
-        self.headers = {"X-Tonebox-Client-Id": client_id} if client_id else {}
+        self.headers = {"X-Tunebox-Client-Id": client_id} if client_id else {}
 
 
 @pytest.fixture
@@ -118,12 +118,12 @@ async def test_rest_speak_defaults_to_en_without_profile_language(captured_reque
     assert captured_request["req"].language == "en"
 
 
-# ─── MCP: tonebox_speak ──────────────────────────────────────────────────
+# ─── MCP: tunebox_speak ──────────────────────────────────────────────────
 
 
 async def _call_mcp(monkeypatch, profile_language, requested_language=None):
     # Build the server from the same ``fastmcp`` package production imports so
-    # the registered ``tonebox_speak`` wrapper — where the profile fallback
+    # the registered ``tunebox_speak`` wrapper — where the profile fallback
     # lives — is the code under test.
     from fastmcp import FastMCP
 
@@ -139,7 +139,7 @@ async def _call_mcp(monkeypatch, profile_language, requested_language=None):
     args = {"text": "Bonjour"}
     if requested_language is not None:
         args["language"] = requested_language
-    await mcp.call_tool("tonebox_speak", args)
+    await mcp.call_tool("tunebox_speak", args)
 
 
 async def test_mcp_speak_falls_back_to_profile_language(captured_request, monkeypatch):

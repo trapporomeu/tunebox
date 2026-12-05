@@ -95,7 +95,7 @@ async def test_designed_profile_api_persists_updated_design_prompt(test_db, mock
     }
     updated_prompt = "A measured voice that speaks clearly."
     transport = httpx.ASGITransport(app=app)
-    async with httpx.AsyncClient(transport=transport, base_url="http://tonebox.test") as client:
+    async with httpx.AsyncClient(transport=transport, base_url="http://tunebox.test") as client:
         created = await client.post("/profiles", json=payload)
         assert created.status_code == 200, created.text
         assert created.json()["design_prompt"] == DESIGN

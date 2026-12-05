@@ -1,8 +1,8 @@
-Tonebox bundles FFmpeg (ffmpeg and ffprobe)
+Tunebox bundles FFmpeg (ffmpeg and ffprobe)
 ============================================
 
-Tonebox ships unmodified ffmpeg and ffprobe executables next to the
-application binary. Tonebox runs them as separate programs; it does not
+Tunebox ships unmodified ffmpeg and ffprobe executables next to the
+application binary. Tunebox runs them as separate programs; it does not
 link against any FFmpeg library.
 
 FFmpeg is free software licensed under the GNU Lesser General Public
@@ -20,10 +20,10 @@ Configure flags of the bundled build (from "ffmpeg -version"):
 {configuration}
 
 You may replace the bundled ffmpeg/ffprobe with your own build: put them
-in the same folder as the Tonebox executable under the same names, or
-point the TONEBOX_FFMPEG_DIR environment variable at a folder that holds
-them. Tonebox's build script for these binaries is scripts/fetch_ffmpeg.py
-in https://github.com/trapporomeu/tonebox.
+in the same folder as the Tunebox executable under the same names, or
+point the TUNEBOX_FFMPEG_DIR environment variable at a folder that holds
+them. Tunebox's build script for these binaries is scripts/fetch_ffmpeg.py
+in https://github.com/trapporomeu/tunebox.
 
 FFmpeg is a trademark of Fabrice Bellard, originator of the FFmpeg project.
 

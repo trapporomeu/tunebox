@@ -71,7 +71,7 @@ class TauriLifecycle implements PlatformLifecycle {
 
         // Check if server was started by this app instance
         // @ts-expect-error - accessing module-level variable from another module
-        const serverStartedByApp = window.__toneboxServerStartedByApp ?? false;
+        const serverStartedByApp = window.__tuneboxServerStartedByApp ?? false;
 
         console.log(
           '[lifecycle] window-close-requested: keepRunning=%s, serverStartedByApp=%s',

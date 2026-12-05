@@ -3,7 +3,7 @@ Package the PyInstaller --onedir CUDA build into two archives.
 
 Takes the PyInstaller --onedir output directory and splits it into
 (names carry a platform token, e.g. linux-x86_64, via --platform):
-  1. tonebox-server-cuda-{platform}.tar.gz  — server core (exe + non-NVIDIA deps)
+  1. tunebox-server-cuda-{platform}.tar.gz  — server core (exe + non-NVIDIA deps)
   2. cuda-libs-{platform}-{version}.tar.gz   — NVIDIA runtime libraries only
   3. cuda-libs.json                          — version manifest for the CUDA libs
 
@@ -12,9 +12,9 @@ An archive larger than RELEASE_PART_BYTES (1900 MiB) is replaced by
 2 GiB or more. Its .sha256 still covers the whole archive.
 
 Usage:
-    python scripts/package_cuda.py backend/dist/tonebox-server-cuda/
-    python scripts/package_cuda.py backend/dist/tonebox-server-cuda/ --output release-assets/
-    python scripts/package_cuda.py backend/dist/tonebox-server-cuda/ --cuda-libs-version cu128-v1
+    python scripts/package_cuda.py backend/dist/tunebox-server-cuda/
+    python scripts/package_cuda.py backend/dist/tunebox-server-cuda/ --output release-assets/
+    python scripts/package_cuda.py backend/dist/tunebox-server-cuda/ --cuda-libs-version cu128-v1
 """
 
 import argparse
@@ -196,7 +196,7 @@ def package(
     # Create server core archive
     # Files are stored relative to the archive root (no parent directory prefix)
     # so extracting to backends/cuda/ puts everything at the right level.
-    server_name = f"tonebox-server-cuda-{plat}.tar.gz"
+    server_name = f"tunebox-server-cuda-{plat}.tar.gz"
     server_archive = output_dir / server_name
     print(f"\nCreating server core archive: {server_archive.name}")
     with tarfile.open(server_archive, "w:gz") as tar:
@@ -261,7 +261,7 @@ def main():
     parser.add_argument(
         "input",
         type=Path,
-        help="Path to PyInstaller --onedir output directory (e.g. backend/dist/tonebox-server-cuda/)",
+        help="Path to PyInstaller --onedir output directory (e.g. backend/dist/tunebox-server-cuda/)",
     )
     parser.add_argument(
         "--output",

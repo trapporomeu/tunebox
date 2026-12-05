@@ -42,7 +42,7 @@ INPUT_FILES = [
 ]
 
 COPYLEFT = re.compile(r"GPL|LGPL|AGPL|MPL|EPL|CDDL|Mozilla", re.I)
-WORKSPACE_PACKAGES = {"@tonebox/app", "@tonebox/web", "@tonebox/tauri", "tonebox"}
+WORKSPACE_PACKAGES = {"@tunebox/app", "@tunebox/web", "@tunebox/tauri", "tunebox"}
 
 GPL_COMPONENTS = [
     ("pedalboard", "GPL-3.0", "https://github.com/spotify/pedalboard"),
@@ -166,11 +166,15 @@ def rust_packages():
     rows = []
     for pid in seen:
         pkg = by_id[pid]
+        origin = pkg.get("repository") or ""
         if pkg.get("source") is None:
-            continue
-        rows.append(
-            (pkg["name"], pkg["version"], pkg.get("license") or "UNKNOWN", pkg.get("repository") or "")
-        )
+            # Path dependencies are our own code, except crates vendored under
+            # tauri/src-tauri/vendor/, which are third-party and keep their
+            # licence notice.
+            if "/vendor/" not in Path(pkg["manifest_path"]).as_posix():
+                continue
+            origin = f"vendored in `tauri/src-tauri/vendor/{pkg['name']}`"
+        rows.append((pkg["name"], pkg["version"], pkg.get("license") or "UNKNOWN", origin))
     return sorted(set(rows), key=lambda r: r[0].lower())
 
 
@@ -199,7 +203,7 @@ def ffmpeg_section() -> list[str]:
         "`FFMPEG-NOTICE.txt` records the exact configure line. It is in the app's resource",
         "folder: `Contents/Resources` on macOS, the install folder on Windows, the app's",
         "folder under `/usr/lib` for the `.deb`, and inside the AppImage (unpack it with",
-        "`./Tonebox_*_amd64.AppImage --appimage-extract` and look in `squashfs-root/usr/lib`).",
+        "`./Tunebox_*_amd64.AppImage --appimage-extract` and look in `squashfs-root/usr/lib`).",
         "",
         table(ffmpeg_components()),
         "",
@@ -213,7 +217,7 @@ def render() -> str:
         "",
         f"<!-- inputs-sha256: {inputs_hash()} -->",
         "",
-        "Tonebox's own source code is MIT licensed (see `LICENSE`). The distributed",
+        "Tunebox's own source code is MIT licensed (see `LICENSE`). The distributed",
         "desktop installers and server archives bundle the third-party software below.",
         "Several components are licensed under the GNU General Public License,",
         "version 3 (`legal/GPL-3.0.txt`), so **the distributed binaries are distributed",

@@ -53,7 +53,7 @@ i18n
     react: { useSuspense: false },
     detection: {
       order: ['localStorage', 'navigator'],
-      lookupLocalStorage: 'tonebox:lang',
+      lookupLocalStorage: 'tunebox:lang',
       caches: ['localStorage'],
     },
   });

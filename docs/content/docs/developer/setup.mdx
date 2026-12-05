@@ -1,6 +1,6 @@
 ---
 title: "Development Setup"
-description: "Set up your local development environment for Tonebox"
+description: "Set up your local development environment for Tunebox"
 ---
 
 ## Quick Setup (Recommended)
@@ -9,8 +9,8 @@ Get started in two commands:
 
 ```bash
 # Clone and enter the repository
-git clone https://github.com/trapporomeu/tonebox.git
-cd tonebox
+git clone https://github.com/trapporomeu/tunebox.git
+cd tunebox
 
 # Setup everything (Python venv, JS deps, dev sidecar)
 just setup
@@ -38,7 +38,7 @@ Ensure you have these installed:
     python3.12 --version  # macOS/Linux — should be 3.12.x
     py -3.12 --version    # Windows
     ```
-    Tonebox pins its venv to 3.12 to match CI, because some dependencies have no 3.13 release yet. On Debian/Ubuntu also install `python3.12-venv`.
+    Tunebox pins its venv to 3.12 to match CI, because some dependencies have no 3.13 release yet. On Debian/Ubuntu also install `python3.12-venv`.
   </Card>
   <Card title="Rust" icon={<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6"/></svg>}>
     [Install Rust](https://rustup.rs)
@@ -88,7 +88,7 @@ Run `just --list` to see all available commands. Highlights:
 | `just build` | CPU server binary + Tauri installer |
 | `just build-local` | **Windows:** CPU + CUDA server binaries + Tauri installer |
 | `just build-server` | CPU server binary only |
-| `just build-server-cuda` | **Windows:** CUDA server binary only, placed in `%APPDATA%/sh.tonebox.app/backends/cuda` for local testing |
+| `just build-server-cuda` | **Windows:** CUDA server binary only, placed in `%APPDATA%/sh.tunebox.app/backends/cuda` for local testing |
 | `just build-tauri` | Tauri app only |
 | `just build-web` | Web app only |
 
@@ -123,7 +123,7 @@ Run `just --list` to see all available commands. Highlights:
 ## Project Structure
 
 <Files>
-  <Folder name="tonebox" defaultOpen>
+  <Folder name="tunebox" defaultOpen>
     <Folder name="app">
       <Folder name="src">
         <File name="components/" />

@@ -1,6 +1,6 @@
 import { RouterProvider } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
-import toneboxLogo from '@/assets/tonebox-logo.png';
+import tuneboxLogo from '@/assets/tunebox-logo.png';
 import { DictateWindow } from '@/components/DictateWindow/DictateWindow';
 import { SetupWizard } from '@/components/SetupWizard/SetupWizard';
 import ShinyText from '@/components/ShinyText';
@@ -17,7 +17,7 @@ import { router } from '@/router';
 import { useLogStore } from '@/stores/logStore';
 import {
   getDefaultServerUrl,
-  isLoopbackToneboxServerUrl,
+  isLoopbackTuneboxServerUrl,
   useServerStore,
 } from '@/stores/serverStore';
 import { useSetupStore } from '@/stores/setupStore';
@@ -28,10 +28,10 @@ function isDictateView(): boolean {
 }
 
 /**
- * Validate that a health response has the expected Tonebox-specific shape.
+ * Validate that a health response has the expected Tunebox-specific shape.
  * Prevents misidentifying an unrelated service on the same port.
  */
-function isToneboxHealthResponse(health: HealthResponse): boolean {
+function isTuneboxHealthResponse(health: HealthResponse): boolean {
   return (
     health?.status === 'healthy' &&
     typeof health.model_loaded === 'boolean' &&
@@ -140,7 +140,7 @@ function MainApp() {
     if (!platform.metadata.isTauri) {
       const serverUrl = getDefaultServerUrl();
       const currentServerUrl = useServerStore.getState().serverUrl;
-      if (currentServerUrl !== serverUrl && isLoopbackToneboxServerUrl(currentServerUrl)) {
+      if (currentServerUrl !== serverUrl && isLoopbackTuneboxServerUrl(currentServerUrl)) {
         useServerStore.getState().setServerUrl(serverUrl);
       }
       setServerReady(true); // Web assumes server is running
@@ -159,7 +159,7 @@ function MainApp() {
       console.log('Dev mode: Skipping auto-start of server (run it separately)');
       setServerReady(true); // Mark as ready so UI doesn't show loading screen
       // Mark that server was not started by app (so we don't try to stop it on close)
-      window.__toneboxServerStartedByApp = false;
+      window.__tuneboxServerStartedByApp = false;
       return;
     }
 
@@ -181,12 +181,12 @@ function MainApp() {
         useServerStore.getState().setServerUrl(serverUrl);
         setServerReady(true);
         // Mark that we started the server (so we know to stop it on close)
-        window.__toneboxServerStartedByApp = true;
+        window.__tuneboxServerStartedByApp = true;
       })
       .catch((error) => {
         console.error('Failed to auto-start server:', error);
         serverStartingRef.current = false;
-        window.__toneboxServerStartedByApp = false;
+        window.__tuneboxServerStartedByApp = false;
 
         // Only fall back to health-check polling when the error indicates the
         // port is occupied (likely an external server). For real failures
@@ -200,17 +200,17 @@ function MainApp() {
 
         // Fall back to polling: the server may already be running externally
         // (e.g. started via python/uvicorn/Docker). Poll the health endpoint
-        // until it responds with a valid Tonebox payload, then transition to
+        // until it responds with a valid Tunebox payload, then transition to
         // the main UI.
         console.log('Falling back to health-check polling...');
         const pollInterval = setInterval(async () => {
           try {
             const health = await apiClient.getHealth();
-            if (!isToneboxHealthResponse(health)) {
-              console.log('Health response is not from a Tonebox server, keep polling...');
+            if (!isTuneboxHealthResponse(health)) {
+              console.log('Health response is not from a Tunebox server, keep polling...');
               return;
             }
-            console.log('External Tonebox server detected via health check');
+            console.log('External Tunebox server detected via health check');
             clearInterval(pollInterval);
             setServerReady(true);
           } catch {
@@ -223,7 +223,7 @@ function MainApp() {
           clearInterval(pollInterval);
           serverStartingRef.current = false;
           setStartupError(
-            'Could not connect to a Tonebox server within 2 minutes. ' +
+            'Could not connect to a Tunebox server within 2 minutes. ' +
               'Please check that the server is running and try again.',
           );
         }, 120_000);
@@ -294,8 +294,8 @@ function MainApp() {
               <div className="w-48 h-48 rounded-full bg-accent/20 blur-3xl" />
             </div>
             <img
-              src={toneboxLogo}
-              alt="Tonebox"
+              src={tuneboxLogo}
+              alt="Tunebox"
               className="w-48 h-48 object-contain animate-fade-in-scale relative z-10"
             />
           </div>

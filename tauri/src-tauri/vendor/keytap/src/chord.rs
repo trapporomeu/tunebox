@@ -641,7 +641,7 @@ mod tests {
 
     #[test]
     fn ptt_upgrades_to_toggle_by_longest_match() {
-        // Classic tonebox pattern: PTT [Meta, Alt] (Momentary) and
+        // Classic tunebox pattern: PTT [Meta, Alt] (Momentary) and
         // Hands-free [Meta, Alt, Space] (Toggle). Hold PTT, then tap
         // Space mid-hold → End(ptt), Start(hands_free) in Toggle mode.
         // Then release all keys without pressing the chord again, so

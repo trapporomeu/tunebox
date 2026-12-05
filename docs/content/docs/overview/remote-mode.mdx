@@ -5,7 +5,7 @@ description: "Connect to a GPU server for faster generation"
 
 ## Overview
 
-Remote Mode allows you to run the Tonebox backend on a separate machine (like a GPU server) while using the desktop app on your local machine.
+Remote Mode allows you to run the Tunebox backend on a separate machine (like a GPU server) while using the desktop app on your local machine.
 
 ## Use Cases
 
@@ -16,7 +16,7 @@ Remote Mode allows you to run the Tonebox backend on a separate machine (like a 
 
 ## Architecture
 
-In Remote Mode, the Tonebox desktop app (running on your local machine) communicates with the backend server (running on a remote machine) via HTTP. The local app provides only the user interface, while the remote server handles all the heavy processing including the TTS models, API endpoints, and audio generation.
+In Remote Mode, the Tunebox desktop app (running on your local machine) communicates with the backend server (running on a remote machine) via HTTP. The local app provides only the user interface, while the remote server handles all the heavy processing including the TTS models, API endpoints, and audio generation.
 
 ## Setting Up Remote Mode
 
@@ -26,8 +26,8 @@ In Remote Mode, the Tonebox desktop app (running on your local machine) communic
   <Step title="Install Dependencies">
     ```bash
     # Clone the repo
-    git clone https://github.com/trapporomeu/tonebox.git
-    cd tonebox/backend
+    git clone https://github.com/trapporomeu/tunebox.git
+    cd tunebox/backend
 
     # Install Python dependencies
     pip install -r requirements.txt
@@ -68,7 +68,7 @@ In Remote Mode, the Tonebox desktop app (running on your local machine) communic
 
 <Steps>
   <Step title="Open Settings">
-    In Tonebox, go to **Settings → Server**
+    In Tunebox, go to **Settings → Server**
   </Step>
 
   <Step title="Enable Remote Mode">
@@ -110,7 +110,7 @@ In Remote Mode, the Tonebox desktop app (running on your local machine) communic
 
 ```bash
 # Deploy a pod with CUDA support
-# Install Tonebox backend
+# Install Tunebox backend
 # Expose port 17493
 ```
 
@@ -125,14 +125,14 @@ In Remote Mode, the Tonebox desktop app (running on your local machine) communic
 The server rejects two kinds of request with `403`, so a web page open in a browser on the server or client machine can't drive the API:
 
 - **Unknown `Host` on a loopback connection.** A request that arrives on `127.0.0.1` or `::1` must name `localhost`, `127.0.0.1` or `[::1]` (any port) in its `Host` header. This blocks DNS rebinding, where a site points its own hostname at `127.0.0.1`. Requests that arrive on a LAN or public address, as in Remote Mode or Docker, accept any `Host`.
-- **Foreign `Origin`.** A request with an `Origin` header must come from the desktop app (`tauri://localhost`, `http(s)://tauri.localhost`), the Vite dev server, the server's own address (the web UI it serves), or an origin listed in `TONEBOX_CORS_ORIGINS`. `Origin: null` (sandboxed iframes, `file://` pages) is rejected. Requests without an `Origin` header, such as curl, the `openai` SDK and MCP clients, are not affected.
+- **Foreign `Origin`.** A request with an `Origin` header must come from the desktop app (`tauri://localhost`, `http(s)://tauri.localhost`), the Vite dev server, the server's own address (the web UI it serves), or an origin listed in `TUNEBOX_CORS_ORIGINS`. `Origin: null` (sandboxed iframes, `file://` pages) is rejected. Requests without an `Origin` header, such as curl, the `openai` SDK and MCP clients, are not affected.
 
 Every response also carries `X-Content-Type-Options: nosniff`.
 
 | Variable | Effect |
 |----------|--------|
-| `TONEBOX_ALLOWED_HOSTS` | Comma-separated hostnames to accept besides the loopback names, for example `tonebox.example.com` behind a reverse proxy that forwards `Host`. Once set, the `Host` check applies to every connection, not only loopback ones. `*` turns the `Host` check off. |
-| `TONEBOX_CORS_ORIGINS` | Comma-separated extra origins for browser clients on another origin. `*` turns the `Origin` check off. |
+| `TUNEBOX_ALLOWED_HOSTS` | Comma-separated hostnames to accept besides the loopback names, for example `tunebox.example.com` behind a reverse proxy that forwards `Host`. Once set, the `Host` check applies to every connection, not only loopback ones. `*` turns the `Host` check off. |
+| `TUNEBOX_CORS_ORIGINS` | Comma-separated extra origins for browser clients on another origin. `*` turns the `Origin` check off. |
 
 A rejected request is logged as a `Rejected ...` warning naming the `Host` or `Origin` that failed.
 

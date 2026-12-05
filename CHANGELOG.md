@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Tonebox are recorded here. Each release has a
+All notable changes to Tunebox are recorded here. Each release has a
 `## [X.Y.Z]` section; the release workflow publishes that section as the
 GitHub release notes.
 
@@ -8,9 +8,9 @@ GitHub release notes.
 
 ## [0.7.1]
 
-First Tonebox release.
+First Tunebox release.
 
-- Based on the Voicebox 0.7.1 codebase (MIT), renamed to Tonebox.
+- Based on the Voicebox 0.7.1 codebase (MIT), renamed to Tunebox.
 - Updates, GPU backends (CUDA / ROCm) and source downloads now come from this
   repository's releases.
 - The keyboard-tap library (`keytap`) is vendored in

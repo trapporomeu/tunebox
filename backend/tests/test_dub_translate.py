@@ -98,7 +98,7 @@ def test_slots_and_budgets():
 
 
 def test_translate_batches_with_context_budgets_and_glossary(client, llm):
-    pid, _ids = _project(_rows(45), glossary=[{"source": "Tonebox", "keep": True},
+    pid, _ids = _project(_rows(45), glossary=[{"source": "Tunebox", "keep": True},
                                              {"source": "dub", "target": "doblaje", "language": "es"},
                                              {"source": "dub", "target": "Synchro", "language": "de"}])
     job = client.post(f"/dub/projects/{pid}/translate", json={"language": "es"}).json()
@@ -114,7 +114,7 @@ def test_translate_batches_with_context_budgets_and_glossary(client, llm):
     assert "context_before" not in llm.prompts[0]["payload"]
     assert second["lines"][0] == {"id": "L21", "speaker": "Anna", "text": "Line number 20.", "max_chars": 39}
     assert second["glossary"] == [{"source": "dub", "target": "doblaje"}]
-    assert second["keep"] == ["Tonebox"]
+    assert second["keep"] == ["Tunebox"]
     lines = client.get(f"/dub/projects/{pid}/lines", params={"lang": "es"}).json()["lines"]
     assert lines[0]["translation"]["text"] == "ES Line number 0."
     assert lines[0]["translation"]["origin"] == "llm"

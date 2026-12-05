@@ -209,7 +209,7 @@ def _disk_free_mb(path: Path) -> float | None:
 def _cache_writable(path: Path) -> tuple[bool, str | None]:
     try:
         path.mkdir(parents=True, exist_ok=True)
-        probe = path / ".tonebox_setup_probe"
+        probe = path / ".tunebox_setup_probe"
         probe.write_text("ok")
         probe.unlink(missing_ok=True)
         return True, None
@@ -225,7 +225,7 @@ def _probe_network() -> tuple[bool, float | None, str | None]:
     """Reach the model host once. Returns (reachable, latency_ms, error)."""
     if os.environ.get("HF_HUB_OFFLINE", "").strip().lower() in ("1", "true", "yes", "on"):
         return False, None, "offline mode is on (HF_HUB_OFFLINE)"
-    request = urllib.request.Request(_model_host(), method="HEAD", headers={"User-Agent": "tonebox-setup"})
+    request = urllib.request.Request(_model_host(), method="HEAD", headers={"User-Agent": "tunebox-setup"})
     started = time.perf_counter()
     try:
         with urllib.request.urlopen(request, timeout=NETWORK_TIMEOUT_SECONDS):

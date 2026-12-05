@@ -83,7 +83,7 @@ def make_torch(
 @pytest.fixture(autouse=True)
 def clean_state(monkeypatch):
     accelerator.reset()
-    for var in ("TONEBOX_FORCE_CPU", "TONEBOX_DEVICE", "TONEBOX_BACKEND_VARIANT"):
+    for var in ("TUNEBOX_FORCE_CPU", "TUNEBOX_DEVICE", "TUNEBOX_BACKEND_VARIANT"):
         monkeypatch.delenv(var, raising=False)
     # Optional accelerator packages are absent; None makes their import raise.
     monkeypatch.setitem(sys.modules, "intel_extension_for_pytorch", None)
@@ -137,7 +137,7 @@ def test_low_vram_is_a_warning_not_a_fallback(monkeypatch):
 
 
 def test_no_nvidia_driver_falls_back_to_cpu(monkeypatch):
-    monkeypatch.setenv("TONEBOX_BACKEND_VARIANT", "cuda")
+    monkeypatch.setenv("TUNEBOX_BACKEND_VARIANT", "cuda")
     use_torch(monkeypatch, cuda_available=False)
     report = accelerator.run_self_test()
 
@@ -151,7 +151,7 @@ def test_no_nvidia_driver_falls_back_to_cpu(monkeypatch):
 
 
 def test_no_rocm_driver_reports_rocm(monkeypatch):
-    monkeypatch.setenv("TONEBOX_BACKEND_VARIANT", "rocm")
+    monkeypatch.setenv("TUNEBOX_BACKEND_VARIANT", "rocm")
     use_torch(monkeypatch, cuda_available=False, built_cuda=None, hip="7.2")
     report = accelerator.run_self_test()
 
@@ -355,7 +355,7 @@ def test_mlx_loaders_honour_runtime_cpu_preference(monkeypatch):
 
 
 def test_forced_mlx_does_not_hand_torch_engines_a_gpu(monkeypatch):
-    monkeypatch.setenv("TONEBOX_DEVICE", "mlx")
+    monkeypatch.setenv("TUNEBOX_DEVICE", "mlx")
     use_torch(monkeypatch, mps_available=True)
     accelerator.run_self_test()
 
@@ -406,7 +406,7 @@ def test_without_self_test_detection_is_unchanged(monkeypatch):
 
 
 def test_force_cpu_env_skips_probes(monkeypatch):
-    monkeypatch.setenv("TONEBOX_FORCE_CPU", "1")
+    monkeypatch.setenv("TUNEBOX_FORCE_CPU", "1")
     torch = use_torch(monkeypatch)
     report = accelerator.run_self_test()
 
@@ -418,14 +418,14 @@ def test_force_cpu_env_skips_probes(monkeypatch):
 
 
 def test_device_env_cpu(monkeypatch):
-    monkeypatch.setenv("TONEBOX_DEVICE", "cpu")
+    monkeypatch.setenv("TUNEBOX_DEVICE", "cpu")
     use_torch(monkeypatch)
     assert accelerator.run_self_test()["preference_source"] == "env"
     assert get_torch_device() == "cpu"
 
 
 def test_device_env_forces_specific_device(monkeypatch):
-    monkeypatch.setenv("TONEBOX_DEVICE", "mps")
+    monkeypatch.setenv("TUNEBOX_DEVICE", "mps")
     use_torch(monkeypatch, mps_available=True)
     accelerator.run_self_test()
 
@@ -468,7 +468,7 @@ def test_xpu_availability_failure_is_logged_once(monkeypatch, caplog):
 
 
 def test_forced_device_missing_reports_preference_unavailable(monkeypatch):
-    monkeypatch.setenv("TONEBOX_DEVICE", "xpu")
+    monkeypatch.setenv("TUNEBOX_DEVICE", "xpu")
     use_torch(monkeypatch)
     report = accelerator.run_self_test()
 
@@ -477,7 +477,7 @@ def test_forced_device_missing_reports_preference_unavailable(monkeypatch):
 
 
 def test_invalid_device_env_is_ignored(monkeypatch):
-    monkeypatch.setenv("TONEBOX_DEVICE", "tpu")
+    monkeypatch.setenv("TUNEBOX_DEVICE", "tpu")
     use_torch(monkeypatch)
     assert accelerator.get_preference() == ("auto", "default")
 
@@ -488,7 +488,7 @@ def test_settings_preference_and_env_precedence(monkeypatch):
     assert accelerator.get_preference() == ("cpu", "settings")
     assert get_torch_device() == "cpu"
 
-    monkeypatch.setenv("TONEBOX_DEVICE", "auto")
+    monkeypatch.setenv("TUNEBOX_DEVICE", "auto")
     assert accelerator.get_preference() == ("auto", "env")
     assert get_torch_device() == "cuda"
 

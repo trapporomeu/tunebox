@@ -45,8 +45,8 @@ pypi_sdist pykakasi "$PYKAKASI_VERSION"
 
 cp "$(dirname "$0")/../legal/GPL-3.0.txt" "$dest/GPL-3.0.txt"
 cat > "$dest/README.txt" <<README
-Source of the GPL-3.0 components bundled in Tonebox ${version}.
-See SOURCE_OFFER.md and THIRD_PARTY_NOTICES.md in the Tonebox repository.
+Source of the GPL-3.0 components bundled in Tunebox ${version}.
+See SOURCE_OFFER.md and THIRD_PARTY_NOTICES.md in the Tunebox repository.
 
 pedalboard-${PEDALBOARD_TAG#v}.tar.gz          pedalboard ${PEDALBOARD_TAG} with its submodules
 espeak-ng-${ESPEAK_NG_TAG}.tar.gz               espeak-ng ${ESPEAK_NG_TAG} (bundled by espeakng-loader)

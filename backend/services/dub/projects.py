@@ -55,7 +55,7 @@ def _source_kind(path: Path) -> str:
     if ext in media.SUBTITLE_EXTS:
         return "subtitles"
     raise ProjectError(
-        f"Tonebox can't dub {ext or 'this'} files. Use a video (mp4, mov, mkv, webm, m4v), "
+        f"Tunebox can't dub {ext or 'this'} files. Use a video (mp4, mov, mkv, webm, m4v), "
         "audio (wav, mp3, m4a, flac, ogg) or subtitles (srt, vtt).",
         code="unsupported",
     )

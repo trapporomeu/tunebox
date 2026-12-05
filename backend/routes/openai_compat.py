@@ -5,19 +5,19 @@ Routes: ``POST /v1/audio/speech``, ``POST /v1/audio/transcriptions``,
 
 Any client built against OpenAI's text-to-speech API (the official ``openai``
 SDKs, Open WebUI, Home Assistant, SillyTavern, shell scripts...) can point at
-a local Tonebox by changing only the base URL. Tonebox has no API keys, so
+a local Tunebox by changing only the base URL. Tunebox has no API keys, so
 the ``Authorization`` header is accepted and ignored.
 
 Speech request field mapping
 ----------------------------
 ``voice``
-    A Tonebox voice profile, by name (case-insensitive) or id, or a built-in
+    A Tunebox voice profile, by name (case-insensitive) or id, or a built-in
     preset voice as ``<engine>:<voice_id>`` (``kokoro:af_heart``).
     ``GET /v1/audio/voices`` lists every accepted id. When omitted
-    or empty, the per-client MCP binding (``X-Tonebox-Client-Id``) and then
+    or empty, the per-client MCP binding (``X-Tunebox-Client-Id``) and then
     the global default playback voice are tried, exactly like ``POST /speak``.
 ``model``
-    A Tonebox TTS engine (``qwen``, ``chatterbox``, ``kokoro``...) or a
+    A Tunebox TTS engine (``qwen``, ``chatterbox``, ``kokoro``...) or a
     model variant from ``/v1/models`` (``qwen-tts-0.6B``). OpenAI's own ids
     (``tts-1``, ``tts-1-hd``, ``gpt-4o-mini-tts``) are aliases for "the
     profile's configured engine", so unchanged client code works.
@@ -85,7 +85,7 @@ router = APIRouter(tags=["openai-compatible"])
 # OpenAI's own model ids. They carry no engine information for us, so they
 # resolve to whatever engine the voice profile is configured for.
 OPENAI_MODEL_ALIASES = ("tts-1", "tts-1-hd", "gpt-4o-mini-tts")
-# OpenAI's transcription model ids; they use the Whisper size set in Tonebox.
+# OpenAI's transcription model ids; they use the Whisper size set in Tunebox.
 OPENAI_STT_ALIASES = ("whisper-1", "gpt-4o-transcribe", "gpt-4o-mini-transcribe")
 TRANSCRIPTION_FORMATS = ("json", "text", "srt", "vtt", "verbose_json")
 TIMESTAMP_GRANULARITIES = ("segment", "word")
@@ -107,9 +107,9 @@ _FFMPEG_FORMATS: dict[str, tuple[list[str], str]] = {
 RESPONSE_FORMATS = (*_SOUNDFILE_FORMATS, "pcm", *_FFMPEG_FORMATS)
 PCM_SAMPLE_RATE = 24000
 
-# Tonebox launched long after the OpenAI `created` epoch convention; a fixed
+# Tunebox launched long after the OpenAI `created` epoch convention; a fixed
 # value keeps the field deterministic for clients that display it.
-_MODELS_CREATED = 1737763200  # 2026-01-25, the Tonebox repo's creation date
+_MODELS_CREATED = 1737763200  # 2026-01-25, the Tunebox repo's creation date
 
 
 class OpenAIError(Exception):
@@ -172,7 +172,7 @@ def _model_entries() -> list[dict[str, Any]]:
             "id": alias,
             "object": "model",
             "created": _MODELS_CREATED,
-            "owned_by": "tonebox",
+            "owned_by": "tunebox",
             "description": "Alias: uses the engine configured on the requested voice profile.",
         }
         for alias in OPENAI_MODEL_ALIASES
@@ -183,7 +183,7 @@ def _model_entries() -> list[dict[str, Any]]:
                 "id": engine,
                 "object": "model",
                 "created": _MODELS_CREATED,
-                "owned_by": "tonebox",
+                "owned_by": "tunebox",
                 "description": display_name,
             }
         )
@@ -195,7 +195,7 @@ def _model_entries() -> list[dict[str, Any]]:
                 "id": cfg.model_name,
                 "object": "model",
                 "created": _MODELS_CREATED,
-                "owned_by": "tonebox",
+                "owned_by": "tunebox",
                 "description": cfg.display_name,
             }
         )
@@ -211,8 +211,8 @@ def _stt_model_entries() -> list[dict[str, Any]]:
             "id": alias,
             "object": "model",
             "created": _MODELS_CREATED,
-            "owned_by": "tonebox",
-            "description": "Alias: transcribes with the Whisper size set in Tonebox.",
+            "owned_by": "tunebox",
+            "description": "Alias: transcribes with the Whisper size set in Tunebox.",
         }
         for alias in OPENAI_STT_ALIASES
     ]
@@ -223,7 +223,7 @@ def _stt_model_entries() -> list[dict[str, Any]]:
                     "id": model_id,
                     "object": "model",
                     "created": _MODELS_CREATED,
-                    "owned_by": "tonebox",
+                    "owned_by": "tunebox",
                     "description": cfg.display_name,
                 }
             )
@@ -395,7 +395,7 @@ async def list_voices(db: Session = Depends(get_db)):
 
 @router.post("/v1/audio/speech")
 async def create_speech(request: Request, db: Session = Depends(get_db)):
-    """Synthesize ``input`` in a Tonebox voice and return the encoded audio."""
+    """Synthesize ``input`` in a Tunebox voice and return the encoded audio."""
     try:
         return await _create_speech(request, db)
     except OpenAIError as e:
@@ -449,7 +449,7 @@ async def _create_speech(request: Request, db: Session) -> Response:
             code="empty_input",
         )
 
-    client_id = request.headers.get("X-Tonebox-Client-Id")
+    client_id = request.headers.get("X-Tunebox-Client-Id")
     profile = resolve_profile(data.voice or None, client_id, db)
     preset = None
     if profile is None and data.voice:
@@ -460,14 +460,14 @@ async def _create_speech(request: Request, db: Session) -> Response:
         if data.voice:
             raise OpenAIError(
                 400,
-                f"Voice '{data.voice}' is not a Tonebox voice. {_voice_choices_hint(db)}",
+                f"Voice '{data.voice}' is not a Tunebox voice. {_voice_choices_hint(db)}",
                 param="voice",
                 code="voice_not_found",
             )
         raise OpenAIError(
             400,
             "No voice given and no default voice configured. Pass `voice` (a profile name or id), "
-            "or set a default in Tonebox → Settings → MCP.",
+            "or set a default in Tunebox → Settings → MCP.",
             param="voice",
             code="voice_required",
         )
@@ -490,7 +490,7 @@ async def _create_speech(request: Request, db: Session) -> Response:
         raise OpenAIError(
             400,
             f"The model for '{data.model}' (engine '{engine}') is not downloaded yet. "
-            "Download it in Tonebox → Models, or POST /models/load.",
+            "Download it in Tunebox → Models, or POST /models/load.",
             param="model",
             code="model_not_downloaded",
         ) from exc
@@ -569,7 +569,7 @@ async def _create_speech(request: Request, db: Session) -> Response:
 
 @router.post("/v1/audio/transcriptions")
 async def create_transcription(request: Request):
-    """Transcribe an uploaded clip with Tonebox's local Whisper."""
+    """Transcribe an uploaded clip with Tunebox's local Whisper."""
     try:
         return await _create_transcription(request)
     except OpenAIError as e:
@@ -684,7 +684,7 @@ async def _create_transcription(request: Request) -> Response:
     if not (whisper.is_loaded() and whisper.model_size == model_size) and not whisper._is_model_cached(model_size):
         raise OpenAIError(
             400,
-            f"Whisper model '{model_size}' is not downloaded yet. Download it in Tonebox → Models, "
+            f"Whisper model '{model_size}' is not downloaded yet. Download it in Tunebox → Models, "
             f'or POST /models/download with {{"model_name": "whisper-{model_size}"}}.',
             param="model",
             code="model_not_downloaded",

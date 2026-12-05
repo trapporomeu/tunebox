@@ -1,21 +1,21 @@
 ---
 title: "Docker Deployment"
-description: "Run Tonebox as a headless server with a web UI using Docker"
+description: "Run Tunebox as a headless server with a web UI using Docker"
 ---
 
 ## Overview
 
-Tonebox can run as a Docker container with a full web UI -- no desktop app required. This is ideal for headless servers, shared GPU machines, or self-hosted deployments.
+Tunebox can run as a Docker container with a full web UI -- no desktop app required. This is ideal for headless servers, shared GPU machines, or self-hosted deployments.
 
 ## Quick Start
 
 ```bash
-git clone https://github.com/trapporomeu/tonebox.git
-cd tonebox
+git clone https://github.com/trapporomeu/tunebox.git
+cd tunebox
 docker compose up
 ```
 
-Open [http://localhost:17493](http://localhost:17493) in your browser. The full Tonebox UI is served directly from the backend.
+Open [http://localhost:17493](http://localhost:17493) in your browser. The full Tunebox UI is served directly from the backend.
 
 <Callout type="info">
   The first build takes a few minutes (compiling the frontend, installing Python dependencies). Subsequent starts are fast thanks to Docker layer caching.
@@ -39,16 +39,16 @@ The default `docker-compose.yml` binds to localhost only, mounts persistent volu
 
 ```yaml
 services:
-  tonebox:
+  tunebox:
     build: .
-    container_name: tonebox
+    container_name: tunebox
     restart: unless-stopped
     ports:
       - "127.0.0.1:17493:17493"
     volumes:
       - ./output:/app/data/generations
-      - tonebox-data:/app/data
-      - huggingface-cache:/home/tonebox/.cache/huggingface
+      - tunebox-data:/app/data
+      - huggingface-cache:/home/tunebox/.cache/huggingface
     environment:
       - LOG_LEVEL=info
     deploy:
@@ -76,9 +76,9 @@ ports:
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `LOG_LEVEL` | `info` | Logging verbosity (`debug`, `info`, `warning`, `error`) |
-| `TONEBOX_MODELS_DIR` | (HuggingFace cache) | Custom path for model storage |
-| `TONEBOX_CORS_ORIGINS` | (local origins) | Additional browser origins allowed to call the API, comma-separated (`*` allows any) |
-| `TONEBOX_ALLOWED_HOSTS` | (unset) | Extra `Host` header names to accept; when set, every request must use a loopback name or one of these (`*` allows any). See [Host and Origin checks](/overview/remote-mode#host-and-origin-checks) |
+| `TUNEBOX_MODELS_DIR` | (HuggingFace cache) | Custom path for model storage |
+| `TUNEBOX_CORS_ORIGINS` | (local origins) | Additional browser origins allowed to call the API, comma-separated (`*` allows any) |
+| `TUNEBOX_ALLOWED_HOSTS` | (unset) | Extra `Host` header names to accept; when set, every request must use a loopback name or one of these (`*` allows any). See [Host and Origin checks](/overview/remote-mode#host-and-origin-checks) |
 
 ### Resource Limits
 
@@ -101,8 +101,8 @@ deploy:
 | Volume | Container Path | Purpose |
 |--------|---------------|---------|
 | `./output` | `/app/data/generations` | Generated audio files (bind-mount, easy access from host) |
-| `tonebox-data` | `/app/data` | Profiles, database, cache |
-| `huggingface-cache` | `/home/tonebox/.cache/huggingface` | Downloaded models (persists across rebuilds) |
+| `tunebox-data` | `/app/data` | Profiles, database, cache |
+| `huggingface-cache` | `/home/tunebox/.cache/huggingface` | Downloaded models (persists across rebuilds) |
 
 The `huggingface-cache` volume is important -- without it, models would be re-downloaded every time the container is rebuilt.
 
@@ -114,7 +114,7 @@ To use your NVIDIA GPU inside the container, install the [NVIDIA Container Toolk
 
 ```yaml
 services:
-  tonebox:
+  tunebox:
     build: .
     # ... existing config ...
     deploy:
@@ -132,7 +132,7 @@ For AMD GPUs, use the ROCm runtime:
 
 ```yaml
 services:
-  tonebox:
+  tunebox:
     build: .
     # ... existing config ...
     devices:
@@ -150,24 +150,24 @@ The default configuration runs on CPU. This works fine but generation will be sl
 
 The Docker image follows security best practices:
 
-- **Non-root user** -- the server runs as `tonebox`, not `root`
+- **Non-root user** -- the server runs as `tunebox`, not `root`
 - **Localhost binding** -- only accessible from the host machine by default
 - **Health checks** -- automatic restart if the server hangs (`/health` endpoint polled every 30s)
 - **CORS restricted** -- only local origins allowed by default; browser requests from other origins are rejected with `403`, while the web UI served by the container keeps working on any address you reach it on
 
 ### Running Behind a Reverse Proxy
 
-For production deployments, put Tonebox behind nginx or Caddy with TLS and authentication:
+For production deployments, put Tunebox behind nginx or Caddy with TLS and authentication:
 
 ```nginx
 server {
     listen 443 ssl;
-    server_name tonebox.example.com;
+    server_name tunebox.example.com;
 
-    ssl_certificate /etc/ssl/certs/tonebox.pem;
-    ssl_certificate_key /etc/ssl/private/tonebox.key;
+    ssl_certificate /etc/ssl/certs/tunebox.pem;
+    ssl_certificate_key /etc/ssl/private/tunebox.key;
 
-    auth_basic "Tonebox";
+    auth_basic "Tunebox";
     auth_basic_user_file /etc/nginx/.htpasswd;
 
     location / {
@@ -182,14 +182,14 @@ When the proxy connects over loopback and forwards the public hostname, as above
 
 ```yaml
 environment:
-  - TONEBOX_ALLOWED_HOSTS=tonebox.example.com
+  - TUNEBOX_ALLOWED_HOSTS=tunebox.example.com
 ```
 
 ## Troubleshooting
 
 ### Container starts but UI shows JSON
 
-If you see `{"message": "tonebox API", ...}` instead of the web UI, the frontend build may have failed during the Docker build. Check the build logs:
+If you see `{"message": "tunebox API", ...}` instead of the web UI, the frontend build may have failed during the Docker build. Check the build logs:
 
 ```bash
 docker compose build --no-cache
@@ -203,7 +203,7 @@ Make sure the `huggingface-cache` volume is configured. Without it, the model ca
 
 ```yaml
 volumes:
-  - huggingface-cache:/home/tonebox/.cache/huggingface
+  - huggingface-cache:/home/tunebox/.cache/huggingface
 ```
 
 ### Out of memory
@@ -234,7 +234,7 @@ We plan to publish prebuilt Docker images to GitHub Container Registry so you wo
 
 ```bash
 # Not available yet — coming in a future release
-docker run -p 17493:17493 ghcr.io/trapporomeu/tonebox:latest
+docker run -p 17493:17493 ghcr.io/trapporomeu/tunebox:latest
 ```
 
 The CPU image will be ~3-4 GB (Python + PyTorch + TTS packages). A separate CUDA tag (~6-8 GB) will be available for NVIDIA GPU users. This is normal for ML containers.

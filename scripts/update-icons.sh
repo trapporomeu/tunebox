@@ -6,13 +6,13 @@ set -e
 
 cd "$(dirname "$0")/.."
 
-EXPORTS_DIR="tauri/assets/tonebox_exports"
-ICON_BUNDLE="tauri/assets/tonebox.icon"
+EXPORTS_DIR="tauri/assets/tunebox_exports"
+ICON_BUNDLE="tauri/assets/tunebox.icon"
 ASSETS_DIR="$ICON_BUNDLE/Assets"
 ICONS_DIR="tauri/src-tauri/icons"
-SOURCE_ICON="$EXPORTS_DIR/tonebox-iOS-Dark-1024x1024@1x.png"
+SOURCE_ICON="$EXPORTS_DIR/tunebox-iOS-Dark-1024x1024@1x.png"
 
-echo "🎨 Updating all Tonebox icons from exports..."
+echo "🎨 Updating all Tunebox icons from exports..."
 echo ""
 
 # Check if source exists
@@ -29,7 +29,7 @@ echo "📦 Part 1: Compiling Liquid Glass Icon Bundle"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 echo ""
 
-echo "Compiling tonebox.icon with actool..."
+echo "Compiling tunebox.icon with actool..."
 # Remove old generated icons to force rebuild
 rm -rf tauri/src-tauri/gen/*.icns tauri/src-tauri/gen/Assets.car 2>/dev/null
 
@@ -37,10 +37,10 @@ cd tauri/src-tauri
 cargo build 2>/dev/null || echo "  ⚠ Cargo build had warnings (this is normal)"
 cd ../..
 
-if [ -f "tauri/src-tauri/gen/tonebox.icns" ]; then
-  echo "  ✓ tonebox.icns generated"
+if [ -f "tauri/src-tauri/gen/tunebox.icns" ]; then
+  echo "  ✓ tunebox.icns generated"
 else
-  echo "  ⚠ Warning: tonebox.icns not generated (will use fallback)"
+  echo "  ⚠ Warning: tunebox.icns not generated (will use fallback)"
 fi
 
 echo ""
@@ -65,24 +65,24 @@ sips -s format png -z 512 512 "$SOURCE_ICON" --out "$ICONS_DIR/icon.png" 2>/dev/
 
 # Copy Liquid Glass compiled ICNS or generate fallback
 echo "Copying icon.icns..."
-if [ -f "tauri/src-tauri/gen/tonebox.icns" ]; then
-  cp tauri/src-tauri/gen/tonebox.icns "$ICONS_DIR/icon.icns"
+if [ -f "tauri/src-tauri/gen/tunebox.icns" ]; then
+  cp tauri/src-tauri/gen/tunebox.icns "$ICONS_DIR/icon.icns"
   echo "  ✓ Copied Liquid Glass compiled icon.icns"
 else
   echo "  ⚠ Liquid Glass icon not found, generating fallback icon.icns..."
-mkdir -p /tmp/tonebox-iconset.iconset
-sips -s format png -z 16 16 "$SOURCE_ICON" --out /tmp/tonebox-iconset.iconset/icon_16x16.png 2>/dev/null
-sips -s format png -z 32 32 "$SOURCE_ICON" --out /tmp/tonebox-iconset.iconset/icon_16x16@2x.png 2>/dev/null
-sips -s format png -z 32 32 "$SOURCE_ICON" --out /tmp/tonebox-iconset.iconset/icon_32x32.png 2>/dev/null
-sips -s format png -z 64 64 "$SOURCE_ICON" --out /tmp/tonebox-iconset.iconset/icon_32x32@2x.png 2>/dev/null
-sips -s format png -z 128 128 "$SOURCE_ICON" --out /tmp/tonebox-iconset.iconset/icon_128x128.png 2>/dev/null
-sips -s format png -z 256 256 "$SOURCE_ICON" --out /tmp/tonebox-iconset.iconset/icon_128x128@2x.png 2>/dev/null
-sips -s format png -z 256 256 "$SOURCE_ICON" --out /tmp/tonebox-iconset.iconset/icon_256x256.png 2>/dev/null
-sips -s format png -z 512 512 "$SOURCE_ICON" --out /tmp/tonebox-iconset.iconset/icon_256x256@2x.png 2>/dev/null
-sips -s format png -z 512 512 "$SOURCE_ICON" --out /tmp/tonebox-iconset.iconset/icon_512x512.png 2>/dev/null
-  sips -s format png -z 1024 1024 "$SOURCE_ICON" --out /tmp/tonebox-iconset.iconset/icon_512x512@2x.png 2>/dev/null
-  iconutil -c icns /tmp/tonebox-iconset.iconset -o "$ICONS_DIR/icon.icns"
-  rm -rf /tmp/tonebox-iconset.iconset
+mkdir -p /tmp/tunebox-iconset.iconset
+sips -s format png -z 16 16 "$SOURCE_ICON" --out /tmp/tunebox-iconset.iconset/icon_16x16.png 2>/dev/null
+sips -s format png -z 32 32 "$SOURCE_ICON" --out /tmp/tunebox-iconset.iconset/icon_16x16@2x.png 2>/dev/null
+sips -s format png -z 32 32 "$SOURCE_ICON" --out /tmp/tunebox-iconset.iconset/icon_32x32.png 2>/dev/null
+sips -s format png -z 64 64 "$SOURCE_ICON" --out /tmp/tunebox-iconset.iconset/icon_32x32@2x.png 2>/dev/null
+sips -s format png -z 128 128 "$SOURCE_ICON" --out /tmp/tunebox-iconset.iconset/icon_128x128.png 2>/dev/null
+sips -s format png -z 256 256 "$SOURCE_ICON" --out /tmp/tunebox-iconset.iconset/icon_128x128@2x.png 2>/dev/null
+sips -s format png -z 256 256 "$SOURCE_ICON" --out /tmp/tunebox-iconset.iconset/icon_256x256.png 2>/dev/null
+sips -s format png -z 512 512 "$SOURCE_ICON" --out /tmp/tunebox-iconset.iconset/icon_256x256@2x.png 2>/dev/null
+sips -s format png -z 512 512 "$SOURCE_ICON" --out /tmp/tunebox-iconset.iconset/icon_512x512.png 2>/dev/null
+  sips -s format png -z 1024 1024 "$SOURCE_ICON" --out /tmp/tunebox-iconset.iconset/icon_512x512@2x.png 2>/dev/null
+  iconutil -c icns /tmp/tunebox-iconset.iconset -o "$ICONS_DIR/icon.icns"
+  rm -rf /tmp/tunebox-iconset.iconset
   echo "  ✓ Generated fallback icon.icns"
 fi
 

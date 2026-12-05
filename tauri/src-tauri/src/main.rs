@@ -36,7 +36,7 @@ fn build_dictate_window(app: &tauri::AppHandle) -> tauri::Result<tauri::WebviewW
         DICTATE_WINDOW_LABEL,
         WebviewUrl::App("?view=dictate".into()),
     )
-    .title("Tonebox Dictate")
+    .title("Tunebox Dictate")
     .inner_size(DICTATE_WINDOW_WIDTH, DICTATE_WINDOW_HEIGHT)
     .decorations(false)
     .transparent(true)
@@ -124,15 +124,15 @@ pub fn show_dictate_window(app: &tauri::AppHandle) {
 const LEGACY_PORT: u16 = 8000;
 pub(crate) const SERVER_PORT: u16 = 17493;
 
-/// Find a tonebox-server process listening on a given port (Windows only).
+/// Find a tunebox-server process listening on a given port (Windows only).
 ///
 /// Uses PowerShell `Get-NetTCPConnection` to look up the PID owning the port,
-/// then verifies via `tasklist` that it's a tonebox process. The caller is
+/// then verifies via `tasklist` that it's a tunebox process. The caller is
 /// responsible for checking port occupancy first (e.g. `TcpStream::connect_timeout`).
 /// Replaces the previous `netstat -ano` approach which failed on systems with
 /// corrupted system DLLs (see #277).
 #[cfg(windows)]
-fn find_tonebox_pid_on_port(port: u16) -> Option<u32> {
+fn find_tunebox_pid_on_port(port: u16) -> Option<u32> {
     use std::process::Command;
 
     // Use PowerShell's Get-NetTCPConnection to find the PID listening on the port.
@@ -148,13 +148,13 @@ fn find_tonebox_pid_on_port(port: u16) -> Option<u32> {
         let output_str = String::from_utf8_lossy(&output.stdout);
         for line in output_str.lines() {
             if let Ok(pid) = line.trim().parse::<u32>() {
-                // Verify this PID is a tonebox process
+                // Verify this PID is a tunebox process
                 if let Ok(tasklist_output) = Command::new("tasklist")
                     .args(["/FI", &format!("PID eq {}", pid), "/FO", "CSV", "/NH"])
                     .output()
                 {
                     let tasklist_str = String::from_utf8_lossy(&tasklist_output.stdout);
-                    if tasklist_str.to_lowercase().contains("tonebox") {
+                    if tasklist_str.to_lowercase().contains("tunebox") {
                         return Some(pid);
                     }
                 }
@@ -165,10 +165,10 @@ fn find_tonebox_pid_on_port(port: u16) -> Option<u32> {
     None
 }
 
-/// Check if a Tonebox server is responding on the given port.
+/// Check if a Tunebox server is responding on the given port.
 ///
 /// Sends an HTTP GET to `/health` and returns `true` only if the response
-/// is valid JSON matching the Tonebox `HealthResponse` schema — specifically
+/// is valid JSON matching the Tunebox `HealthResponse` schema — specifically
 /// `status` must be `"healthy"`, and both `model_loaded` and `gpu_available`
 /// must be present as booleans. This prevents misidentifying an unrelated
 /// service that happens to expose a `/health` endpoint.
@@ -184,7 +184,7 @@ fn check_health(port: u16) -> bool {
                 if !resp.status().is_success() {
                     return false;
                 }
-                // Parse as JSON and validate Tonebox-specific fields
+                // Parse as JSON and validate Tunebox-specific fields
                 match resp.json::<serde_json::Value>() {
                     Ok(body) => {
                         body.get("status").and_then(|v| v.as_str()) == Some("healthy")
@@ -200,7 +200,7 @@ fn check_health(port: u16) -> bool {
     }
 }
 
-/// Read the version a running Tonebox server reports at `GET /`.
+/// Read the version a running Tunebox server reports at `GET /`.
 async fn running_server_version(port: u16) -> Option<String> {
     let client = reqwest::Client::builder()
         .timeout(std::time::Duration::from_secs(5))
@@ -219,7 +219,7 @@ async fn running_server_version(port: u16) -> Option<String> {
     body.get("version")?.as_str().map(String::from)
 }
 
-/// Whether a Tonebox server left running on our port can be reused by this
+/// Whether a Tunebox server left running on our port can be reused by this
 /// app. A server from an earlier version (kept running on close, or one that
 /// outlived an update) still runs the old code while its executable on disk
 /// has been replaced, so its next lazy import reads the new PyInstaller
@@ -232,7 +232,7 @@ fn running_server_matches_app(app_version: &str, server_version: Option<&str>) -
     }
 }
 
-/// Stop a stale Tonebox server and wait for it to release `port`.
+/// Stop a stale Tunebox server and wait for it to release `port`.
 async fn stop_stale_server(pid: u32, port: u16) -> Result<(), String> {
     #[cfg(unix)]
     {
@@ -261,8 +261,8 @@ async fn stop_stale_server(pid: u32, port: u16) -> Result<(), String> {
 /// shows it instead of falling back to polling the stale server's `/health`.
 fn stale_server_stop_error(pid: u32, port: u16) -> String {
     format!(
-        "A Tonebox server from an older version (PID {}) is still running at 127.0.0.1:{} and could not be stopped. \
-         End the tonebox-server process, then reopen Tonebox.",
+        "A Tunebox server from an older version (PID {}) is still running at 127.0.0.1:{} and could not be stopped. \
+         End the tunebox-server process, then reopen Tunebox.",
         pid, port
     )
 }
@@ -333,11 +333,11 @@ async fn probe_binary_version(exe: &std::path::Path, cwd: &std::path::Path) -> O
 
 /// Folder holding the ffmpeg/ffprobe sidecars bundled next to the app
 /// executable (Contents/MacOS on macOS). Passed to every server variant as
-/// TONEBOX_FFMPEG_DIR; None when the folder has no real ffmpeg, e.g. the
+/// TUNEBOX_FFMPEG_DIR; None when the folder has no real ffmpeg, e.g. the
 /// tiny dev placeholder from scripts/setup-dev-sidecar.js, and when the user
-/// already set TONEBOX_FFMPEG_DIR, which the server inherits and keeps first.
+/// already set TUNEBOX_FFMPEG_DIR, which the server inherits and keeps first.
 fn bundled_ffmpeg_dir() -> Option<String> {
-    if std::env::var_os("TONEBOX_FFMPEG_DIR").is_some_and(|value| !value.is_empty()) {
+    if std::env::var_os("TUNEBOX_FFMPEG_DIR").is_some_and(|value| !value.is_empty()) {
         return None;
     }
     let exe = std::env::current_exe().ok()?;
@@ -370,7 +370,7 @@ async fn start_server(
         return Ok(format!("http://127.0.0.1:{}", SERVER_PORT));
     }
 
-    // Check if a tonebox server is already running on our port (from previous session with keep_running=true,
+    // Check if a tunebox server is already running on our port (from previous session with keep_running=true,
     // or an externally started server e.g. via `python`, `uvicorn`, Docker, etc.)
     let app_version = app.config().version.clone().unwrap_or_default();
     #[cfg(unix)]
@@ -386,34 +386,34 @@ async fn start_server(
                 if parts.len() >= 2 {
                     let command = parts[0];
                     let pid_str = parts[1];
-                    if command.contains("tonebox") {
+                    if command.contains("tunebox") {
                         if let Ok(pid) = pid_str.parse::<u32>() {
                             let server_version = running_server_version(SERVER_PORT).await;
                             if running_server_matches_app(&app_version, server_version.as_deref()) {
-                                println!("Found existing tonebox-server on port {} (PID: {}), reusing it", SERVER_PORT, pid);
+                                println!("Found existing tunebox-server on port {} (PID: {}), reusing it", SERVER_PORT, pid);
                                 // Store the PID so we can kill it on exit if needed
                                 *state.server_pid.lock().unwrap() = Some(pid);
                                 return Ok(format!("http://127.0.0.1:{}", SERVER_PORT));
                             }
                             println!(
-                                "Existing tonebox-server on port {} (PID: {}) is v{}, app is v{}; replacing it",
+                                "Existing tunebox-server on port {} (PID: {}) is v{}, app is v{}; replacing it",
                                 SERVER_PORT, pid, server_version.unwrap_or_default(), app_version
                             );
                             stop_stale_server(pid, SERVER_PORT).await?;
                             break;
                         }
                     } else {
-                        // Process name doesn't contain "tonebox" — could be an external
+                        // Process name doesn't contain "tunebox" — could be an external
                         // Python/uvicorn/Docker server. Verify via HTTP health check.
-                        println!("Port {} in use by '{}' (PID: {}), checking if it's a Tonebox server...", SERVER_PORT, command, pid_str);
+                        println!("Port {} in use by '{}' (PID: {}), checking if it's a Tunebox server...", SERVER_PORT, command, pid_str);
                         if check_health(SERVER_PORT) {
                             println!("Health check passed — reusing external server on port {}", SERVER_PORT);
                             return Ok(format!("http://127.0.0.1:{}", SERVER_PORT));
                         }
-                        println!("Health check failed — port is occupied by a non-Tonebox process");
+                        println!("Health check failed — port is occupied by a non-Tunebox process");
                         return Err(format!(
                             "Port {} is already in use by another application ({}). \
-                             Close it or change the Tonebox server port.",
+                             Close it or change the Tunebox server port.",
                             SERVER_PORT, command
                         ));
                     }
@@ -429,37 +429,37 @@ async fn start_server(
             &format!("127.0.0.1:{}", SERVER_PORT).parse().unwrap(),
             std::time::Duration::from_secs(1),
         ).is_ok() {
-            // Port is in use — check if it's a tonebox process by name first
-            if let Some(pid) = find_tonebox_pid_on_port(SERVER_PORT) {
+            // Port is in use — check if it's a tunebox process by name first
+            if let Some(pid) = find_tunebox_pid_on_port(SERVER_PORT) {
                 let server_version = running_server_version(SERVER_PORT).await;
                 if running_server_matches_app(&app_version, server_version.as_deref()) {
-                    println!("Found existing tonebox-server on port {} (PID: {}), reusing it", SERVER_PORT, pid);
+                    println!("Found existing tunebox-server on port {} (PID: {}), reusing it", SERVER_PORT, pid);
                     *state.server_pid.lock().unwrap() = Some(pid);
                     return Ok(format!("http://127.0.0.1:{}", SERVER_PORT));
                 }
                 println!(
-                    "Existing tonebox-server on port {} (PID: {}) is v{}, app is v{}; replacing it",
+                    "Existing tunebox-server on port {} (PID: {}) is v{}, app is v{}; replacing it",
                     SERVER_PORT, pid, server_version.unwrap_or_default(), app_version
                 );
                 stop_stale_server(pid, SERVER_PORT).await?;
             } else {
                 // Process name doesn't match — could be an external Python/Docker server.
                 // Verify via HTTP health check before giving up.
-                println!("Port {} in use by unknown process, checking if it's a Tonebox server...", SERVER_PORT);
+                println!("Port {} in use by unknown process, checking if it's a Tunebox server...", SERVER_PORT);
                 if check_health(SERVER_PORT) {
                     println!("Health check passed — reusing external server on port {}", SERVER_PORT);
                     return Ok(format!("http://127.0.0.1:{}", SERVER_PORT));
                 }
                 return Err(format!(
                     "Port {} is already in use by another application. \
-                     Close the other application or change the Tonebox port.",
+                     Close the other application or change the Tunebox port.",
                     SERVER_PORT
                 ));
             }
         }
     }
 
-    // Kill any orphaned tonebox-server from previous session on legacy port 8000
+    // Kill any orphaned tunebox-server from previous session on legacy port 8000
     // This handles upgrades from older versions that used a fixed port
     #[cfg(unix)]
     {
@@ -475,9 +475,9 @@ async fn start_server(
                     let command = parts[0];
                     let pid_str = parts[1];
                     
-                    if command.contains("tonebox") {
+                    if command.contains("tunebox") {
                         if let Ok(pid) = pid_str.parse::<i32>() {
-                            println!("Found orphaned tonebox-server on legacy port {} (PID: {}, CMD: {}), killing it...", LEGACY_PORT, pid, command);
+                            println!("Found orphaned tunebox-server on legacy port {} (PID: {}, CMD: {}), killing it...", LEGACY_PORT, pid, command);
                             let _ = Command::new("kill")
                                 .args(["-9", "--", &format!("-{}", pid)])
                                 .output();
@@ -486,7 +486,7 @@ async fn start_server(
                                 .output();
                         }
                     } else {
-                        println!("Legacy port {} is in use by non-tonebox process: {} (PID: {}), not killing", LEGACY_PORT, command, pid_str);
+                        println!("Legacy port {} is in use by non-tunebox process: {} (PID: {}), not killing", LEGACY_PORT, command, pid_str);
                     }
                 }
             }
@@ -500,8 +500,8 @@ async fn start_server(
             &format!("127.0.0.1:{}", LEGACY_PORT).parse().unwrap(),
             std::time::Duration::from_secs(1),
         ).is_ok() {
-            if let Some(pid) = find_tonebox_pid_on_port(LEGACY_PORT) {
-                println!("Found orphaned tonebox-server on legacy port {} (PID: {}), killing it...", LEGACY_PORT, pid);
+            if let Some(pid) = find_tunebox_pid_on_port(LEGACY_PORT) {
+                println!("Found orphaned tunebox-server on legacy port {} (PID: {}), killing it...", LEGACY_PORT, pid);
                 let _ = std::process::Command::new("taskkill")
                     .args(["/PID", &pid.to_string(), "/T", "/F"])
                     .output();
@@ -523,7 +523,7 @@ async fn start_server(
         .map_err(|e| format!("Failed to create data dir: {}", e))?;
 
     println!("=================================================================");
-    println!("Starting tonebox-server sidecar");
+    println!("Starting tunebox-server sidecar");
     println!("Data directory: {:?}", data_dir);
     println!("Remote mode: {}", remote.unwrap_or(false));
 
@@ -531,9 +531,9 @@ async fn start_server(
     let rocm_binary = {
         let rocm_dir = data_dir.join("backends").join("rocm");
         let rocm_name = if cfg!(windows) {
-            "tonebox-server-rocm.exe"
+            "tunebox-server-rocm.exe"
         } else {
-            "tonebox-server-rocm"
+            "tunebox-server-rocm"
         };
         let exe_path = rocm_dir.join(rocm_name);
         if exe_path.exists() {
@@ -570,9 +570,9 @@ async fn start_server(
     let cuda_binary = {
         let cuda_dir = data_dir.join("backends").join("cuda");
         let cuda_name = if cfg!(windows) {
-            "tonebox-server-cuda.exe"
+            "tunebox-server-cuda.exe"
         } else {
-            "tonebox-server-cuda"
+            "tunebox-server-cuda"
         };
         let exe_path = cuda_dir.join(cuda_name);
         if exe_path.exists() {
@@ -607,7 +607,7 @@ async fn start_server(
         }
     };
 
-    let sidecar_result = app.shell().sidecar("tonebox-server");
+    let sidecar_result = app.shell().sidecar("tunebox-server");
 
     let mut sidecar = match sidecar_result {
         Ok(s) => s,
@@ -694,8 +694,8 @@ async fn start_server(
             cmd = cmd.current_dir(rocm_dir);
             cmd = cmd.args(["--data-dir", &data_dir_str, "--port", &port_str, "--parent-pid", &parent_pid_str]);
             if is_remote { cmd = cmd.args(["--host", "0.0.0.0"]); }
-            if let Some(ref dir) = effective_models_dir { cmd = cmd.env("TONEBOX_MODELS_DIR", dir); }
-            if let Some(ref dir) = ffmpeg_dir { cmd = cmd.env("TONEBOX_FFMPEG_DIR", dir); }
+            if let Some(ref dir) = effective_models_dir { cmd = cmd.env("TUNEBOX_MODELS_DIR", dir); }
+            if let Some(ref dir) = ffmpeg_dir { cmd = cmd.env("TUNEBOX_FFMPEG_DIR", dir); }
             match cmd.spawn() {
                 Ok(r) => { gpu_spawn = Some(Ok(r)); }
                 Err(e) => { println!("ROCm spawn failed ({}), trying CUDA/CPU fallback", e); }
@@ -710,8 +710,8 @@ async fn start_server(
                 cmd = cmd.current_dir(cuda_dir);
                 cmd = cmd.args(["--data-dir", &data_dir_str, "--port", &port_str, "--parent-pid", &parent_pid_str]);
                 if is_remote { cmd = cmd.args(["--host", "0.0.0.0"]); }
-                if let Some(ref dir) = effective_models_dir { cmd = cmd.env("TONEBOX_MODELS_DIR", dir); }
-                if let Some(ref dir) = ffmpeg_dir { cmd = cmd.env("TONEBOX_FFMPEG_DIR", dir); }
+                if let Some(ref dir) = effective_models_dir { cmd = cmd.env("TUNEBOX_MODELS_DIR", dir); }
+                if let Some(ref dir) = ffmpeg_dir { cmd = cmd.env("TUNEBOX_FFMPEG_DIR", dir); }
                 match cmd.spawn() {
                     Ok(r) => { gpu_spawn = Some(Ok(r)); }
                     Err(e) => { println!("CUDA spawn failed ({}), falling back to CPU", e); }
@@ -725,8 +725,8 @@ async fn start_server(
             // Fall back to bundled CPU sidecar
             sidecar = sidecar.args(["--data-dir", &data_dir_str, "--port", &port_str, "--parent-pid", &parent_pid_str]);
             if is_remote { sidecar = sidecar.args(["--host", "0.0.0.0"]); }
-            if let Some(ref dir) = effective_models_dir { sidecar = sidecar.env("TONEBOX_MODELS_DIR", dir); }
-            if let Some(ref dir) = ffmpeg_dir { sidecar = sidecar.env("TONEBOX_FFMPEG_DIR", dir); }
+            if let Some(ref dir) = effective_models_dir { sidecar = sidecar.env("TUNEBOX_MODELS_DIR", dir); }
+            if let Some(ref dir) = ffmpeg_dir { sidecar = sidecar.env("TUNEBOX_FFMPEG_DIR", dir); }
             println!("Spawning bundled CPU server process...");
             sidecar.spawn()
         }
@@ -738,10 +738,10 @@ async fn start_server(
             sidecar = sidecar.args(["--host", "0.0.0.0"]);
         }
         if let Some(ref dir) = effective_models_dir {
-            sidecar = sidecar.env("TONEBOX_MODELS_DIR", dir);
+            sidecar = sidecar.env("TUNEBOX_MODELS_DIR", dir);
         }
         if let Some(ref dir) = ffmpeg_dir {
-            sidecar = sidecar.env("TONEBOX_FFMPEG_DIR", dir);
+            sidecar = sidecar.env("TUNEBOX_FFMPEG_DIR", dir);
         }
         sidecar.spawn()
     };
@@ -900,7 +900,7 @@ async fn start_server(
                 {
                     eprintln!("Server process ended unexpectedly during startup!");
                     eprintln!("The server binary may have crashed or exited with an error.");
-                    eprintln!("Check Console.app logs for more details (search for 'tonebox')");
+                    eprintln!("Check Console.app logs for more details (search for 'tunebox')");
                     return Err("Server process ended unexpectedly".to_string());
                 }
             }
@@ -1081,20 +1081,20 @@ fn stop_audio_playback(
     state.stop_all_playback()
 }
 
-/// Identifier of the Tonebox app itself — used to short-circuit auto-paste
+/// Identifier of the Tunebox app itself — used to short-circuit auto-paste
 /// when the user fires a chord while focus was inside one of our own
-/// windows. Paste into Tonebox-internal targets is step 6 territory and
+/// windows. Paste into Tunebox-internal targets is step 6 territory and
 /// goes through a different (JS-side) injection path.
 ///
 /// Value matches what `focus_capture::capture_focus` writes into
 /// `FocusSnapshot::bundle_id` on the current platform — reverse-DNS bundle
 /// id on macOS, lowercased exe basename on Windows/Linux.
 #[cfg(target_os = "macos")]
-const TONEBOX_BUNDLE_ID: &str = "com.trapporomeu.tonebox";
+const TUNEBOX_BUNDLE_ID: &str = "com.trapporomeu.tunebox";
 #[cfg(target_os = "windows")]
-const TONEBOX_BUNDLE_ID: &str = "tonebox.exe";
+const TUNEBOX_BUNDLE_ID: &str = "tunebox.exe";
 #[cfg(not(any(target_os = "macos", target_os = "windows")))]
-const TONEBOX_BUNDLE_ID: &str = "tonebox";
+const TUNEBOX_BUNDLE_ID: &str = "tunebox";
 
 /// Milliseconds to wait between activating the target app and firing the
 /// synthetic ⌘V, giving AppKit time to finish re-ordering windows and
@@ -1174,7 +1174,7 @@ fn build_chord_bindings(
 /// frontend invokes this both at startup (when `capture_settings.hotkey_enabled`
 /// is true) and from the settings toggle.
 ///
-/// On macOS this is the call that triggers the "Tonebox would like to receive
+/// On macOS this is the call that triggers the "Tunebox would like to receive
 /// keystrokes from any application" TCC prompt, since keytap's `Tap` creates
 /// the CGEventTap inside `HotkeyMonitor::spawn`.
 #[cfg(desktop)]
@@ -1437,7 +1437,7 @@ fn reveal_app_folder(
 /// clipboard stuck on the transcript.
 ///
 /// Skips (returns `false`) without touching anything when:
-/// - `focus.bundle_id` is Tonebox itself — step 6 will inject directly
+/// - `focus.bundle_id` is Tunebox itself — step 6 will inject directly
 ///   into our own webview; pasting would just double-insert or miss the
 ///   real target.
 /// - Accessibility is not trusted — `CGEventPost` would silently drop the
@@ -1450,12 +1450,12 @@ async fn paste_final_text(
     text: String,
     focus: focus_capture::FocusSnapshot,
 ) -> Result<bool, String> {
-    if focus.bundle_id.as_deref() == Some(TONEBOX_BUNDLE_ID) {
+    if focus.bundle_id.as_deref() == Some(TUNEBOX_BUNDLE_ID) {
         return Ok(false);
     }
     if !accessibility::is_trusted() {
         return Err(
-            "Accessibility permission required for auto-paste. Open System Settings → Privacy & Security → Accessibility and enable Tonebox."
+            "Accessibility permission required for auto-paste. Open System Settings → Privacy & Security → Accessibility and enable Tunebox."
                 .into(),
         );
     }
@@ -1477,7 +1477,7 @@ async fn paste_final_text(
         clipboard::restore_clipboard(&snapshot)?;
     } else {
         eprintln!(
-            "[tonebox] clipboard mutated during paste window — skipping restore to preserve newer content"
+            "[tunebox] clipboard mutated during paste window — skipping restore to preserve newer content"
         );
     }
 
@@ -1506,7 +1506,7 @@ async fn debug_focus_roundtrip(
 ) -> Result<serde_json::Value, String> {
     if !accessibility::is_trusted() {
         return Err(
-            "Accessibility permission not granted. Open System Settings → Privacy & Security → Accessibility and enable Tonebox."
+            "Accessibility permission not granted. Open System Settings → Privacy & Security → Accessibility and enable Tunebox."
                 .into(),
         );
     }
@@ -1553,7 +1553,7 @@ async fn debug_paste_text(
 ) -> Result<serde_json::Value, String> {
     if !accessibility::is_trusted() {
         return Err(
-            "Accessibility permission not granted. Open System Settings → Privacy & Security → Accessibility and enable Tonebox, then try again."
+            "Accessibility permission not granted. Open System Settings → Privacy & Security → Accessibility and enable Tunebox, then try again."
                 .into(),
         );
     }
@@ -1708,7 +1708,7 @@ pub fn run() {
                 // finishes (rest-fade → hidden). `hide()` alone has been
                 // unreliable for transparent always-on-top windows on macOS
                 // — the NSWindow lingers as an invisible click target that
-                // steals focus to the Tonebox app when the user clicks
+                // steals focus to the Tunebox app when the user clicks
                 // where it used to be. Park the window off-screen and mark
                 // it click-through as well, so even if `hide()` no-ops the
                 // user sees and interacts with nothing.
@@ -1724,7 +1724,7 @@ pub fn run() {
                     }
                 });
 
-                // Agent-initiated speech (tonebox_speak over MCP or POST /speak)
+                // Agent-initiated speech (tunebox_speak over MCP or POST /speak)
                 // pops the pill up so the user can see what's coming out of their
                 // machine. The `dictate:show` listener is kept for any frontend
                 // caller that wants to force-surface the pill directly, but the
@@ -2018,7 +2018,7 @@ mod tests {
             let mut buf = [0u8; 1024];
             let n = stream.read(&mut buf).unwrap();
             assert!(String::from_utf8_lossy(&buf[..n]).starts_with("GET / HTTP/1.1"));
-            let body = r#"{"message":"tonebox API","version":"0.7.0"}"#;
+            let body = r#"{"message":"tunebox API","version":"0.7.0"}"#;
             write!(
                 stream,
                 "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",

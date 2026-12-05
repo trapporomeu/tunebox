@@ -8,11 +8,11 @@ blocks the two ways a page can do that:
   127.0.0.1, so its requests reach this server as same-origin. The request
   still carries ``Host: attacker.example``, so connections that arrive on a
   loopback address must name a loopback host (or one listed in
-  ``TONEBOX_ALLOWED_HOSTS``).
+  ``TUNEBOX_ALLOWED_HOSTS``).
 * Cross-site requests: CORS only hides the response from the page, while
   a "simple" POST still runs. Requests with an ``Origin`` header must come
   from one of the app's own origins, the server's own origin, or
-  ``TONEBOX_CORS_ORIGINS``. Requests without ``Origin`` (curl, SDKs, MCP
+  ``TUNEBOX_CORS_ORIGINS``. Requests without ``Origin`` (curl, SDKs, MCP
   clients) are not browser cross-site requests and pass.
 
 Every response also gets ``X-Content-Type-Options: nosniff``.
@@ -48,8 +48,8 @@ def _env_list(name: str) -> list[str]:
 
 
 def get_cors_origins() -> list[str]:
-    """App origins plus ``TONEBOX_CORS_ORIGINS``, shared by CORS and the Origin check."""
-    return DEFAULT_CORS_ORIGINS + _env_list("TONEBOX_CORS_ORIGINS")
+    """App origins plus ``TUNEBOX_CORS_ORIGINS``, shared by CORS and the Origin check."""
+    return DEFAULT_CORS_ORIGINS + _env_list("TUNEBOX_CORS_ORIGINS")
 
 
 def _hostname(host: str) -> str:
@@ -81,7 +81,7 @@ def _rejection_body(path: str, reason: str) -> dict:
     if path == "/v1" or path.startswith("/v1/"):
         return {
             "error": {
-                "message": f"{reason}. Allow it with TONEBOX_ALLOWED_HOSTS or TONEBOX_CORS_ORIGINS.",
+                "message": f"{reason}. Allow it with TUNEBOX_ALLOWED_HOSTS or TUNEBOX_CORS_ORIGINS.",
                 "type": "invalid_request_error",
                 "param": None,
                 "code": "forbidden_host" if reason.startswith("Host") else "forbidden_origin",
@@ -130,7 +130,7 @@ class RequestGuardMiddleware:
         reason = self._rejection(scope)
         if reason is not None:
             logger.warning(
-                "Rejected %s %s: %s (see TONEBOX_ALLOWED_HOSTS / TONEBOX_CORS_ORIGINS)",
+                "Rejected %s %s: %s (see TUNEBOX_ALLOWED_HOSTS / TUNEBOX_CORS_ORIGINS)",
                 scope.get("method", "WEBSOCKET"),
                 scope.get("path", ""),
                 reason,
@@ -177,5 +177,5 @@ def configure_request_security(application: FastAPI) -> None:
     application.add_middleware(
         RequestGuardMiddleware,
         allowed_origins=origins,
-        allowed_hosts=_env_list("TONEBOX_ALLOWED_HOSTS"),
+        allowed_hosts=_env_list("TUNEBOX_ALLOWED_HOSTS"),
     )

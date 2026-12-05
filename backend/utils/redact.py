@@ -121,7 +121,7 @@ _BEARER = re.compile(
     r"(?<![A-Za-z0-9])([Bb]earer\s+)"
     r"(?:(?=[A-Za-z0-9._~+/=-]*\d)[A-Za-z0-9._~+/=-]{8,}|[A-Za-z0-9._~+/=-]{20,})"
 )
-_LOG_REDACTION_MARKER = "_tonebox_redacts_secrets"
+_LOG_REDACTION_MARKER = "_tunebox_redacts_secrets"
 
 
 def redact_secrets(text: str) -> str:

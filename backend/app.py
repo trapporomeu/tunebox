@@ -132,7 +132,7 @@ def create_app() -> FastAPI:
     mcp_app = mcp.http_app(path="/", transport="http")
 
     @asynccontextmanager
-    async def tonebox_lifespan(app: FastAPI):
+    async def tunebox_lifespan(app: FastAPI):
         await _run_startup(app)
         try:
             yield
@@ -142,16 +142,16 @@ def create_app() -> FastAPI:
             # startup still unloads whatever models were loaded.
             await _run_shutdown()
 
-    # compose_lifespan enters factories in order (tonebox startup →
+    # compose_lifespan enters factories in order (tunebox startup →
     # MCP startup) and exits in LIFO (MCP teardown first → models
     # unload last). That ordering matters on shutdown: FastMCP's
     # __aexit__ cancels in-flight session tasks, and we want that to
     # happen *before* _run_shutdown yanks the TTS / Whisper / LLM
     # models out from under any MCP request that was still generating.
-    lifespan = compose_lifespan(tonebox_lifespan, mcp_app.router.lifespan_context)
+    lifespan = compose_lifespan(tunebox_lifespan, mcp_app.router.lifespan_context)
 
     application = FastAPI(
-        title="tonebox API",
+        title="tunebox API",
         description="Production-quality Qwen3-TTS voice cloning API",
         version=__version__,
         lifespan=lifespan,
@@ -248,7 +248,7 @@ async def _run_startup(application: FastAPI) -> None:
     import platform
     import sys
 
-    logger.info("Tonebox v%s starting up", __version__)
+    logger.info("Tunebox v%s starting up", __version__)
     logger.info(
         "Python %s on %s %s (%s)",
         sys.version.split()[0],
@@ -360,7 +360,7 @@ async def _run_startup(application: FastAPI) -> None:
 
 async def _run_shutdown() -> None:
     """Unload models on lifespan exit."""
-    logger.info("Tonebox server shutting down...")
+    logger.info("Tunebox server shutting down...")
     try:
         tts.unload_tts_model()
     except Exception:

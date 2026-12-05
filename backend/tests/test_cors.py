@@ -2,7 +2,7 @@
 Tests for CORS origin restrictions.
 
 Validates that the CORS middleware only allows known local origins
-and respects the TONEBOX_CORS_ORIGINS environment variable.
+and respects the TUNEBOX_CORS_ORIGINS environment variable.
 
 Uses a minimal FastAPI app configured by the same
 ``configure_request_security`` call as backend/app.py, so tests run without
@@ -27,7 +27,7 @@ BASE_URL = "http://localhost:17493"
 def _build_app(env_origins: str = "") -> FastAPI:
     """Build a minimal FastAPI app with the same CORS setup as backend/app.py."""
     app = FastAPI()
-    with patch.dict(os.environ, {"TONEBOX_CORS_ORIGINS": env_origins}):
+    with patch.dict(os.environ, {"TUNEBOX_CORS_ORIGINS": env_origins}):
         configure_request_security(app)
 
     @app.get("/health")
@@ -104,7 +104,7 @@ class TestCORSDefaultOrigins:
 
 
 class TestCORSCustomOrigins:
-    """TONEBOX_CORS_ORIGINS env var should extend the allowlist."""
+    """TUNEBOX_CORS_ORIGINS env var should extend the allowlist."""
 
     def test_custom_origin_allowed(self, client_with_custom_origins):
         headers = _get_with_origin(client_with_custom_origins, "https://custom.example.com")
@@ -124,7 +124,7 @@ class TestCORSCustomOrigins:
 
 
 class TestCORSEnvVarParsing:
-    """Edge cases for TONEBOX_CORS_ORIGINS parsing."""
+    """Edge cases for TUNEBOX_CORS_ORIGINS parsing."""
 
     def test_empty_env_var(self):
         app = _build_app("")

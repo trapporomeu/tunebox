@@ -1,6 +1,6 @@
 """The agent speak surfaces strip markdown before generation.
 
-POST /speak and the MCP ``tonebox_speak`` tool both pass their text through
+POST /speak and the MCP ``tunebox_speak`` tool both pass their text through
 ``to_speakable`` (see ``backend/utils/speakable.py``) so engines don't read
 ``**`` or ``#`` aloud. The OpenAI-compatible route is covered in
 ``test_openai_compat.py``. POST /generate is intentionally untouched.
@@ -76,7 +76,7 @@ async def _call_mcp(text):
 
     mcp = FastMCP("test")
     tools.register_tools(mcp)
-    await mcp.call_tool("tonebox_speak", {"text": text})
+    await mcp.call_tool("tunebox_speak", {"text": text})
 
 
 async def test_rest_speak_strips_markdown(captured_request):

@@ -1,4 +1,4 @@
-"""Route registration for the tonebox API."""
+"""Route registration for the tunebox API."""
 
 from fastapi import FastAPI
 

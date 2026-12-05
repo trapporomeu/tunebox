@@ -83,7 +83,7 @@ def test_engines_route():
 
     async def go():
         transport = httpx.ASGITransport(app=app)
-        async with httpx.AsyncClient(transport=transport, base_url="http://tonebox.test") as client:
+        async with httpx.AsyncClient(transport=transport, base_url="http://tunebox.test") as client:
             return await client.get("/engines")
 
     resp = asyncio.run(go())

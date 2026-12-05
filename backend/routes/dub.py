@@ -175,7 +175,7 @@ async def _save_upload(request: Request) -> tuple[DubProjectCreate, str, Path]:
     name = Path(upload.filename or "upload").name
     suffix = Path(name).suffix.lower()
     if suffix not in media.VIDEO_EXTS | media.AUDIO_EXTS | media.SUBTITLE_EXTS:
-        raise HTTPException(status_code=400, detail={"message": f"Tonebox can't dub {suffix or 'this'} files.",
+        raise HTTPException(status_code=400, detail={"message": f"Tunebox can't dub {suffix or 'this'} files.",
                                                      "code": "unsupported"})
     limit = MAX_SUBTITLE_BYTES if suffix in media.SUBTITLE_EXTS else MAX_UPLOAD_BYTES
     # The handler owns the temp path from the start, so a cancelled request can always remove it.

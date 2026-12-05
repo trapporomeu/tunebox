@@ -1,5 +1,5 @@
 """
-Capability readiness: can Tonebox speak, dictate, transcribe and polish text
+Capability readiness: can Tunebox speak, dictate, transcribe and polish text
 right now, and if not, what fixes it.
 
 Each capability maps to the one model it needs and gets exactly one state:

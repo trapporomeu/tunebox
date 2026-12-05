@@ -1,5 +1,5 @@
 """
-Test suite for Tonebox backend.
+Test suite for Tunebox backend.
 
 This directory contains manual test scripts for debugging and validating
 progress tracking, model downloads, and generation functionality.

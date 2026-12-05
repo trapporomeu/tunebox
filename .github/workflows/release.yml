@@ -14,14 +14,17 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - platform: "macos-latest"
-            args: "--target aarch64-apple-darwin"
-            python-version: "3.12"
-            backend: "mlx"
-          - platform: "macos-15-intel"
-            args: "--target x86_64-apple-darwin"
-            python-version: "3.12"
-            backend: "pytorch"
+          # macOS builds are off: they need an Apple Developer certificate
+          # (APPLE_CERTIFICATE and the other APPLE_* secrets) to sign and
+          # notarize. To turn them back on, add those secrets and restore:
+          # - platform: "macos-latest"
+          #   args: "--target aarch64-apple-darwin"
+          #   python-version: "3.12"
+          #   backend: "mlx"
+          # - platform: "macos-15-intel"
+          #   args: "--target x86_64-apple-darwin"
+          #   python-version: "3.12"
+          #   backend: "pytorch"
           - platform: "windows-latest"
             args: ""
             python-version: "3.12"
@@ -92,10 +95,10 @@ jobs:
           mkdir -p ../tauri/src-tauri/binaries
 
           # Copy with platform suffix
-          cp dist/tonebox-server.exe ../tauri/src-tauri/binaries/tonebox-server-${PLATFORM}.exe
-          cp dist/tonebox-mcp.exe ../tauri/src-tauri/binaries/tonebox-mcp-${PLATFORM}.exe
-          echo "Built tonebox-server-${PLATFORM}.exe"
-          echo "Built tonebox-mcp-${PLATFORM}.exe"
+          cp dist/tunebox-server.exe ../tauri/src-tauri/binaries/tunebox-server-${PLATFORM}.exe
+          cp dist/tunebox-mcp.exe ../tauri/src-tauri/binaries/tunebox-mcp-${PLATFORM}.exe
+          echo "Built tunebox-server-${PLATFORM}.exe"
+          echo "Built tunebox-mcp-${PLATFORM}.exe"
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
@@ -179,7 +182,7 @@ jobs:
           mkdir -p "$FFDIR"
           cp "tauri/src-tauri/binaries/ffmpeg-$FFMPEG_TRIPLE$EXT" "$FFDIR/ffmpeg$EXT"
           cp "tauri/src-tauri/binaries/ffprobe-$FFMPEG_TRIPLE$EXT" "$FFDIR/ffprobe$EXT"
-          TONEBOX_FFMPEG_DIR="$FFDIR" "tauri/src-tauri/binaries/tonebox-server-$FFMPEG_TRIPLE$EXT" --self-test-runtimes
+          TUNEBOX_FFMPEG_DIR="$FFDIR" "tauri/src-tauri/binaries/tunebox-server-$FFMPEG_TRIPLE$EXT" --self-test-runtimes
 
       - name: Install Apple API key
         if: matrix.platform == 'macos-latest' || matrix.platform == 'macos-15-intel'
@@ -239,7 +242,7 @@ jobs:
         with:
           projectPath: tauri
           tagName: v__VERSION__
-          releaseName: "Tonebox v__VERSION__"
+          releaseName: "Tunebox v__VERSION__"
           releaseBody: ${{ steps.changelog.outputs.notes }}
           releaseDraft: true
           prerelease: false
@@ -402,25 +405,25 @@ jobs:
         timeout-minutes: 5
         uses: actions/cache@v4
         with:
-          path: ~/.cache/tonebox-ffmpeg
+          path: ~/.cache/tunebox-ffmpeg
           key: ffmpeg-linux-x86_64-${{ hashFiles('scripts/fetch_ffmpeg.py') }}
 
       # Minimal LGPL FFmpeg + LAME from source (~20 MB for ffmpeg + ffprobe);
       # see scripts/fetch_ffmpeg.py.
       - name: Build LGPL ffmpeg sidecars
         timeout-minutes: 20
-        run: python scripts/fetch_ffmpeg.py x86_64-unknown-linux-gnu --cache-dir ~/.cache/tonebox-ffmpeg
+        run: python scripts/fetch_ffmpeg.py x86_64-unknown-linux-gnu --cache-dir ~/.cache/tunebox-ffmpeg
 
       - name: Smoke-test the sidecar
         timeout-minutes: 5
         run: |
           ls -la tauri/src-tauri/binaries/
-          tauri/src-tauri/binaries/tonebox-server-x86_64-unknown-linux-gnu --version
+          tauri/src-tauri/binaries/tunebox-server-x86_64-unknown-linux-gnu --version
           FFDIR="$RUNNER_TEMP/ffmpeg-dir"
           mkdir -p "$FFDIR"
           cp tauri/src-tauri/binaries/ffmpeg-x86_64-unknown-linux-gnu "$FFDIR/ffmpeg"
           cp tauri/src-tauri/binaries/ffprobe-x86_64-unknown-linux-gnu "$FFDIR/ffprobe"
-          TONEBOX_FFMPEG_DIR="$FFDIR" tauri/src-tauri/binaries/tonebox-server-x86_64-unknown-linux-gnu --self-test-runtimes
+          TUNEBOX_FFMPEG_DIR="$FFDIR" tauri/src-tauri/binaries/tunebox-server-x86_64-unknown-linux-gnu --self-test-runtimes
 
       - name: Setup Bun
         timeout-minutes: 5
@@ -501,7 +504,7 @@ jobs:
         with:
           projectPath: tauri
           tagName: v__VERSION__
-          releaseName: "Tonebox v__VERSION__"
+          releaseName: "Tunebox v__VERSION__"
           releaseBody: ${{ steps.changelog.outputs.notes }}
           releaseDraft: true
           prerelease: false
@@ -515,10 +518,10 @@ jobs:
           APPIMAGE=$(ls tauri/src-tauri/target/x86_64-unknown-linux-gnu/release/bundle/appimage/*.AppImage)
           cd "$RUNNER_TEMP"
           "$GITHUB_WORKSPACE/$APPIMAGE" --appimage-extract >/dev/null
-          squashfs-root/usr/bin/tonebox-server --version
+          squashfs-root/usr/bin/tunebox-server --version
           squashfs-root/usr/bin/ffmpeg -hide_banner -version | head -1
           squashfs-root/usr/bin/ffprobe -hide_banner -version | head -1
-          TONEBOX_FFMPEG_DIR="$PWD/squashfs-root/usr/bin" squashfs-root/usr/bin/tonebox-server --self-test-runtimes
+          TUNEBOX_FFMPEG_DIR="$PWD/squashfs-root/usr/bin" squashfs-root/usr/bin/tunebox-server --self-test-runtimes
           if ls squashfs-root/usr/lib/libwayland-* 2>/dev/null; then
             echo "::error::The AppImage bundles libwayland; scripts/appimage-linuxdeploy-plugin.sh did not run"
             exit 1
@@ -558,7 +561,7 @@ jobs:
         timeout-minutes: 15
         uses: actions/upload-artifact@v4
         with:
-          name: tonebox-linux-x86_64
+          name: tunebox-linux-x86_64
           path: |
             tauri/src-tauri/target/x86_64-unknown-linux-gnu/release/bundle/appimage/*.AppImage
             tauri/src-tauri/target/x86_64-unknown-linux-gnu/release/bundle/deb/*.deb
@@ -613,7 +616,7 @@ jobs:
         shell: bash
         run: |
           python scripts/package_cuda.py \
-            backend/dist/tonebox-server-cuda/ \
+            backend/dist/tunebox-server-cuda/ \
             --output release-assets/ \
             --platform windows-x86_64 \
             --cuda-libs-version cu128-v1 \
@@ -623,7 +626,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          listing="$(tar tzf release-assets/tonebox-server-cuda-*.tar.gz)"
+          listing="$(tar tzf release-assets/tunebox-server-cuda-*.tar.gz)"
           for f in legal/GPL-3.0.txt legal/SOURCE_OFFER.md legal/THIRD_PARTY_NOTICES.md; do
             echo "$listing" | grep -qx "$f" || { echo "::error::$f missing from the server archive"; exit 1; }
           done
@@ -634,7 +637,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            release-assets/tonebox-server-cuda-windows-x86_64.tar.gz*
+            release-assets/tunebox-server-cuda-windows-x86_64.tar.gz*
             release-assets/cuda-libs-windows-x86_64-cu128-v1.tar.gz*
             release-assets/cuda-libs.json
           draft: true
@@ -645,8 +648,8 @@ jobs:
       - name: Upload onedir as workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: tonebox-server-cuda-windows
-          path: backend/dist/tonebox-server-cuda/
+          name: tunebox-server-cuda-windows
+          path: backend/dist/tunebox-server-cuda/
           retention-days: 7
 
   build-gpu-linux:
@@ -724,12 +727,12 @@ jobs:
           python scripts/fetch_ffmpeg.py x86_64-unknown-linux-gnu --dest "$FFDIR"
           mv "$FFDIR/ffmpeg-x86_64-unknown-linux-gnu" "$FFDIR/ffmpeg"
           mv "$FFDIR/ffprobe-x86_64-unknown-linux-gnu" "$FFDIR/ffprobe"
-          TONEBOX_FFMPEG_DIR="$FFDIR" backend/dist/tonebox-server-${{ matrix.backend }}/tonebox-server-${{ matrix.backend }} --self-test-runtimes
+          TUNEBOX_FFMPEG_DIR="$FFDIR" backend/dist/tunebox-server-${{ matrix.backend }}/tunebox-server-${{ matrix.backend }} --self-test-runtimes
 
       - name: Package into server core + GPU libs archives
         run: |
           python scripts/package_${{ matrix.backend }}.py \
-            backend/dist/tonebox-server-${{ matrix.backend }}/ \
+            backend/dist/tunebox-server-${{ matrix.backend }}/ \
             --output release-assets/ \
             --platform linux-x86_64 \
             --${{ matrix.backend }}-libs-version ${{ matrix.libs_version }} \
@@ -739,7 +742,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          listing="$(tar tzf release-assets/tonebox-server-${{ matrix.backend }}-*.tar.gz)"
+          listing="$(tar tzf release-assets/tunebox-server-${{ matrix.backend }}-*.tar.gz)"
           for f in legal/GPL-3.0.txt legal/SOURCE_OFFER.md legal/THIRD_PARTY_NOTICES.md; do
             echo "$listing" | grep -qx "$f" || { echo "::error::$f missing from the server archive"; exit 1; }
           done
@@ -750,7 +753,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            release-assets/tonebox-server-${{ matrix.backend }}-linux-x86_64.tar.gz*
+            release-assets/tunebox-server-${{ matrix.backend }}-linux-x86_64.tar.gz*
             release-assets/${{ matrix.backend }}-libs-linux-x86_64-${{ matrix.libs_version }}.tar.gz*
           draft: true
           fail_on_unmatched_files: true
@@ -794,7 +797,7 @@ jobs:
         shell: bash
         run: |
           python scripts/package_rocm.py \
-            backend/dist/tonebox-server-rocm/ \
+            backend/dist/tunebox-server-rocm/ \
             --output release-assets/ \
             --platform windows-x86_64 \
             --rocm-libs-version rocm7.2-v1 \
@@ -804,7 +807,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          listing="$(tar tzf release-assets/tonebox-server-rocm-*.tar.gz)"
+          listing="$(tar tzf release-assets/tunebox-server-rocm-*.tar.gz)"
           for f in legal/GPL-3.0.txt legal/SOURCE_OFFER.md legal/THIRD_PARTY_NOTICES.md; do
             echo "$listing" | grep -qx "$f" || { echo "::error::$f missing from the server archive"; exit 1; }
           done
@@ -815,7 +818,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            release-assets/tonebox-server-rocm-windows-x86_64.tar.gz*
+            release-assets/tunebox-server-rocm-windows-x86_64.tar.gz*
             release-assets/rocm-libs-windows-x86_64-rocm7.2-v1.tar.gz*
             release-assets/rocm-libs.json
           draft: true
@@ -826,8 +829,8 @@ jobs:
       - name: Upload onedir as workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: tonebox-server-rocm-windows
-          path: backend/dist/tonebox-server-rocm/
+          name: tunebox-server-rocm-windows
+          path: backend/dist/tunebox-server-rocm/
           retention-days: 7
 
   # The GPU jobs' softprops/action-gh-release steps can create the draft

@@ -1,9 +1,9 @@
 ---
 title: "Troubleshooting"
-description: "Common issues and solutions for Tonebox"
+description: "Common issues and solutions for Tunebox"
 ---
 
-This guide covers common issues you might encounter when using or developing Tonebox, along with solutions.
+This guide covers common issues you might encounter when using or developing Tunebox, along with solutions.
 
 ## Installation Issues
 
@@ -14,7 +14,7 @@ This occurs because the app isn't signed with an Apple Developer certificate.
 **Solution:**
 ```bash
 # Remove the quarantine attribute
-xattr -cr /Applications/Tonebox.app
+xattr -cr /Applications/Tunebox.app
 ```
 
 ### Windows: SmartScreen Warning
@@ -33,11 +33,11 @@ Windows SmartScreen may warn that the app is unrecognized.
 
 **Solution:**
 ```bash
-chmod +x Tonebox_*_amd64.AppImage
-./Tonebox_*_amd64.AppImage
+chmod +x Tunebox_*_amd64.AppImage
+./Tunebox_*_amd64.AppImage
 ```
 
-If it fails to mount because FUSE is not available, run it with `APPIMAGE_EXTRACT_AND_RUN=1 ./Tonebox_*_amd64.AppImage`. If the window stays blank under NVIDIA's proprietary driver, make sure `WEBKIT_DISABLE_DMABUF_RENDERER` is not set to `0`.
+If it fails to mount because FUSE is not available, run it with `APPIMAGE_EXTRACT_AND_RUN=1 ./Tunebox_*_amd64.AppImage`. If the window stays blank under NVIDIA's proprietary driver, make sure `WEBKIT_DISABLE_DMABUF_RENDERER` is not set to `0`.
 
 ## Server Issues
 
@@ -76,7 +76,7 @@ If it fails to mount because FUSE is not available, run it with `APPIMAGE_EXTRAC
 
     ```bash
     # macOS/Linux
-    chmod +x ~/Library/Application\ Support/sh.tonebox.app/backend/tonebox-server
+    chmod +x ~/Library/Application\ Support/sh.tunebox.app/backend/tunebox-server
     ```
   </Accordion>
 
@@ -85,12 +85,12 @@ If it fails to mount because FUSE is not available, run it with `APPIMAGE_EXTRAC
 
     **macOS:**
     ```bash
-    tail -f ~/Library/Application\ Support/sh.tonebox.app/logs/server.log
+    tail -f ~/Library/Application\ Support/sh.tunebox.app/logs/server.log
     ```
 
     **Windows:**
     ```bash
-    type %APPDATA%\sh.tonebox.app\logs\server.log
+    type %APPDATA%\sh.tunebox.app\logs\server.log
     ```
   </Accordion>
 </AccordionGroup>
@@ -137,7 +137,7 @@ Please install flash-attn for faster inference.
     pip install https://github.com/kingbri1/flash-attention/releases/download/v2.8.3/flash_attn-2.8.3+cu128torch2.8.0cxx11abiFALSE-cp312-cp312-win_amd64.whl
     ```
 
-    Alternatively, run Tonebox's backend inside WSL2 and use the standard Linux wheels.
+    Alternatively, run Tunebox's backend inside WSL2 and use the standard Linux wheels.
   </Accordion>
 </AccordionGroup>
 
@@ -212,7 +212,7 @@ This is expected behavior. The first generation downloads the selected TTS engin
     - Video editors
     - Multiple browser tabs with WebGL
 
-    Then restart Tonebox.
+    Then restart Tunebox.
   </Accordion>
 
   <Accordion title="Use CPU Mode">
@@ -301,7 +301,7 @@ This is expected behavior. The first generation downloads the selected TTS engin
     py -3.12 --version    # Windows
     ```
 
-    Tonebox pins its venv to Python 3.12 because some dependencies have no 3.13
+    Tunebox pins its venv to Python 3.12 because some dependencies have no 3.13
     release yet. `just setup` recreates a venv that was built on the wrong version,
     so re-running it is usually the fix.
 
@@ -408,12 +408,12 @@ bun run tauri build
 - SQLite lock errors
 
 **Solutions:**
-- Close all Tonebox instances
+- Close all Tunebox instances
 - Delete the lock file:
   ```bash
   # macOS
-  rm ~/Library/Application\ Support/sh.tonebox.app/data/tonebox.db-shm
-  rm ~/Library/Application\ Support/sh.tonebox.app/data/tonebox.db-wal
+  rm ~/Library/Application\ Support/sh.tunebox.app/data/tunebox.db-shm
+  rm ~/Library/Application\ Support/sh.tunebox.app/data/tunebox.db-wal
   ```
 
 ### Corrupted Database
@@ -430,13 +430,13 @@ bun run tauri build
 
 ```bash
 # macOS
-rm ~/Library/Application\ Support/sh.tonebox.app/data/tonebox.db*
+rm ~/Library/Application\ Support/sh.tunebox.app/data/tunebox.db*
 
 # Windows
-del %APPDATA%\sh.tonebox.app\data\tonebox.db*
+del %APPDATA%\sh.tunebox.app\data\tunebox.db*
 ```
 
-The wildcard also removes the `tonebox.db-wal` and `tonebox.db-shm` sidecar files that SQLite keeps next to the database in WAL mode, so the reset starts completely clean.
+The wildcard also removes the `tunebox.db-wal` and `tunebox.db-shm` sidecar files that SQLite keeps next to the database in WAL mode, so the reset starts completely clean.
 
 Restart the app to create a fresh database.
 
@@ -496,7 +496,7 @@ rmdir /s %USERPROFILE%\.cache\huggingface\hub\models--Qwen*
   </Accordion>
 
   <Accordion title="Check GPU Selection">
-    If you have multiple GPUs, ensure Tonebox is using the right one.
+    If you have multiple GPUs, ensure Tunebox is using the right one.
 
     Settings → Generation → GPU Device
   </Accordion>
@@ -581,10 +581,10 @@ rmdir /s %USERPROFILE%\.cache\huggingface\hub\models--Qwen*
 
 If you're still experiencing problems:
 
-1. **Check GitHub Issues:** [github.com/trapporomeu/tonebox/issues](https://github.com/trapporomeu/tonebox/issues)
+1. **Check GitHub Issues:** [github.com/trapporomeu/tunebox/issues](https://github.com/trapporomeu/tunebox/issues)
 2. **Open a New Issue:** Provide:
    - Operating system and version
-   - Tonebox version
+   - Tunebox version
    - Steps to reproduce
    - Error messages or logs
 
@@ -594,7 +594,7 @@ If you're still experiencing problems:
 When reporting issues, include this information:
 
 ```bash
-# Tonebox version
+# Tunebox version
 # Check Help → About in the app
 
 # Operating system

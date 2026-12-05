@@ -1,6 +1,6 @@
 """Let transformers-5-era model assets load on the transformers 4.57.6 we pin.
 
-Tonebox cannot move to transformers 5: the offline-mode fix in
+Tunebox cannot move to transformers 5: the offline-mode fix in
 ``backend/utils/hf_offline_patch.py`` and the frozen-build rewrite in
 ``backend/pyi_rth_torch_compiler_disable.py`` both read 4.57.x internals, and
 seven shipping engines depend on them. OmniVoice, however, was authored against
@@ -152,7 +152,7 @@ def patch_extra_special_tokens() -> bool:
         logger.debug("transformers has no _set_model_specific_special_tokens, skipping patch")
         return False
 
-    if getattr(original, "_tonebox_patched", False):
+    if getattr(original, "_tunebox_patched", False):
         return False
 
     def patched(self, special_tokens):
@@ -160,7 +160,7 @@ def patch_extra_special_tokens() -> bool:
             special_tokens = {_attribute_name(token): token for token in special_tokens}
         return original(self, special_tokens)
 
-    patched._tonebox_patched = True
+    patched._tunebox_patched = True
     PreTrainedTokenizerBase._set_model_specific_special_tokens = patched
 
     logger.debug("installed extra_special_tokens list-form wrapper")

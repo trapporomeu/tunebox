@@ -534,7 +534,7 @@ def test_capture_transcript_errors(capture_client):
     assert capture_client.get("/captures/timed-capture/transcript", params={"format": "ass"}).status_code == 400
 
 
-# ─── MCP tonebox_transcribe ────────────────────────────────────────────────
+# ─── MCP tunebox_transcribe ────────────────────────────────────────────────
 
 
 @pytest.mark.parametrize("fmt", ["text", "json", "srt", "vtt"])

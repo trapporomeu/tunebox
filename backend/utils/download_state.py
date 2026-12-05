@@ -1,8 +1,8 @@
-"""Track which HuggingFace snapshots Tonebox has verified as complete.
+"""Track which HuggingFace snapshots Tunebox has verified as complete.
 
 The HF cache only records which files landed, not which files a model needs,
 so a download that dies after the main weights arrive looks finished. Each
-repo cache gets a small ``.tonebox`` directory (ignored by
+repo cache gets a small ``.tunebox`` directory (ignored by
 ``huggingface_hub.scan_cache_dir``) holding:
 
 - ``downloading-<revision>``: written before a download starts, removed only
@@ -18,7 +18,7 @@ from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
-STATE_DIR_NAME = ".tonebox"
+STATE_DIR_NAME = ".tunebox"
 DEFAULT_REVISION = "main"
 
 
@@ -79,7 +79,7 @@ def verified_snapshot_complete(hf_repo: str, revision: str = DEFAULT_REVISION) -
     """Whether every recorded file exists in the snapshot *revision* points at.
 
     Returns None when no record exists (e.g. a model downloaded by an older
-    Tonebox), so callers can fall back to their own heuristic.
+    Tunebox), so callers can fall back to their own heuristic.
     """
     record = _record_path(hf_repo, revision)
     if not record.exists():

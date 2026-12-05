@@ -16,7 +16,7 @@ from typing import List, Tuple
 
 import numpy as np
 
-logger = logging.getLogger("tonebox.chunked-tts")
+logger = logging.getLogger("tunebox.chunked-tts")
 
 # Default chunk size in characters.  Can be overridden per-request via
 # the ``max_chunk_chars`` field on GenerationRequest.

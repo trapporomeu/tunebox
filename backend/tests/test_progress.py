@@ -255,7 +255,7 @@ async def test_full_integration():
 async def main():
     """Run all tests."""
     print("\n" + "=" * 60)
-    print("Tonebox Progress Tracking Test Suite")
+    print("Tunebox Progress Tracking Test Suite")
     print("=" * 60)
 
     results = []

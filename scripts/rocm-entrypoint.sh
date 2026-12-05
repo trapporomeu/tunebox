@@ -10,14 +10,14 @@ for dev in /dev/kfd /dev/dri/render*; do
         grp="gpu$gid"
         groupadd -g "$gid" "$grp"
     }
-    usermod -aG "$grp" tonebox
+    usermod -aG "$grp" tunebox
 done
 # Docker creates the HF volume mountpoint's parent (~/.cache) as root on every
 # container create, and a fresh volume is root-owned too — without this the app
 # user can't write any cache (torch, spacy) outside the HF mount. Tolerate a
 # read-only or root-squashed cache mount: the app only warns about that.
-mkdir -p /home/tonebox/.cache/huggingface 2>/dev/null || true
-chown tonebox:tonebox /home/tonebox/.cache /home/tonebox/.cache/huggingface 2>/dev/null || true
+mkdir -p /home/tunebox/.cache/huggingface 2>/dev/null || true
+chown tunebox:tunebox /home/tunebox/.cache /home/tunebox/.cache/huggingface 2>/dev/null || true
 
 # Ensure the app data directories are writable by the non-root user.
 # /app/data or /app/data/generations may be a host bind-mount, so never
@@ -29,27 +29,27 @@ data=/app/data
 gen=$data/generations
 host_uid=$(stat -c %u "$data")
 host_gid=$(stat -c %g "$data")
-if [ "$host_uid" = 0 ] || [ "$host_uid" = "$(id -u tonebox)" ]; then
+if [ "$host_uid" = 0 ] || [ "$host_uid" = "$(id -u tunebox)" ]; then
     mkdir -p "$gen"
     host_uid=$(stat -c %u "$gen")
     host_gid=$(stat -c %g "$gen")
 fi
-if [ "$host_uid" != 0 ] && [ "$host_uid" != "$(id -u tonebox)" ]; then
-    old_uid=$(id -u tonebox)
+if [ "$host_uid" != 0 ] && [ "$host_uid" != "$(id -u tunebox)" ]; then
+    old_uid=$(id -u tunebox)
     getent group "$host_gid" >/dev/null || groupadd -g "$host_gid" hostdata
-    usermod -u "$host_uid" -g "$host_gid" tonebox
+    usermod -u "$host_uid" -g "$host_gid" tunebox
     # Re-own what the old uid owned inside the image / named volume.
     find "$data" -uid "$old_uid" -exec chown "$host_uid:$host_gid" {} +
 fi
 
 for dir in "$data" "$data/cache" "$data/profiles" "$gen"; do
     mkdir -p "$dir" 2>/dev/null || true
-    [ "$(stat -c %u "$dir")" = 0 ] && chown tonebox:tonebox "$dir" 2>/dev/null || true
-    gosu tonebox test -w "$dir" || {
-        echo "error: $dir is not writable by the tonebox user (uid $(id -u tonebox))" >&2
+    [ "$(stat -c %u "$dir")" = 0 ] && chown tunebox:tunebox "$dir" 2>/dev/null || true
+    gosu tunebox test -w "$dir" || {
+        echo "error: $dir is not writable by the tunebox user (uid $(id -u tunebox))" >&2
         echo "hint: make the host dir mounted there writable by that uid" >&2
         exit 1
     }
 done
 
-exec gosu tonebox "$@"
+exec gosu tunebox "$@"

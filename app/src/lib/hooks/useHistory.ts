@@ -59,11 +59,11 @@ export function useExportGeneration() {
       // similarly-worded generations don't collide on the same filename
       // (the first 30 chars are frequently identical).
       const safeText = toFileNameSlug(text, 30);
-      const filename = `generation-${safeText}-${generationId.substring(0, 8)}.tonebox.zip`;
+      const filename = `generation-${safeText}-${generationId.substring(0, 8)}.tunebox.zip`;
 
       await platform.filesystem.saveFile(filename, blob, [
         {
-          name: 'Tonebox Generation',
+          name: 'Tunebox Generation',
           extensions: ['zip'],
         },
       ]);

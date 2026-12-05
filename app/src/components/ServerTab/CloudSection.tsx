@@ -27,7 +27,7 @@ export function CloudSection() {
     if (connected && polling) {
       setPolling(false);
       toast({
-        title: 'Connected to Tonebox Cloud',
+        title: 'Connected to Tunebox Cloud',
         description: `Linked as ${status?.device_name ?? 'this device'}.`,
       });
     }
@@ -84,7 +84,7 @@ export function CloudSection() {
 
   return (
     <SettingSection
-      title="Tonebox Cloud"
+      title="Tunebox Cloud"
       description="End-to-end encrypted backup & sync across your devices."
     >
       <SettingRow

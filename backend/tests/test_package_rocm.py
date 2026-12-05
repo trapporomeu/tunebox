@@ -58,7 +58,7 @@ class TestIsRocmFile:
     @pytest.mark.parametrize(
         "rel_path",
         [
-            "tonebox-server-rocm.exe",
+            "tunebox-server-rocm.exe",
             "_internal/python312.dll",
             "_internal/torch/lib/torch_cpu.dll",
             "_internal/torch/lib/c10.dll",
@@ -84,8 +84,8 @@ class TestPackage:
     """End-to-end split of a synthetic onedir into the two archives."""
 
     def test_split_and_manifest(self, tmp_path):
-        onedir = tmp_path / "tonebox-server-rocm"
-        _write(onedir / "tonebox-server-rocm.exe")
+        onedir = tmp_path / "tunebox-server-rocm"
+        _write(onedir / "tunebox-server-rocm.exe")
         _write(onedir / "_internal" / "python312.dll")
         _write(onedir / "_internal" / "rocm_sdk" / "__init__.py")
         _write(onedir / "_internal" / "torch" / "lib" / "torch_cpu.dll")
@@ -104,11 +104,11 @@ class TestPackage:
         out = tmp_path / "release-assets"
         package_rocm.package(onedir, out, "rocm7.2-v1", ">=2.9.0,<2.10.0", "linux-x86_64")
 
-        server = out / "tonebox-server-rocm-linux-x86_64.tar.gz"
+        server = out / "tunebox-server-rocm-linux-x86_64.tar.gz"
         libs = out / "rocm-libs-linux-x86_64-rocm7.2-v1.tar.gz"
         assert server.exists()
         assert libs.exists()
-        assert (out / "tonebox-server-rocm-linux-x86_64.tar.gz.sha256").exists()
+        assert (out / "tunebox-server-rocm-linux-x86_64.tar.gz.sha256").exists()
         assert (out / "rocm-libs-linux-x86_64-rocm7.2-v1.tar.gz.sha256").exists()
 
         with tarfile.open(libs) as tar:
@@ -122,15 +122,15 @@ class TestPackage:
             "_internal/_rocm_sdk_libraries_custom/lib/rocblas/library/TensileLibrary.dat"
             in lib_names
         )
-        assert "tonebox-server-rocm.exe" in core_names
+        assert "tunebox-server-rocm.exe" in core_names
         assert "_internal/torch/lib/torch_cpu.dll" in core_names
         assert "_internal/rocm_sdk/__init__.py" in core_names
         # Archives must be disjoint.
         assert lib_names.isdisjoint(core_names)
 
     def test_empty_rocm_set_exits(self, tmp_path):
-        onedir = tmp_path / "tonebox-server-rocm"
-        _write(onedir / "tonebox-server-rocm.exe")
+        onedir = tmp_path / "tunebox-server-rocm"
+        _write(onedir / "tunebox-server-rocm.exe")
         _write(onedir / "_internal" / "torch" / "lib" / "torch_cpu.dll")
 
         with pytest.raises(SystemExit):
