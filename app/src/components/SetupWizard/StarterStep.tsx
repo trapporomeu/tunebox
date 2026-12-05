@@ -1,4 +1,8 @@
-import { AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
+import {
+  WarningCircle as AlertCircle,
+  CheckCircle as CheckCircle2,
+  CircleNotch as Loader2,
+} from '@phosphor-icons/react';
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ModelLicenceBadge } from '@/components/ModelLicenceBadge';

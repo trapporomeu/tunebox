@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".github/assets/icon-dark.webp" alt="Tunebox" width="120" height="120" />
+  <img src="tauri/assets/brand/tunebox-app.svg" alt="Tunebox" width="120" height="120" />
 </p>
 
 <h1 align="center">Tunebox</h1>

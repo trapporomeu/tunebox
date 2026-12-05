@@ -1,6 +1,13 @@
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { GripVertical, MoreHorizontal, Music, Play, RotateCcw, Trash2 } from 'lucide-react';
+import {
+  DotsSixVertical as GripVertical,
+  DotsThree as MoreHorizontal,
+  MusicNotes as Music,
+  Play,
+  ArrowCounterClockwise as RotateCcw,
+  Trash as Trash2,
+} from '@phosphor-icons/react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';

@@ -1,17 +1,17 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link, useParams } from '@tanstack/react-router';
 import {
-  AlertTriangle,
+  Warning as AlertTriangle,
   ArrowLeft,
-  ChevronDown,
-  ChevronUp,
-  ClipboardPaste,
-  Download,
+  CaretDown as ChevronDown,
+  CaretUp as ChevronUp,
+  ClipboardText as ClipboardPaste,
+  DownloadSimple as Download,
   Info,
-  Languages,
-  Loader2,
-  Wand2,
-} from 'lucide-react';
+  Translate as Languages,
+  CircleNotch as Loader2,
+  MagicWand as Wand2,
+} from '@phosphor-icons/react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -521,10 +521,7 @@ function DubEditorBody({ project }: { project: DubProjectDetail }) {
               </p>
             )}
             {project.warnings.map((warning) => (
-              <p
-                key={warning.code}
-                className="flex items-center gap-1.5 text-xs text-warning"
-              >
+              <p key={warning.code} className="flex items-center gap-1.5 text-xs text-warning">
                 <AlertTriangle className="h-3.5 w-3.5" />
                 {warning.message}
               </p>
@@ -557,9 +554,7 @@ function DubEditorBody({ project }: { project: DubProjectDetail }) {
               <span
                 className={cn(
                   'min-w-[64px] text-center tabular-nums',
-                  issueLines.length > 0
-                    ? 'text-warning'
-                    : 'text-muted-foreground',
+                  issueLines.length > 0 ? 'text-warning' : 'text-muted-foreground',
                 )}
               >
                 {issueLines.length > 0

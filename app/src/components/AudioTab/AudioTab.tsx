@@ -1,5 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Check, CheckCircle2, Edit, Plus, Speaker, Trash2 } from 'lucide-react';
+import {
+  Check,
+  CheckCircle as CheckCircle2,
+  PencilSimple as Edit,
+  Plus,
+  SpeakerHifi as Speaker,
+  Trash as Trash2,
+} from '@phosphor-icons/react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';

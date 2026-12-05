@@ -1,14 +1,14 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from '@tanstack/react-router';
 import {
-  Clapperboard,
+  FilmSlate as Clapperboard,
   FileAudio,
-  MoreHorizontal,
+  DotsThree as MoreHorizontal,
   Pencil,
   Plus,
-  Trash2,
-  Upload,
-} from 'lucide-react';
+  Trash as Trash2,
+  UploadSimple as Upload,
+} from '@phosphor-icons/react';
 import { type DragEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {

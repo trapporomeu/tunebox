@@ -1,4 +1,4 @@
-import type { LucideIcon } from 'lucide-react';
+import type { Icon as AppIcon } from '@phosphor-icons/react';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
 
@@ -10,7 +10,7 @@ export function EmptyState({
   action,
   className,
 }: {
-  icon: LucideIcon;
+  icon: AppIcon;
   title: ReactNode;
   description?: ReactNode;
   action?: ReactNode;
@@ -24,7 +24,7 @@ export function EmptyState({
       )}
     >
       <div className="mb-1 flex size-[72px] items-center justify-center rounded-3xl bg-accent text-primary">
-        <Icon className="size-8" strokeWidth={2} aria-hidden="true" />
+        <Icon className="size-8" aria-hidden="true" />
       </div>
       <h2 className="text-lg leading-6 font-extrabold tracking-tight text-foreground">{title}</h2>
       {description && <p className="max-w-sm text-sm text-muted-foreground">{description}</p>}

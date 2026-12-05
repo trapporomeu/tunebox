@@ -1,7 +1,14 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useMatchRoute } from '@tanstack/react-router';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUp, Dices, ListPlus, Loader2, SlidersHorizontal, Wand2 } from 'lucide-react';
+import {
+  ArrowUp,
+  DiceFive as Dices,
+  ListPlus,
+  CircleNotch as Loader2,
+  SlidersHorizontal,
+  MagicWand as Wand2,
+} from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
@@ -672,7 +679,7 @@ export function FloatingGenerateBox({
                     ) : activeCount > 0 ? (
                       <ListPlus className="h-4 w-4" />
                     ) : (
-                      <ArrowUp className="h-5 w-5" strokeWidth={2.5} />
+                      <ArrowUp className="h-5 w-5" weight="bold" />
                     )}
                     {showGenerateHint && (
                       <span className="text-[11px] font-medium opacity-80" aria-hidden>

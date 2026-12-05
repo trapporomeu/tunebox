@@ -2,24 +2,24 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { listen, type UnlistenFn } from '@tauri-apps/api/event';
 import {
-  Captions,
+  ClosedCaptioning as Captions,
   Check,
-  ChevronDown,
-  CircleDot,
+  CaretDown as ChevronDown,
+  RadioButton as CircleDot,
   Copy,
-  Download,
+  DownloadSimple as Download,
   FileAudio,
   FileText,
-  Loader2,
-  Mic,
-  Settings2,
-  Sparkles,
-  Square,
+  CircleNotch as Loader2,
+  Microphone as Mic,
+  Faders as Settings2,
+  Sparkle as Sparkles,
+  Stop as Square,
   Subtitles,
-  Trash2,
-  Upload,
-  Volume2,
-} from 'lucide-react';
+  Trash as Trash2,
+  UploadSimple as Upload,
+  SpeakerHigh as Volume2,
+} from '@phosphor-icons/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AudioBars } from '@/components/AudioBars';
@@ -667,7 +667,7 @@ export function CapturesTab() {
               >
                 {session.isRecording ? (
                   <>
-                    <Square className="h-4 w-4 mr-2 fill-current" />
+                    <Square className="h-4 w-4 mr-2" weight="fill" />
                     {t('captures.actions.stop')}
                   </>
                 ) : (
@@ -785,7 +785,7 @@ export function CapturesTab() {
                     </>
                   ) : playbackState === 'playing' ? (
                     <>
-                      <Square className="h-3 w-3 fill-current" />
+                      <Square className="h-3 w-3" weight="fill" />
                       {playAsVoice
                         ? t('captures.actions.playAsStop', { name: playAsVoice.name })
                         : t('captures.actions.playAsStopFallback')}

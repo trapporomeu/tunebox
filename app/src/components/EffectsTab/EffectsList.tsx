@@ -1,5 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
-import { Loader2, Plus, Sparkles, Wand2 } from 'lucide-react';
+import {
+  CircleNotch as Loader2,
+  Plus,
+  Sparkle as Sparkles,
+  MagicWand as Wand2,
+} from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 import {
   ListPane,

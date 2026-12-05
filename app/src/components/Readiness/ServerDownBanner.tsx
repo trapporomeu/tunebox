@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
-import { RotateCw, ServerCrash } from 'lucide-react';
+import { ArrowClockwise as RotateCw, Warning as ServerCrash } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { useServerHealth } from '@/lib/hooks/useServer';

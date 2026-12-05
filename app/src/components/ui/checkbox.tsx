@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react';
+import { Check } from '@phosphor-icons/react';
 import * as React from 'react';
 import { cn } from '@/lib/utils/cn';
 
@@ -35,7 +35,7 @@ const Checkbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(
         )}
         {...props}
       >
-        {checked && <Check className="h-3.5 w-3.5 text-primary-foreground" strokeWidth={3} />}
+        {checked && <Check className="h-3.5 w-3.5 text-primary-foreground" weight="bold" />}
       </button>
     );
   },

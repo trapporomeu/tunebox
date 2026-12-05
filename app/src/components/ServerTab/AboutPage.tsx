@@ -1,4 +1,4 @@
-import { ArrowUpRight, Github } from 'lucide-react';
+import { ArrowUpRight, GithubLogo as Github } from '@phosphor-icons/react';
 import type { CSSProperties, ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -47,7 +47,7 @@ export function AboutPage() {
       <div className="max-w-md mx-auto h-full flex items-center">
         <div className="flex flex-col items-center text-center space-y-5">
           <FadeIn delay={0}>
-            <BrandSeal label="Tunebox" className="size-20 shadow-md" />
+            <BrandSeal label="Tunebox" className="size-20 drop-shadow-md" />
           </FadeIn>
 
           <FadeIn delay={80}>

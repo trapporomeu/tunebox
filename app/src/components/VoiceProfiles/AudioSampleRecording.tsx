@@ -1,4 +1,4 @@
-import { Mic, Pause, Play, Square } from 'lucide-react';
+import { Microphone as Mic, Pause, Play, Stop as Square } from '@phosphor-icons/react';
 import { memo, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Visualizer } from 'react-sound-visualizer';

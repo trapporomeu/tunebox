@@ -1,6 +1,14 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery } from '@tanstack/react-query';
-import { Edit2, Mic, Monitor, Music, Sparkles, Upload, X } from 'lucide-react';
+import {
+  PencilSimpleLine as Edit2,
+  Microphone as Mic,
+  Monitor,
+  MusicNotes as Music,
+  Sparkle as Sparkles,
+  UploadSimple as Upload,
+  X,
+} from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -991,7 +999,10 @@ export function ProfileForm() {
                         <div className="space-y-4">
                           <FormDescription>{t('profileForm.design.hint')}</FormDescription>
 
-                          <DesignStartingPointChips prompt={designPrompt} onPick={setDesignPrompt} />
+                          <DesignStartingPointChips
+                            prompt={designPrompt}
+                            onPick={setDesignPrompt}
+                          />
 
                           <FormItem>
                             <FormLabel>{t('profileForm.fields.designPrompt')}</FormLabel>
@@ -1370,9 +1381,7 @@ export function ProfileForm() {
                             {...field}
                           />
                         </FormControl>
-                        <FormDescription>
-                          {t('profileForm.fields.personalityHint')}
-                        </FormDescription>
+                        <FormDescription>{t('profileForm.fields.personalityHint')}</FormDescription>
                         <FormMessage />
                       </FormItem>
                     )}

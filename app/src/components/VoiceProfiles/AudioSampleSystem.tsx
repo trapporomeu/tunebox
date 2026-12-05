@@ -1,4 +1,4 @@
-import { Mic, Monitor, Pause, Play, Square } from 'lucide-react';
+import { Microphone as Mic, Monitor, Pause, Play, Stop as Square } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { FormControl, FormItem, FormMessage } from '@/components/ui/form';

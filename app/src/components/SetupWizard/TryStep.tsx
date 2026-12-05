@@ -1,4 +1,9 @@
-import { AlertCircle, Loader2, Mic, Play } from 'lucide-react';
+import {
+  WarningCircle as AlertCircle,
+  CircleNotch as Loader2,
+  Microphone as Mic,
+  Play,
+} from '@phosphor-icons/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AudioBars } from '@/components/AudioBars';

@@ -15,7 +15,15 @@ import {
 } from '@dnd-kit/sortable';
 import { Link } from '@tanstack/react-router';
 import { AnimatePresence, motion } from 'framer-motion';
-import { BookAudio, ChevronDown, Download, FileAudio, Music, Plus, Upload } from 'lucide-react';
+import {
+  BookOpenText as BookAudio,
+  CaretDown as ChevronDown,
+  DownloadSimple as Download,
+  FileAudio,
+  MusicNotes as Music,
+  Plus,
+  UploadSimple as Upload,
+} from '@phosphor-icons/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Loader from 'react-loaders';

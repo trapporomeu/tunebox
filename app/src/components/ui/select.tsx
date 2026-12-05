@@ -1,5 +1,5 @@
 import * as SelectPrimitive from '@radix-ui/react-select';
-import { Check, ChevronDown, ChevronUp } from 'lucide-react';
+import { Check, CaretDown as ChevronDown, CaretUp as ChevronUp } from '@phosphor-icons/react';
 import * as React from 'react';
 import { cn } from '@/lib/utils/cn';
 
@@ -95,7 +95,10 @@ const SelectLabel = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SelectPrimitive.Label
     ref={ref}
-    className={cn('py-1.5 pl-8 pr-2 text-[11px] font-extrabold uppercase tracking-[.06em] text-muted-foreground', className)}
+    className={cn(
+      'py-1.5 pl-8 pr-2 text-[11px] font-extrabold uppercase tracking-[.06em] text-muted-foreground',
+      className,
+    )}
     {...props}
   />
 ));

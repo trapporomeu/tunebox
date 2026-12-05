@@ -1,4 +1,11 @@
-import { Check, Download, Edit, SlidersHorizontal, Trash2, Wand2 } from 'lucide-react';
+import {
+  Check,
+  DownloadSimple as Download,
+  PencilSimple as Edit,
+  SlidersHorizontal,
+  Trash as Trash2,
+  MagicWand as Wand2,
+} from '@phosphor-icons/react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';
@@ -106,8 +113,8 @@ export function ProfileCard({ profile, disabled }: ProfileCardProps) {
           <VoiceAvatar name={profile.name} seed={profile.id} />
           {isSelected && !disabled && (
             <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-primary px-2 py-0.5 text-[11px] font-extrabold text-primary-foreground">
-              <Check className="size-3" strokeWidth={3} aria-hidden="true" />
-              <span className="sr-only @[11rem]:not-sr-only">
+              <Check className="size-3" weight="bold" aria-hidden="true" />
+              <span className="sr-only @[10rem]:not-sr-only">
                 {t('profiles.card.inUse', 'Em uso')}
               </span>
             </span>

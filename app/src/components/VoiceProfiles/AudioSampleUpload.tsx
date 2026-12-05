@@ -1,4 +1,4 @@
-import { Mic, Pause, Play, Upload } from 'lucide-react';
+import { Microphone as Mic, Pause, Play, UploadSimple as Upload } from '@phosphor-icons/react';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';

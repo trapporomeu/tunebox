@@ -1,5 +1,11 @@
 import { useMutation, useQueries, useQueryClient } from '@tanstack/react-query';
-import { CircleCheck, CircleX, ListOrdered, Loader2, X } from 'lucide-react';
+import {
+  CheckCircle as CircleCheck,
+  XCircle as CircleX,
+  ListNumbers as ListOrdered,
+  CircleNotch as Loader2,
+  X,
+} from '@phosphor-icons/react';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';

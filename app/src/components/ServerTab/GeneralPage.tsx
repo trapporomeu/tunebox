@@ -1,5 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { AlertCircle, Download, Loader2, RefreshCw } from 'lucide-react';
+import {
+  WarningCircle as AlertCircle,
+  DownloadSimple as Download,
+  CircleNotch as Loader2,
+  ArrowsClockwise as RefreshCw,
+} from '@phosphor-icons/react';
 import { useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Trans, useTranslation } from 'react-i18next';

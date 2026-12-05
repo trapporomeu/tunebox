@@ -1,5 +1,11 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Loader2, Play, Save, Trash2, Wand2 } from 'lucide-react';
+import {
+  CircleNotch as Loader2,
+  Play,
+  FloppyDisk as Save,
+  Trash as Trash2,
+  MagicWand as Wand2,
+} from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

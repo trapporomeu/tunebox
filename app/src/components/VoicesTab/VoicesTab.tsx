@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Plus, Search, Sparkles } from 'lucide-react';
+import { Plus, MagnifyingGlass as Search, Sparkle as Sparkles } from '@phosphor-icons/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
@@ -244,7 +244,7 @@ function VoiceRow({
             className="inline-flex items-center gap-1 text-xs text-primary"
             title={effectsSummary}
           >
-            <Sparkles className="h-3 w-3 fill-primary" />
+            <Sparkles className="h-3 w-3" weight="fill" />
             {enabledEffects.length}
           </span>
         ) : (

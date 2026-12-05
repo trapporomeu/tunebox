@@ -1,5 +1,5 @@
 import { Link, Outlet, useMatchRoute, useRouter } from '@tanstack/react-router';
-import { Search, X } from 'lucide-react';
+import { MagnifyingGlass as Search, X } from '@phosphor-icons/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { collectRouteEntries, type RouteLike } from '@/components/CommandPalette/routeEntries';

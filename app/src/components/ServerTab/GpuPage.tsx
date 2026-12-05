@@ -1,14 +1,14 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
-  AlertCircle,
-  Apple,
+  WarningCircle as AlertCircle,
+  AppleLogo as Apple,
   Cpu,
-  Download,
-  Loader2,
-  Microchip,
-  RotateCw,
-  Trash2,
-} from 'lucide-react';
+  DownloadSimple as Download,
+  CircleNotch as Loader2,
+  Cpu as Microchip,
+  ArrowClockwise as RotateCw,
+  Trash as Trash2,
+} from '@phosphor-icons/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';

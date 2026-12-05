@@ -2,19 +2,19 @@ import { useTranslation } from 'react-i18next';
 import {
   Check,
   Copy,
-  GalleryVerticalEnd,
-  GripHorizontal,
+  Stack as GalleryVerticalEnd,
+  DotsSix as GripHorizontal,
   Minus,
   Pause,
   Play,
   Plus,
-  RotateCcw,
+  ArrowCounterClockwise as RotateCcw,
   Scissors,
-  Square,
-  Trash2,
-  Volume2,
-  VolumeX,
-} from 'lucide-react';
+  Stop as Square,
+  Trash as Trash2,
+  SpeakerHigh as Volume2,
+  SpeakerSlash as VolumeX,
+} from '@phosphor-icons/react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import WaveSurfer from 'wavesurfer.js';
 import { Button } from '@/components/ui/button';

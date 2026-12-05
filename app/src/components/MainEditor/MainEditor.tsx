@@ -1,4 +1,4 @@
-import { Sparkles, Upload } from 'lucide-react';
+import { Sparkle as Sparkles, UploadSimple as Upload } from '@phosphor-icons/react';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FloatingGenerateBox } from '@/components/Generation/FloatingGenerateBox';

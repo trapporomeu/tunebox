@@ -1,5 +1,5 @@
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
-import { MoreHorizontal } from 'lucide-react';
+import { DotsThree as MoreHorizontal } from '@phosphor-icons/react';
 import * as React from 'react';
 import { cn } from '@/lib/utils/cn';
 
@@ -119,7 +119,7 @@ const DropdownMenuRadioItem = React.forwardRef<
   >
     <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
       <DropdownMenuPrimitive.ItemIndicator>
-        <MoreHorizontal className="h-2 w-2 fill-current" />
+        <MoreHorizontal className="h-2 w-2" weight="fill" />
       </DropdownMenuPrimitive.ItemIndicator>
     </span>
     {children}
@@ -135,7 +135,11 @@ const DropdownMenuLabel = React.forwardRef<
 >(({ className, inset, ...props }, ref) => (
   <DropdownMenuPrimitive.Label
     ref={ref}
-    className={cn('px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[.06em] text-muted-foreground', inset && 'pl-8', className)}
+    className={cn(
+      'px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[.06em] text-muted-foreground',
+      inset && 'pl-8',
+      className,
+    )}
     {...props}
   />
 ));

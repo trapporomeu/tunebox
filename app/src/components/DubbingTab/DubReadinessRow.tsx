@@ -1,6 +1,11 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
-import { AlertTriangle, Check, Loader2, Minus } from 'lucide-react';
+import {
+  Warning as AlertTriangle,
+  Check,
+  CircleNotch as Loader2,
+  Minus,
+} from '@phosphor-icons/react';
 import { Fragment, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useToast } from '@/components/ui/use-toast';

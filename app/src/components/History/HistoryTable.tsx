@@ -1,20 +1,20 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  AlertCircle,
-  AudioLines,
-  Download,
-  FileArchive,
+  WarningCircle as AlertCircle,
+  Waveform as AudioLines,
+  DownloadSimple as Download,
+  FileZip as FileArchive,
   ListChecks,
-  Loader2,
-  MoreHorizontal,
+  CircleNotch as Loader2,
+  DotsThree as MoreHorizontal,
   Play,
-  RotateCcw,
-  Square,
+  ArrowCounterClockwise as RotateCcw,
+  Stop as Square,
   Star,
-  Trash2,
-  Wand2,
-} from 'lucide-react';
+  Trash as Trash2,
+  MagicWand as Wand2,
+} from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -719,7 +719,7 @@ export function HistoryTable() {
                     </div>
 
                     {/* Left side - Meta information */}
-                    <div className="flex min-w-0 flex-1 flex-col justify-center gap-1 @xl:w-48 @xl:flex-none @xl:shrink-0">
+                    <div className="flex min-w-0 flex-1 flex-col justify-center gap-1 @md:w-48 @md:flex-none @md:shrink-0">
                       <div className="font-extrabold text-sm truncate" title={gen.profile_name}>
                         {gen.profile_name}
                       </div>
@@ -758,7 +758,7 @@ export function HistoryTable() {
                     </div>
 
                     {/* Right side - Transcript textarea */}
-                    <div className="hidden min-w-0 flex-1 @xl:flex">
+                    <div className="hidden min-w-0 flex-1 @md:flex">
                       <Textarea
                         value={gen.text}
                         className="flex-1 resize-none rounded-2xl border-transparent bg-muted/40 text-sm leading-relaxed text-foreground/80 shadow-none select-text focus-visible:bg-background"
@@ -790,10 +790,7 @@ export function HistoryTable() {
                         }
                         onClick={() => handleToggleFavorite(gen.id)}
                       >
-                        <Star
-                          className="h-2 w-2"
-                          fill={gen.is_favorited ? 'currentColor' : 'none'}
-                        />
+                        <Star className="h-2 w-2" weight={gen.is_favorited ? 'fill' : 'bold'} />
                       </Button>
                       {hasVersions && (
                         <Button

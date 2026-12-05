@@ -6,21 +6,21 @@ import {
   redirect,
 } from '@tanstack/react-router';
 import {
-  AudioLines,
-  Box,
-  Captions,
+  Waveform as AudioLines,
+  Cube as Box,
+  ClosedCaptioning as Captions,
   Cpu,
-  Film,
+  FilmStrip as Film,
   Info,
-  Mic,
+  Microphone as Mic,
   Plug,
-  ScrollText,
-  Settings,
-  Sparkles,
-  Volume2,
-  Wand2,
-  History,
-} from 'lucide-react';
+  Scroll as ScrollText,
+  GearSix as Settings,
+  Sparkle as Sparkles,
+  SpeakerHigh as Volume2,
+  MagicWand as Wand2,
+  ClockCounterClockwise as History,
+} from '@phosphor-icons/react';
 import { AppFrame } from '@/components/AppFrame/AppFrame';
 import { CapturesTab } from '@/components/CapturesTab/CapturesTab';
 import { DubbingTab } from '@/components/DubbingTab/DubbingTab';
@@ -241,7 +241,11 @@ const settingsRoute = createRoute({
   path: '/settings',
   component: SettingsLayout,
   staticData: {
-    command: { labelKey: 'nav.settings', icon: Settings, keywords: ['preferences', 'options', 'config'] },
+    command: {
+      labelKey: 'nav.settings',
+      icon: Settings,
+      keywords: ['preferences', 'options', 'config'],
+    },
   },
 });
 

@@ -1,15 +1,15 @@
 import { Link, useMatchRoute } from '@tanstack/react-router';
 import {
   BookOpen,
-  Box,
+  Cube as Box,
   Disc,
-  Film,
-  type LucideIcon,
-  MessageSquare,
-  Settings,
+  FilmStrip as Film,
+  type Icon as AppIcon,
+  ChatCenteredText as MessageSquare,
+  GearSix as Settings,
   SlidersHorizontal,
   Users,
-} from 'lucide-react';
+} from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BrandMark } from '@/components/BrandMark';
@@ -26,7 +26,7 @@ interface SidebarProps {
 interface NavTab {
   id: string;
   path: string;
-  icon: LucideIcon;
+  icon: AppIcon;
   labelKey: string;
 }
 

@@ -1,13 +1,13 @@
 import {
   Check,
-  ChevronDown,
+  CaretDown as ChevronDown,
   FolderOpen,
   Info,
   Keyboard,
   Laptop,
   Lock,
-  Volume2,
-} from 'lucide-react';
+  SpeakerHigh as Volume2,
+} from '@phosphor-icons/react';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityNotice } from '@/components/AccessibilityGate/AccessibilityGate';

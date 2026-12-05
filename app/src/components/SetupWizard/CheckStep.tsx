@@ -1,4 +1,10 @@
-import { AlertTriangle, CheckCircle2, Loader2, RefreshCw, XCircle } from 'lucide-react';
+import {
+  Warning as AlertTriangle,
+  CheckCircle as CheckCircle2,
+  CircleNotch as Loader2,
+  ArrowsClockwise as RefreshCw,
+  XCircle,
+} from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import type { SetupCheck, SetupProbe, SetupProbeId } from '@/lib/api/types';
@@ -76,8 +82,7 @@ function ProbeIcon({ status }: { status?: SetupProbe['status'] }) {
   if (!status)
     return <Loader2 className="mt-0.5 h-4 w-4 shrink-0 animate-spin text-muted-foreground" />;
   if (status === 'ok') return <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />;
-  if (status === 'warn')
-    return <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning" />;
+  if (status === 'warn') return <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning" />;
   return <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />;
 }
 

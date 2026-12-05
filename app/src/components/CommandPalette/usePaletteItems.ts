@@ -2,20 +2,20 @@ import { useQuery } from '@tanstack/react-query';
 import { useRouter } from '@tanstack/react-router';
 import {
   ArrowRight,
-  Download,
-  Film,
+  DownloadSimple as Download,
+  FilmStrip as Film,
   FolderOpen,
   Keyboard,
-  Mic,
+  Microphone as Mic,
   Moon,
   Play,
-  ScrollText,
-  Settings,
-  Sparkles,
+  Scroll as ScrollText,
+  GearSix as Settings,
+  Sparkle as Sparkles,
   UserPlus,
-  Volume2,
-  Wand2,
-} from 'lucide-react';
+  SpeakerHigh as Volume2,
+  MagicWand as Wand2,
+} from '@phosphor-icons/react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { apiClient } from '@/lib/api/client';

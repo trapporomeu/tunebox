@@ -1,4 +1,4 @@
-import { Lock, LockOpen, RefreshCw, Scissors } from 'lucide-react';
+import { Lock, LockOpen, ArrowsClockwise as RefreshCw, Scissors } from '@phosphor-icons/react';
 import { memo, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';

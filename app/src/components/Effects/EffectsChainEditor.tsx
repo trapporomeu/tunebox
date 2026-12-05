@@ -16,7 +16,14 @@ import {
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { useQuery } from '@tanstack/react-query';
-import { ChevronDown, ChevronRight, GripVertical, Plus, Power, Trash2 } from 'lucide-react';
+import {
+  CaretDown as ChevronDown,
+  CaretRight as ChevronRight,
+  DotsSixVertical as GripVertical,
+  Plus,
+  Power,
+  Trash as Trash2,
+} from '@phosphor-icons/react';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';

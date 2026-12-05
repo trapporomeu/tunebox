@@ -295,7 +295,7 @@ function MainApp() {
             </div>
             <BrandSeal
               label="Tunebox"
-              className="size-32 animate-fade-in-scale relative z-10 shadow-lg"
+              className="size-32 animate-fade-in-scale relative z-10 drop-shadow-lg"
             />
           </div>
           {startupError ? (

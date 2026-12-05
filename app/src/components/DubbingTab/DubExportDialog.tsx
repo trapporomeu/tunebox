@@ -1,5 +1,10 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { AlertTriangle, CheckCircle2, Download, Loader2 } from 'lucide-react';
+import {
+  Warning as AlertTriangle,
+  CheckCircle as CheckCircle2,
+  DownloadSimple as Download,
+  CircleNotch as Loader2,
+} from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';

@@ -1,4 +1,4 @@
-import { Download, RefreshCw } from 'lucide-react';
+import { DownloadSimple as Download, ArrowsClockwise as RefreshCw } from '@phosphor-icons/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Progress } from '@/components/ui/progress';
 import { ToastAction } from '@/components/ui/toast';

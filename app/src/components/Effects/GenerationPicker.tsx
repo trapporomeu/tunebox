@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { ChevronDown, Search } from 'lucide-react';
+import { CaretDown as ChevronDown, MagnifyingGlass as Search } from '@phosphor-icons/react';
 import { useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';

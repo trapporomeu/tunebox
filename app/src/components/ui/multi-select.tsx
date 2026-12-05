@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { ChevronDown, Check } from 'lucide-react';
+import { CaretDown as ChevronDown, Check } from '@phosphor-icons/react';
 import { cn } from '@/lib/utils/cn';
 import {
   DropdownMenu,

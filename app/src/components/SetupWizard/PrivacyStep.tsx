@@ -1,4 +1,4 @@
-import { CloudOff, HardDrive, UserX } from 'lucide-react';
+import { CloudSlash as CloudOff, HardDrive, UserMinus as UserX } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 
 export function PrivacyStep() {

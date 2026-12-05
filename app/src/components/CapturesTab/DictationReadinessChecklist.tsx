@@ -1,14 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
-  Accessibility,
-  CheckCircle2,
+  PersonArmsSpread as Accessibility,
+  CheckCircle as CheckCircle2,
   Circle,
   Cpu,
-  Download,
-  ExternalLink,
+  DownloadSimple as Download,
+  ArrowSquareOut as ExternalLink,
   Keyboard,
-  Loader2,
-} from 'lucide-react';
+  CircleNotch as Loader2,
+} from '@phosphor-icons/react';
 import { useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
@@ -200,9 +200,7 @@ export function DictationReadinessChecklist({
           <h2 className="text-base font-semibold text-foreground">
             {t('captures.readiness.title')}
           </h2>
-          <p className="text-xs text-muted-foreground">
-            {t('captures.readiness.subheading')}
-          </p>
+          <p className="text-xs text-muted-foreground">{t('captures.readiness.subheading')}</p>
         </div>
       )}
 
@@ -283,5 +281,4 @@ export function DictationReadinessChecklist({
   );
 }
 
-const isMacOS =
-  typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.userAgent);
+const isMacOS = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.userAgent);

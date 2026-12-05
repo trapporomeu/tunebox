@@ -1,4 +1,13 @@
-import { Check, Edit, Pause, Play, Plus, Trash2, Volume2, X } from 'lucide-react';
+import {
+  Check,
+  PencilSimple as Edit,
+  Pause,
+  Play,
+  Plus,
+  Trash as Trash2,
+  SpeakerHigh as Volume2,
+  X,
+} from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';

@@ -1,5 +1,10 @@
 import { Link, useMatchRoute } from '@tanstack/react-router';
-import { AlertCircle, Download, Loader2, RotateCw } from 'lucide-react';
+import {
+  WarningCircle as AlertCircle,
+  DownloadSimple as Download,
+  CircleNotch as Loader2,
+  ArrowClockwise as RotateCw,
+} from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';

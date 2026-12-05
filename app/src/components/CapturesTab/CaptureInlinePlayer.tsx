@@ -1,4 +1,4 @@
-import { Loader2, Pause, Play } from 'lucide-react';
+import { CircleNotch as Loader2, Pause, Play } from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 import WaveSurfer from 'wavesurfer.js';
 import { Button } from '@/components/ui/button';
@@ -142,9 +142,9 @@ export function CaptureInlinePlayer({
         {isLoading ? (
           <Loader2 className="h-4 w-4 animate-spin" />
         ) : isPlaying ? (
-          <Pause className="h-4 w-4 fill-current" />
+          <Pause className="h-4 w-4" weight="fill" />
         ) : (
-          <Play className="h-4 w-4 ml-0.5 fill-current" />
+          <Play className="h-4 w-4 ml-0.5" weight="fill" />
         )}
       </Button>
       <div ref={waveformRef} className="flex-1 min-w-0 h-10 select-none" />

@@ -1,6 +1,6 @@
 # Third-party notices
 
-<!-- inputs-sha256: 3d66581871b50c6af958f36b00ce34eb980012254db0995f7903dd592843a1a4 -->
+<!-- inputs-sha256: d2edc7d1121440a64a8caa5bf5f2a512e5ad51801257e9c2ca5b63000fc3ea84 -->
 
 Tunebox's own source code is MIT licensed (see `LICENSE`). The distributed
 desktop installers and server archives bundle the third-party software below.
@@ -323,6 +323,7 @@ read from an installed environment.
 | @fontsource-variable/nunito | 5.3.0 | OFL-1.1 | https://github.com/fontsource/font-files |
 | @fontsource/roboto-mono | 5.3.0 | OFL-1.1 | https://github.com/fontsource/font-files |
 | @hookform/resolvers | 3.10.0 | MIT | https://github.com/react-hook-form/resolvers |
+| @phosphor-icons/react | 2.1.10 | MIT | https://github.com/phosphor-icons/react |
 | @radix-ui/number | 1.1.1 | MIT | https://github.com/radix-ui/primitives |
 | @radix-ui/primitive | 1.1.3 | MIT | https://github.com/radix-ui/primitives |
 | @radix-ui/react-alert-dialog | 1.1.15 | MIT | https://github.com/radix-ui/primitives |
@@ -402,7 +403,6 @@ read from an installed environment.
 | isbot | 5.1.34 | Unlicense | https://github.com/omrilotan/isbot |
 | js-tokens | 4.0.0 | MIT | https://github.com/lydell/js-tokens |
 | loose-envify | 1.4.0 | MIT | https://github.com/zertosh/loose-envify |
-| lucide-react | 0.454.0 | ISC | https://github.com/lucide-icons/lucide |
 | motion | 12.29.0 | MIT | https://github.com/motiondivision/motion |
 | motion-dom | 12.29.0 | MIT | https://github.com/motiondivision/motion |
 | motion-dom | 12.36.0 | MIT | https://github.com/motiondivision/motion |

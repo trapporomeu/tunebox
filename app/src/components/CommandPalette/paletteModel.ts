@@ -1,15 +1,21 @@
-import type { LucideIcon } from 'lucide-react';
+import type { Icon as AppIcon } from '@phosphor-icons/react';
 import { rankItems, type Searchable } from '@/lib/utils/fuzzy';
 
 export type PaletteGroupId = 'actions' | 'goTo' | 'voices' | 'dubs' | 'takes';
 
 /** Groups in the order they appear in the palette. */
-export const PALETTE_GROUPS: readonly PaletteGroupId[] = ['actions', 'goTo', 'voices', 'dubs', 'takes'];
+export const PALETTE_GROUPS: readonly PaletteGroupId[] = [
+  'actions',
+  'goTo',
+  'voices',
+  'dubs',
+  'takes',
+];
 
 export interface PaletteItem extends Searchable {
   id: string;
   group: PaletteGroupId;
-  icon?: LucideIcon;
+  icon?: AppIcon;
   /** Short text on the right, e.g. a take's age or a route's section. */
   hint?: string;
   /** Keycaps on the right for items that have a shortcut. */

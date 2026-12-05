@@ -1,23 +1,23 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import {
-  ChevronDown,
-  ChevronRight,
-  ChevronUp,
-  CircleCheck,
-  CircleX,
-  Download,
-  ExternalLink,
+  CaretDown as ChevronDown,
+  CaretRight as ChevronRight,
+  CaretUp as ChevronUp,
+  CheckCircle as CircleCheck,
+  XCircle as CircleX,
+  DownloadSimple as Download,
+  ArrowSquareOut as ExternalLink,
   FolderOpen,
   HardDrive,
   Heart,
-  Loader2,
-  RotateCcw,
-  Scale,
-  Trash2,
-  Unplug,
+  CircleNotch as Loader2,
+  ArrowCounterClockwise as RotateCcw,
+  Scales as Scale,
+  Trash as Trash2,
+  Plugs as Unplug,
   X,
-} from 'lucide-react';
+} from '@phosphor-icons/react';
 import { useCallback, useMemo, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { ModelLicenceBadge } from '@/components/ModelLicenceBadge';

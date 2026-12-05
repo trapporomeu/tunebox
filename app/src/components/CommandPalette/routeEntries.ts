@@ -1,4 +1,4 @@
-import type { LucideIcon } from 'lucide-react';
+import type { Icon as AppIcon } from '@phosphor-icons/react';
 
 /**
  * What a route says about itself to the command palette. Declared once on the
@@ -11,7 +11,7 @@ export interface RouteCommandMeta {
   labelKey?: string;
   /** Extra words that should find this route. */
   keywords?: readonly string[];
-  icon?: LucideIcon;
+  icon?: AppIcon;
   /** Leave the route out of the palette (redirects, internal screens). */
   hidden?: boolean;
   /** The route only works in the desktop app. */
@@ -44,7 +44,7 @@ export interface RouteEntry {
   parentLabelKey?: string;
   parentFallbackLabel?: string;
   keywords: readonly string[];
-  icon?: LucideIcon;
+  icon?: AppIcon;
   tauriOnly: boolean;
 }
 

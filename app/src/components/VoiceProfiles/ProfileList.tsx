@@ -1,4 +1,4 @@
-import { Info, Mic, Sparkles } from 'lucide-react';
+import { Info, Microphone as Mic, Sparkle as Sparkles } from '@phosphor-icons/react';
 import { EmptyState } from '@/components/ui/empty-state';
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';

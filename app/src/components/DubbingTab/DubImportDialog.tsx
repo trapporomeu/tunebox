@@ -1,6 +1,14 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
-import { ChevronDown, Clapperboard, FileAudio, FileText, Loader2, Upload, X } from 'lucide-react';
+import {
+  CaretDown as ChevronDown,
+  FilmSlate as Clapperboard,
+  FileAudio,
+  FileText,
+  CircleNotch as Loader2,
+  UploadSimple as Upload,
+  X,
+} from '@phosphor-icons/react';
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';

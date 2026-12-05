@@ -1,6 +1,13 @@
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
-import { Pause, Play, Repeat, Volume2, VolumeX, X } from 'lucide-react';
+import {
+  Pause,
+  Play,
+  Repeat,
+  SpeakerHigh as Volume2,
+  SpeakerSlash as VolumeX,
+  X,
+} from '@phosphor-icons/react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import WaveSurfer from 'wavesurfer.js';
 import { Button } from '@/components/ui/button';
@@ -555,9 +562,9 @@ export function AudioPlayer() {
             }
           >
             {isPlaying ? (
-              <Pause className="h-5 w-5 fill-current" />
+              <Pause className="h-5 w-5" weight="fill" />
             ) : (
-              <Play className="h-5 w-5 fill-current" />
+              <Play className="h-5 w-5" weight="fill" />
             )}
           </Button>
 

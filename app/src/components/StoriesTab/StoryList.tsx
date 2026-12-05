@@ -1,4 +1,10 @@
-import { BookOpen, MoreHorizontal, Pencil, Plus, Trash2 } from 'lucide-react';
+import {
+  BookOpen,
+  DotsThree as MoreHorizontal,
+  Pencil,
+  Plus,
+  Trash as Trash2,
+} from '@phosphor-icons/react';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {

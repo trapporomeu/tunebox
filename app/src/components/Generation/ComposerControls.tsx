@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
-import { Laugh, type LucideIcon } from 'lucide-react';
+import { Smiley as Laugh, type Icon as AppIcon } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -37,7 +37,7 @@ function ModelsLink({ capability }: { capability: EngineCapabilityFilter }) {
 }
 
 interface UnsupportedControlProps {
-  icon: LucideIcon;
+  icon: AppIcon;
   label: string;
   reason: string;
   capability: EngineCapabilityFilter;

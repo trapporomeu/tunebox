@@ -1,4 +1,8 @@
-import { AlertCircle, Download, RefreshCw } from 'lucide-react';
+import {
+  WarningCircle as AlertCircle,
+  DownloadSimple as Download,
+  ArrowsClockwise as RefreshCw,
+} from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';

@@ -1,5 +1,11 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { AlertCircle, Download, Loader2, RotateCw, Trash2 } from 'lucide-react';
+import {
+  WarningCircle as AlertCircle,
+  DownloadSimple as Download,
+  CircleNotch as Loader2,
+  ArrowClockwise as RotateCw,
+  Trash as Trash2,
+} from '@phosphor-icons/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';

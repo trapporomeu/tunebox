@@ -1,4 +1,4 @@
-import { Loader2, XCircle } from 'lucide-react';
+import { CircleNotch as Loader2, XCircle } from '@phosphor-icons/react';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useServerHealth } from '@/lib/hooks/useServer';
