@@ -8,7 +8,6 @@ import { SetupWizard } from '@/features/onboarding/setup-wizard';
 import { useAutoUpdater } from '@/hooks/use-auto-updater';
 import { useChordSync } from '@/hooks/use-chord-sync';
 import { useThemeSync } from '@/hooks/use-theme-sync';
-import ShinyText from '@/kit/shiny-text';
 import { usePlatform } from '@/platform/context';
 import { BrandSeal } from '@/shell/brand-mark';
 import { TitleBarDragRegion } from '@/shell/title-bar-drag-region';
@@ -285,14 +284,8 @@ function MainApp() {
       >
         <TitleBarDragRegion />
         <div className="text-center space-y-6">
-          <div className="flex justify-center relative">
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-48 h-48 rounded-full bg-primary/20 blur-3xl" />
-            </div>
-            <BrandSeal
-              label="Tunebox"
-              className="size-32 animate-fade-in-scale relative z-10 drop-shadow-lg"
-            />
+          <div className="flex justify-center">
+            <BrandSeal label="Tunebox" className="size-32 animate-fade-in-scale" />
           </div>
           {startupError ? (
             <div className="animate-fade-in-delayed max-w-md mx-auto space-y-3">
@@ -313,13 +306,9 @@ function MainApp() {
             </div>
           ) : (
             <div className="animate-fade-in-delayed">
-              <ShinyText
-                text={LOADING_MESSAGES[loadingMessageIndex]}
-                className="text-lg font-medium text-muted-foreground"
-                speed={2}
-                color="hsl(var(--muted-foreground))"
-                shineColor="hsl(var(--foreground))"
-              />
+              <p className="text-lg font-medium text-muted-foreground">
+                {LOADING_MESSAGES[loadingMessageIndex]}
+              </p>
             </div>
           )}
         </div>

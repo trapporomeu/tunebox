@@ -1,6 +1,7 @@
 import i18n from 'i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import { initReactI18next } from 'react-i18next';
+import { cachedTranslation } from '@/i18n/auto-translate';
 import bn from '@/i18n/locales/bn/translation.json';
 import en from '@/i18n/locales/en/translation.json';
 import es from '@/i18n/locales/es/translation.json';
@@ -29,6 +30,19 @@ export const SUPPORTED_LANGUAGES = [
 
 export type LanguageCode = (typeof SUPPORTED_LANGUAGES)[number]['code'];
 
+export const LANGUAGE_STORAGE_KEY = 'tunebox:lang';
+
+// A language translated earlier by the local model is loaded from its cache.
+const stored = (() => {
+  try {
+    return localStorage.getItem(LANGUAGE_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+})();
+const storedBundle =
+  stored && !SUPPORTED_LANGUAGES.some((l) => l.code === stored) ? cachedTranslation(stored) : null;
+
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
@@ -45,15 +59,15 @@ i18n
       it: { translation: it },
       vi: { translation: vi },
       bn: { translation: bn },
+      ...(stored && storedBundle ? { [stored]: { translation: storedBundle } } : {}),
     },
     fallbackLng: 'en',
-    supportedLngs: SUPPORTED_LANGUAGES.map((l) => l.code),
     load: 'currentOnly',
     interpolation: { escapeValue: false },
     react: { useSuspense: false },
     detection: {
       order: ['localStorage', 'navigator'],
-      lookupLocalStorage: 'tunebox:lang',
+      lookupLocalStorage: LANGUAGE_STORAGE_KEY,
       caches: ['localStorage'],
     },
   });

@@ -1055,7 +1055,11 @@
     },
     "language": {
       "label": "Language",
-      "description": "Choose the display language for Tunebox."
+      "description": "Choose the display language. Languages outside the list at the top are translated once by the local language model.",
+      "automatic": "Translated by the local model",
+      "translating": "Translating the app… part {{done}} of {{total}}",
+      "modelDownloading": "The language model is downloading. Try again in a few minutes.",
+      "translateFailed": "The translation did not work. Check that the Tunebox server is running and try again."
     },
     "theme": {
       "label": "Theme",

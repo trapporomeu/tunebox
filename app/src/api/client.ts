@@ -54,6 +54,7 @@ import type {
   PersonalityTextResponse,
   PresetVoice,
   ProfileSampleResponse,
+  Qwen3ModelSize,
   ReadinessResponse,
   RocmStatus,
   SetupCheck,
@@ -576,6 +577,17 @@ class ApiClient {
       throw new Error(formatErrorDetail(error.detail, `HTTP error! status: ${response.status}`));
     }
     return response.text();
+  }
+
+  // Local language model. A 202 answer means the model is still downloading.
+  async generateText(body: {
+    prompt: string;
+    system?: string;
+    model_size?: Qwen3ModelSize;
+    max_tokens?: number;
+    temperature?: number;
+  }): Promise<{ text: string; model_size: string } | { message: string; downloading: true }> {
+    return this.request('/llm/generate', { method: 'POST', body: JSON.stringify(body) });
   }
 
   // Settings
