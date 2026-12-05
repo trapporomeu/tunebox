@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Mic, Plus, Search, Sparkles } from 'lucide-react';
+import { Plus, Search, Sparkles } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
@@ -24,6 +24,7 @@ import { usePlayerStore } from '@/stores/playerStore';
 import { useServerStore } from '@/stores/serverStore';
 import { useUIStore } from '@/stores/uiStore';
 import { VoiceInspector } from './VoiceInspector';
+import { VoiceAvatar } from '@/components/VoiceAvatar';
 
 export function VoicesTab() {
   const { t } = useTranslation();
@@ -112,7 +113,9 @@ export function VoicesTab() {
         {/* Fixed Header */}
         <div className="absolute top-0 left-0 right-0 z-20 pl-8 pr-8">
           <div className="flex items-center gap-3 mb-6">
-            <h1 className="text-[26px] leading-8 font-extrabold tracking-tight">{t('voicesTab.title')}</h1>
+            <h1 className="text-[26px] leading-8 font-extrabold tracking-tight">
+              {t('voicesTab.title')}
+            </h1>
             <div className="flex-1" />
             <div className="relative w-[240px]">
               <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
@@ -138,15 +141,15 @@ export function VoicesTab() {
             isPlayerVisible && BOTTOM_SAFE_AREA_PADDING,
           )}
         >
-          <Table className="table-fixed [&_td:first-child]:pl-8 [&_th:first-child]:pl-8">
+          <Table className="table-fixed [&_td:first-child]:pl-8 [&_th:first-child]:pl-8 [&_td:not(:first-child)]:px-3 [&_th:not(:first-child)]:px-3">
             <TableHeader>
               <TableRow>
-                <TableHead className="w-[30%]">{t('voicesTab.columns.name')}</TableHead>
-                <TableHead className="w-[10%]">{t('voicesTab.columns.language')}</TableHead>
-                <TableHead className="w-[10%]">{t('voicesTab.columns.generations')}</TableHead>
-                <TableHead className="w-[8%]">{t('voicesTab.columns.samples')}</TableHead>
-                <TableHead className="w-[8%]">{t('voicesTab.columns.effects')}</TableHead>
-                <TableHead className="w-[24%]">{t('voicesTab.columns.channels')}</TableHead>
+                <TableHead className="w-[28%]">{t('voicesTab.columns.name')}</TableHead>
+                <TableHead className="w-[11%]">{t('voicesTab.columns.language')}</TableHead>
+                <TableHead className="w-[13%]">{t('voicesTab.columns.generations')}</TableHead>
+                <TableHead className="w-[14%]">{t('voicesTab.columns.samples')}</TableHead>
+                <TableHead className="w-[11%]">{t('voicesTab.columns.effects')}</TableHead>
+                <TableHead className="w-[23%]">{t('voicesTab.columns.channels')}</TableHead>
                 <TableHead className="w-6"></TableHead>
               </TableRow>
             </TableHeader>
@@ -169,7 +172,7 @@ export function VoicesTab() {
 
       {/* Right: Inspector */}
       {selectedVoiceId && (
-        <div className="w-[340px] shrink-0 border-l border-t rounded-tl-xl bg-muted/30">
+        <div className="w-[340px] shrink-0 border-l border-t rounded-tl-3xl bg-muted/30">
           <VoiceInspector key={selectedVoiceId} profileId={selectedVoiceId} />
         </div>
       )}
@@ -206,34 +209,35 @@ function VoiceRow({
 
   return (
     <TableRow
-      className={cn('cursor-pointer', isSelected ? 'bg-muted/50' : 'hover:bg-muted/50')}
+      className={cn(
+        'cursor-pointer',
+        isSelected ? 'bg-accent/60 hover:bg-accent/60' : 'hover:bg-muted/50',
+      )}
       onClick={onSelect}
     >
       <TableCell>
-        <div className="flex w-full min-w-0 items-center gap-2">
-          <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center shrink-0 overflow-hidden">
-            {avatarUrl && !avatarError ? (
-              <img
-                src={avatarUrl}
-                alt={t('voicesTab.avatarAlt', { name: profile.name })}
-                className="h-full w-full object-cover"
-                onError={() => setAvatarError(true)}
-              />
-            ) : (
-              <Mic className="h-4 w-4 text-muted-foreground" />
-            )}
-          </div>
+        <div className="flex w-full min-w-0 items-center gap-3">
+          {avatarUrl && !avatarError ? (
+            <img
+              src={avatarUrl}
+              alt={t('voicesTab.avatarAlt', { name: profile.name })}
+              className="size-9 shrink-0 rounded-full object-cover"
+              onError={() => setAvatarError(true)}
+            />
+          ) : (
+            <VoiceAvatar name={profile.name} seed={profile.id} className="size-9 text-xs" />
+          )}
           <div className="min-w-0">
-            <div className="font-medium truncate">{profile.name}</div>
+            <div className="font-extrabold truncate">{profile.name}</div>
             {profile.description && (
               <div className="text-sm text-muted-foreground truncate">{profile.description}</div>
             )}
           </div>
         </div>
       </TableCell>
-      <TableCell>{profile.language}</TableCell>
-      <TableCell>{profile.generation_count}</TableCell>
-      <TableCell>{profile.sample_count}</TableCell>
+      <TableCell className="font-mono text-xs uppercase">{profile.language}</TableCell>
+      <TableCell className="font-mono tabular-nums">{profile.generation_count}</TableCell>
+      <TableCell className="font-mono tabular-nums">{profile.sample_count}</TableCell>
       <TableCell>
         {enabledEffects.length > 0 ? (
           <span

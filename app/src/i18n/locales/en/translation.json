@@ -567,7 +567,8 @@
       "edit": "Edit profile",
       "delete": "Delete profile",
       "selectLabel": "{{name}}, {{language}}. Select as voice for generation.",
-      "selectLabelSelected": "{{name}}, {{language}}. Selected as voice for generation."
+      "selectLabelSelected": "{{name}}, {{language}}. Selected as voice for generation.",
+      "inUse": "In use"
     },
     "list": {
       "errorLoading": "Error loading profiles: {{message}}",
@@ -880,7 +881,17 @@
     },
     "renderedIn": "rendered in {{time}}",
     "rtfFaster": "Real-time factor {{rtf}}: {{render}} to render {{audio}} of audio, faster than real time. Includes loading the model when it had to load.",
-    "rtfSlower": "Real-time factor {{rtf}}: {{render}} to render {{audio}} of audio, slower than real time. Includes loading the model when it had to load."
+    "rtfSlower": "Real-time factor {{rtf}}: {{render}} to render {{audio}} of audio, slower than real time. Includes loading the model when it had to load.",
+    "failedCount_one": "{{count}} failed generation",
+    "failedCount_other": "{{count}} failed generations",
+    "clearFailed": "Clear failed",
+    "clearingFailed": "Clearing...",
+    "status": {
+      "failed": "Failed",
+      "generating": "Generating...",
+      "loadingModel": "Loading model..."
+    },
+    "emptyHint": "Write some text below and press the arrow to hear it."
   },
   "generation": {
     "modelPicker": {

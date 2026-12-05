@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  AlertCircle,
   AudioLines,
   Download,
   FileArchive,
@@ -64,6 +65,7 @@ import { cn } from '@/lib/utils/cn';
 import { formatDate, formatDuration, formatEngineName } from '@/lib/utils/format';
 import { useGenerationStore } from '@/stores/generationStore';
 import { usePlayerStore } from '@/stores/playerStore';
+import { EmptyState } from '@/components/ui/empty-state';
 import { RenderMetadata } from './RenderMetadata';
 
 const isRunning = (g: HistoryResponse) => g.status === 'loading_model' || g.status === 'generating';
@@ -513,9 +515,12 @@ export function HistoryTable() {
   return (
     <div className="flex flex-col h-full min-h-0 relative">
       {history.length === 0 ? (
-        <div className="text-center py-12 px-5 border-2 border-dashed mb-5 border-muted rounded-md text-muted-foreground flex-1 flex items-center justify-center">
-          {t('history.empty')}
-        </div>
+        <EmptyState
+          icon={AudioLines}
+          title={t('history.empty')}
+          description={t('history.emptyHint')}
+          className="flex-1 mb-5"
+        />
       ) : (
         <>
           <div className="flex items-center justify-between gap-2 px-1 pb-2">
@@ -523,7 +528,7 @@ export function HistoryTable() {
               {selectMode
                 ? t('history.selection.selected', { count: selectedIds.size })
                 : failedCount > 0
-                  ? `${failedCount} failed ${failedCount === 1 ? 'generation' : 'generations'}`
+                  ? t('history.failedCount', { count: failedCount })
                   : null}
             </span>
             <div className="flex items-center gap-1">
@@ -567,7 +572,9 @@ export function HistoryTable() {
                       disabled={clearFailed.isPending}
                     >
                       <Trash2 className="h-3 w-3 mr-1.5" />
-                      {clearFailed.isPending ? 'Clearing...' : 'Clear failed'}
+                      {clearFailed.isPending
+                        ? t('history.clearingFailed')
+                        : t('history.clearFailed')}
                     </Button>
                   )}
                   <Button
@@ -610,8 +617,8 @@ export function HistoryTable() {
                 <div
                   key={gen.id}
                   className={cn(
-                    'border rounded-md bg-card transition-colors text-left w-full',
-                    isCurrentlyPlaying && 'bg-muted/70',
+                    'border rounded-[20px] bg-card shadow-xs transition-colors text-left w-full',
+                    isCurrentlyPlaying && 'border-primary/40 bg-accent/40',
                     isSelected && 'border-primary',
                   )}
                 >
@@ -620,8 +627,8 @@ export function HistoryTable() {
                     role={isPlayable || isSelectable ? 'button' : undefined}
                     tabIndex={isPlayable || isSelectable ? 0 : undefined}
                     className={cn(
-                      'flex items-stretch gap-4 h-26 p-3 outline-none',
-                      (isPlayable || isSelectable) && 'hover:bg-muted/70 cursor-pointer rounded-md',
+                      'flex items-stretch gap-4 h-26 px-4 py-3 outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-[20px]',
+                      (isPlayable || isSelectable) && 'hover:bg-muted/50 cursor-pointer',
                       isVersionsExpanded && 'rounded-b-none',
                     )}
                     aria-pressed={isSelectable ? isSelected : undefined}
@@ -690,7 +697,7 @@ export function HistoryTable() {
                     )}
 
                     {/* Status icon */}
-                    <div className="flex items-center shrink-0 w-10 justify-center overflow-hidden">
+                    <div className="flex items-center shrink-0 size-10 self-center justify-center overflow-hidden rounded-full bg-accent text-primary">
                       <AudioBars
                         mode={
                           isGenerating && !isQueued
@@ -704,27 +711,32 @@ export function HistoryTable() {
 
                     {/* Left side - Meta information */}
                     <div className="flex flex-col gap-1 w-48 shrink-0 justify-center">
-                      <div className="font-medium text-sm truncate" title={gen.profile_name}>
+                      <div className="font-extrabold text-sm truncate" title={gen.profile_name}>
                         {gen.profile_name}
                       </div>
                       <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                        <span>{gen.language}</span>
+                        <span className="font-mono uppercase">{gen.language}</span>
                         <span className="truncate">
                           {formatEngineName(gen.engine, gen.model_size)}
                         </span>
-                        {isFailed && <span className="text-destructive">Failed</span>}
+                        {isFailed && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-destructive/12 px-2 py-0.5 font-bold text-destructive">
+                            <AlertCircle className="h-3 w-3" />
+                            {t('history.status.failed')}
+                          </span>
+                        )}
                       </div>
                       <div className="text-xs text-muted-foreground truncate">
                         {formatDate(gen.created_at)}
                       </div>
-                      <div className="text-xs text-muted-foreground truncate">
+                      <div className="text-xs text-muted-foreground truncate font-mono tabular-nums">
                         {isInProgress ? (
-                          <span className="text-primary">
+                          <span className="font-sans font-bold text-primary">
                             {gen.status === 'loading_model'
-                              ? 'Loading model...'
+                              ? t('history.status.loadingModel')
                               : isQueued
                                 ? t('history.queued', { count: gen.queue_position ?? 0 })
-                                : 'Generating...'}
+                                : t('history.status.generating')}
                           </span>
                         ) : !isFailed ? (
                           <RenderMetadata
@@ -740,7 +752,7 @@ export function HistoryTable() {
                     <div className="flex-1 min-w-0 flex">
                       <Textarea
                         value={gen.text}
-                        className="flex-1 resize-none text-sm text-muted-foreground select-text"
+                        className="flex-1 resize-none rounded-2xl border-transparent bg-muted/40 text-sm leading-relaxed text-foreground/80 shadow-none select-text focus-visible:bg-background"
                         readOnly
                         aria-label={`Transcript for sample from ${gen.profile_name}, ${formatDuration(gen.duration ?? 0)}`}
                       />

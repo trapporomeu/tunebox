@@ -1,9 +1,9 @@
-import { Download, Edit, Sparkles, Trash2, Wand2 } from 'lucide-react';
+import { Check, Download, Edit, SlidersHorizontal, Trash2, Wand2 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { CircleButton } from '@/components/ui/circle-button';
 import {
   Dialog,
@@ -16,6 +16,7 @@ import {
 import type { VoiceProfileResponse } from '@/lib/api/types';
 import { useDeleteProfile, useExportProfile } from '@/lib/hooks/useProfiles';
 import { cn } from '@/lib/utils/cn';
+import { VoiceAvatar } from '@/components/VoiceAvatar';
 import { useUIStore } from '@/stores/uiStore';
 
 /** Human-readable display names for preset engine badges. */
@@ -90,9 +91,9 @@ export function ProfileCard({ profile, disabled }: ProfileCardProps) {
     <>
       <Card
         className={cn(
-          'cursor-pointer transition-all flex flex-col h-[162px]',
-          disabled ? 'opacity-40 hover:opacity-60' : 'hover:shadow-md',
-          isSelected && !disabled && 'ring-2 border-transparent ring-primary shadow-md',
+          'group/card relative flex h-[188px] cursor-pointer flex-col rounded-[20px] p-3.5 transition-[border-color,box-shadow,opacity]',
+          disabled ? 'opacity-45 hover:opacity-70' : 'hover:border-input',
+          isSelected && !disabled && 'border-primary ring-1 ring-primary',
         )}
         onClick={handleSelect}
         tabIndex={0}
@@ -101,59 +102,64 @@ export function ProfileCard({ profile, disabled }: ProfileCardProps) {
         aria-pressed={isSelected}
         onKeyDown={handleKeyDown}
       >
-        <CardHeader className="p-3 pb-2">
-          <CardTitle className="text-base font-medium">
-            <span className="break-words">{profile.name}</span>
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="p-3 pt-0 flex flex-col flex-1">
-          <p className="text-xs text-muted-foreground mb-1.5 line-clamp-2 leading-relaxed">
-            {profile.description || t('profiles.card.noDescription')}
-          </p>
-          <div className="mb-2 flex items-center gap-1.5">
-            <Badge variant="outline" className="text-xs h-5 px-1.5 text-muted-foreground">
-              {profile.language}
+        <div className="flex items-start justify-between gap-2">
+          <VoiceAvatar name={profile.name} seed={profile.id} />
+          {isSelected && !disabled && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-[11px] font-extrabold text-primary-foreground">
+              <Check className="size-3" strokeWidth={3} aria-hidden="true" />
+              {t('profiles.card.inUse', 'Em uso')}
+            </span>
+          )}
+        </div>
+        <p className="mt-2.5 line-clamp-1 break-words text-[15px] font-extrabold leading-5">
+          {profile.name}
+        </p>
+        <p className="mt-0.5 line-clamp-2 text-xs leading-4 text-muted-foreground">
+          {profile.description || t('profiles.card.noDescription')}
+        </p>
+        <div className="mt-auto flex items-center gap-1">
+          <Badge variant="secondary" className="h-5 px-2 font-mono text-[10px] uppercase">
+            {profile.language}
+          </Badge>
+          {profile.voice_type === 'preset' && (
+            <Badge variant="outline" className="h-5 truncate px-2 text-[10px]">
+              {ENGINE_DISPLAY_NAMES[profile.preset_engine ?? ''] ?? profile.preset_engine}
             </Badge>
-            {profile.voice_type === 'preset' && (
-              <Badge variant="secondary" className="text-xs h-5 px-1.5">
-                {ENGINE_DISPLAY_NAMES[profile.preset_engine ?? ''] ?? profile.preset_engine}
-              </Badge>
-            )}
-            {profile.voice_type === 'designed' && (
-              <Badge variant="secondary" className="text-xs h-5 px-1.5">
-                {t('profiles.card.designed')}
-              </Badge>
-            )}
-            {profile.effects_chain && profile.effects_chain.length > 0 && (
-              <Sparkles className="h-3.5 w-3.5 text-primary fill-primary" />
-            )}
-            {profile.personality?.trim() && (
-              <Wand2 className="h-3.5 w-3.5 text-primary" />
-            )}
-          </div>
-          <div className="flex gap-0.5 justify-end items-end mt-auto">
-            <CircleButton
-              icon={Download}
-              onClick={handleExport}
-              disabled={exportProfile.isPending}
-              aria-label={t('profiles.card.export')}
-            />
-            <CircleButton
-              icon={Edit}
-              onClick={(e) => {
-                e.stopPropagation();
-                handleEdit();
-              }}
-              aria-label={t('profiles.card.edit')}
-            />
-            <CircleButton
-              icon={Trash2}
-              onClick={handleDeleteClick}
-              disabled={deleteProfile.isPending}
-              aria-label={t('profiles.card.delete')}
-            />
-          </div>
-        </CardContent>
+          )}
+          {profile.voice_type === 'designed' && (
+            <Badge variant="outline" className="h-5 truncate px-2 text-[10px]">
+              {t('profiles.card.designed')}
+            </Badge>
+          )}
+          {profile.effects_chain && profile.effects_chain.length > 0 && (
+            <SlidersHorizontal className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
+          )}
+          {profile.personality?.trim() && (
+            <Wand2 className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
+          )}
+        </div>
+        <div className="-mb-1 -mr-1 mt-1.5 flex justify-end gap-0.5 opacity-70 transition-opacity group-hover/card:opacity-100 group-focus-within/card:opacity-100">
+          <CircleButton
+            icon={Download}
+            onClick={handleExport}
+            disabled={exportProfile.isPending}
+            aria-label={t('profiles.card.export')}
+          />
+          <CircleButton
+            icon={Edit}
+            onClick={(e) => {
+              e.stopPropagation();
+              handleEdit();
+            }}
+            aria-label={t('profiles.card.edit')}
+          />
+          <CircleButton
+            icon={Trash2}
+            onClick={handleDeleteClick}
+            disabled={deleteProfile.isPending}
+            aria-label={t('profiles.card.delete')}
+          />
+        </div>
       </Card>
 
       <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>

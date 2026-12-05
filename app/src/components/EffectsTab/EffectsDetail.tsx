@@ -24,6 +24,7 @@ import type { HistoryResponse } from '@/lib/api/types';
 import { useHistory } from '@/lib/hooks/useHistory';
 import { useEffectsStore } from '@/stores/effectsStore';
 import { usePlayerStore } from '@/stores/playerStore';
+import { EmptyState } from '@/components/ui/empty-state';
 
 export function EffectsDetail() {
   const { t } = useTranslation();
@@ -254,11 +255,8 @@ export function EffectsDetail() {
 
   if (!isEditing) {
     return (
-      <div className="flex-1 flex items-center justify-center text-muted-foreground">
-        <div className="text-center space-y-2">
-          <Wand2 className="h-10 w-10 mx-auto opacity-30" />
-          <p className="text-sm">{t('effects.placeholder')}</p>
-        </div>
+      <div className="flex-1 flex items-center justify-center">
+        <EmptyState icon={Wand2} title={t('effects.placeholder')} />
       </div>
     );
   }

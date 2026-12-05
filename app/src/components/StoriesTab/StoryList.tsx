@@ -50,6 +50,7 @@ import {
 import { cn } from '@/lib/utils/cn';
 import { formatDate } from '@/lib/utils/format';
 import { useStoryStore } from '@/stores/storyStore';
+import { EmptyState } from '@/components/ui/empty-state';
 
 export function StoryList() {
   const { t } = useTranslation();
@@ -233,11 +234,12 @@ export function StoryList() {
         style={{ paddingBottom: hasTrackEditor ? `${trackEditorHeight + 140}px` : '170px' }}
       >
         {storyList.length === 0 ? (
-          <div className="mx-4 text-center py-12 px-5 border-2 border-dashed border-muted rounded-2xl text-muted-foreground">
-            <BookOpen className="h-12 w-12 mx-auto mb-4 opacity-50" />
-            <p className="text-sm">{t('stories.empty.title')}</p>
-            <p className="text-xs mt-2">{t('stories.empty.hint')}</p>
-          </div>
+          <EmptyState
+            icon={BookOpen}
+            title={t('stories.empty.title')}
+            description={t('stories.empty.hint')}
+            className="mx-4"
+          />
         ) : filtered.length === 0 ? (
           <div className="px-4 py-12 text-center text-sm text-muted-foreground">
             <p>{t('stories.empty.noMatches', { query: search })}</p>
@@ -258,10 +260,10 @@ export function StoryList() {
                     })}
                     aria-pressed={isActive}
                     className={cn(
-                      'w-full text-left p-3 rounded-lg transition-colors block',
+                      'w-full text-left p-3.5 rounded-[20px] transition-colors block',
                       isActive
-                        ? 'bg-muted/70 border border-border'
-                        : 'border border-transparent hover:bg-muted/30',
+                        ? 'bg-accent/60 border border-primary/25'
+                        : 'border border-transparent hover:bg-muted/50',
                     )}
                   >
                     <div className="flex items-center gap-2 mb-1.5">
@@ -271,7 +273,7 @@ export function StoryList() {
                       <div className="flex-1" />
                     </div>
                     <div className="text-[13px] line-clamp-2 leading-snug mb-2">
-                      <span className="text-foreground font-medium">{story.name}</span>
+                      <span className="text-foreground font-extrabold">{story.name}</span>
                       {story.description ? (
                         <>
                           <span className="mx-1.5 text-muted-foreground/50">·</span>
@@ -282,7 +284,7 @@ export function StoryList() {
                     <div className="flex items-center gap-1.5 flex-wrap">
                       <Badge
                         variant="secondary"
-                        className="h-5 px-1.5 text-[10px] gap-1 font-medium bg-muted/60 text-muted-foreground"
+                        className="h-5 px-2 text-[10px] gap-1 font-bold bg-muted text-muted-foreground"
                       >
                         {t('stories.row.itemCount', { count: story.item_count })}
                       </Badge>

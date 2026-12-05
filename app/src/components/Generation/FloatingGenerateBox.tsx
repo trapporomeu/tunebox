@@ -1,7 +1,7 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useMatchRoute } from '@tanstack/react-router';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Dices, ListPlus, Loader2, SlidersHorizontal, Sparkles, Wand2 } from 'lucide-react';
+import { ArrowUp, Dices, ListPlus, Loader2, SlidersHorizontal, Wand2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
@@ -555,13 +555,19 @@ export function FloatingGenerateBox({
                                         ? 'bg-primary text-primary-foreground border border-primary hover:bg-primary/90'
                                         : 'bg-card border border-border hover:bg-background/50',
                                     )}
-                                    aria-label={active ? t('generation.persona.ariaLabelActive') : t('generation.persona.ariaLabelInactive')}
+                                    aria-label={
+                                      active
+                                        ? t('generation.persona.ariaLabelActive')
+                                        : t('generation.persona.ariaLabelInactive')
+                                    }
                                     aria-pressed={active}
                                   >
                                     <Wand2 className="h-4 w-4" />
                                   </Button>
                                   <span className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 whitespace-nowrap rounded-md bg-popover px-3 py-1.5 text-xs text-popover-foreground border border-border opacity-0 transition-opacity group-hover:opacity-100 z-[9999]">
-                                    {active ? t('generation.persona.tooltipActive') : t('generation.persona.tooltipInactive')}
+                                    {active
+                                      ? t('generation.persona.tooltipActive')
+                                      : t('generation.persona.tooltipInactive')}
                                   </span>
                                 </div>
                               </FormControl>
@@ -650,9 +656,11 @@ export function FloatingGenerateBox({
                 <div className="group relative">
                   <Button
                     type="submit"
-                    disabled={isPending || !selectedProfileId || profileUnsupported || speechBlocked}
+                    disabled={
+                      isPending || !selectedProfileId || profileUnsupported || speechBlocked
+                    }
                     className={cn(
-                      'h-10 rounded-full bg-primary hover:bg-primary/90 hover:scale-105 text-primary-foreground shadow-lg hover:shadow-primary/50 transition-all duration-200',
+                      'h-10 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm transition-colors duration-150',
                       showGenerateHint ? 'gap-2 px-3.5' : 'w-10',
                     )}
                     size={showGenerateHint ? 'default' : 'icon'}
@@ -664,7 +672,7 @@ export function FloatingGenerateBox({
                     ) : activeCount > 0 ? (
                       <ListPlus className="h-4 w-4" />
                     ) : (
-                      <Sparkles className="h-4 w-4" />
+                      <ArrowUp className="h-5 w-5" strokeWidth={2.5} />
                     )}
                     {showGenerateHint && (
                       <span className="text-[11px] font-medium opacity-80" aria-hidden>
@@ -766,7 +774,6 @@ export function FloatingGenerateBox({
                       </Select>
                     </div>
                   )}
-
 
                   <FormField
                     control={form.control}

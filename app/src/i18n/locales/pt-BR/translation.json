@@ -562,12 +562,13 @@
   "profiles": {
     "card": {
       "noDescription": "Sem descrição",
-      "designed": "projetada",
+      "designed": "Desenhada",
       "export": "Exportar perfil",
       "edit": "Editar perfil",
       "delete": "Excluir perfil",
       "selectLabel": "{{name}}, {{language}}. Selecionar como voz para a geração.",
-      "selectLabelSelected": "{{name}}, {{language}}. Selecionada como voz para a geração."
+      "selectLabelSelected": "{{name}}, {{language}}. Selecionada como voz para a geração.",
+      "inUse": "Em uso"
     },
     "list": {
       "errorLoading": "Erro ao carregar perfis: {{message}}",
@@ -856,7 +857,17 @@
     },
     "renderedIn": "rendered in {{time}}",
     "rtfFaster": "Real-time factor {{rtf}}: {{render}} to render {{audio}} of audio, faster than real time. Includes loading the model when it had to load.",
-    "rtfSlower": "Real-time factor {{rtf}}: {{render}} to render {{audio}} of audio, slower than real time. Includes loading the model when it had to load."
+    "rtfSlower": "Real-time factor {{rtf}}: {{render}} to render {{audio}} of audio, slower than real time. Includes loading the model when it had to load.",
+    "failedCount_one": "{{count}} geração falhou",
+    "failedCount_other": "{{count}} gerações falharam",
+    "clearFailed": "Limpar as que falharam",
+    "clearingFailed": "Limpando...",
+    "status": {
+      "failed": "Falhou",
+      "generating": "Gerando...",
+      "loadingModel": "Carregando modelo..."
+    },
+    "emptyHint": "Escreva um texto aqui embaixo e aperte a seta para ouvir."
   },
   "generation": {
     "modelPicker": {

@@ -44,6 +44,7 @@ import {
 import { useStoryPlayback } from '@/lib/hooks/useStoryPlayback';
 import { useGenerationStore } from '@/stores/generationStore';
 import { useStoryStore } from '@/stores/storyStore';
+import { EmptyState } from '@/components/ui/empty-state';
 import { SortableStoryChatItem } from './StoryChatItem';
 
 export function StoryContent() {
@@ -361,7 +362,7 @@ export function StoryContent() {
         }}
       />
       {isDraggingFile && (
-        <div className="absolute inset-0 z-30 pointer-events-none flex items-center justify-center bg-primary/10 border-2 border-dashed border-primary rounded-lg m-4">
+        <div className="absolute inset-0 z-30 pointer-events-none flex items-center justify-center bg-primary/10 border-2 border-dashed border-primary rounded-3xl m-4">
           <div className="flex flex-col items-center gap-2 text-primary">
             <Music className="h-8 w-8" />
             <span className="text-sm font-medium">{t('storyContent.dropToImport')}</span>
@@ -372,14 +373,19 @@ export function StoryContent() {
       <div className="absolute top-0 left-0 right-0 h-20 bg-gradient-to-b from-background to-transparent z-10 pointer-events-none" />
 
       {/* Header */}
-      <div className="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-1">
-        <div>
-          <h2 className="text-[26px] leading-8 font-extrabold tracking-tight">{story.name}</h2>
+      <div className="absolute top-0 left-0 right-0 z-20 flex items-center justify-between gap-4 px-1">
+        <div className="min-w-0">
+          <h2
+            className="truncate text-[26px] leading-8 font-extrabold tracking-tight"
+            title={story.name}
+          >
+            {story.name}
+          </h2>
           {story.description && (
-            <p className="text-sm text-muted-foreground mt-1">{story.description}</p>
+            <p className="truncate text-sm text-muted-foreground mt-1">{story.description}</p>
           )}
         </div>
-        <div className="flex gap-2 items-center">
+        <div className="flex shrink-0 gap-2 items-center">
           <AnimatePresence>
             {pendingCount > 0 && (
               <motion.div
@@ -494,10 +500,11 @@ export function StoryContent() {
         style={{ paddingBottom: bottomPadding > 0 ? `${bottomPadding}px` : undefined }}
       >
         {sortedItems.length === 0 ? (
-          <div className="text-center py-12 px-5 border-2 border-dashed border-muted rounded-md text-muted-foreground">
-            <p className="text-sm">{t('storyContent.empty.title')}</p>
-            <p className="text-xs mt-2">{t('storyContent.empty.hint')}</p>
-          </div>
+          <EmptyState
+            icon={BookAudio}
+            title={t('storyContent.empty.title')}
+            description={t('storyContent.empty.hint')}
+          />
         ) : (
           <DndContext
             sensors={sensors}

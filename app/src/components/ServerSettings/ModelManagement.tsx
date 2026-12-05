@@ -473,8 +473,8 @@ export function ModelManagement({ capability }: { capability?: EngineCapabilityF
     <div className="flex flex-col h-full">
       {/* Header */}
       <div className="shrink-0 pb-4">
-        <h1 className="text-lg font-semibold">{t('models.title')}</h1>
-        <p className="text-sm text-muted-foreground">{t('models.subtitle')}</p>
+        <h1 className="text-[26px] leading-8 font-extrabold tracking-tight">{t('models.title')}</h1>
+        <p className="mt-1 text-sm text-muted-foreground">{t('models.subtitle')}</p>
       </div>
 
       {/* Model storage location */}
@@ -560,7 +560,7 @@ export function ModelManagement({ capability }: { capability?: EngineCapabilityF
       ) : modelStatus ? (
         <div className="flex-1 min-h-0 overflow-y-auto space-y-6 pb-6">
           {capability && (
-            <div className="flex items-center justify-between gap-3 rounded-lg border border-primary/30 bg-primary/5 px-3 py-2 text-sm">
+            <div className="flex items-center justify-between gap-3 rounded-[20px] border border-primary/30 bg-accent/50 px-4 py-2.5 text-sm">
               <span>{t(`models.capabilityFilter.${capability}`)}</span>
               <Button variant="ghost" size="sm" className="h-7 text-xs" asChild>
                 <Link to="/models" search={{}}>
@@ -571,10 +571,10 @@ export function ModelManagement({ capability }: { capability?: EngineCapabilityF
           )}
           {sections.map((section) => (
             <div key={section.label}>
-              <h2 className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1 px-1">
+              <h2 className="text-[11px] font-extrabold text-muted-foreground uppercase tracking-[.06em] mb-2 px-1">
                 {section.label}
               </h2>
-              <div className="border rounded-lg divide-y overflow-hidden">
+              <div className="border rounded-3xl bg-card shadow-xs divide-y overflow-hidden">
                 {section.models.map((model) => {
                   const { isDownloading, hasError } = getModelState(model);
                   return (
@@ -660,7 +660,7 @@ export function ModelManagement({ capability }: { capability?: EngineCapabilityF
 
           {/* Error console */}
           {errorCount > 0 && (
-            <div className="border rounded-lg overflow-hidden">
+            <div className="border rounded-3xl overflow-hidden">
               <div className="flex items-center justify-between px-3 py-1.5 bg-muted/50 text-xs font-medium text-muted-foreground">
                 <button
                   type="button"

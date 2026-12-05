@@ -16,7 +16,7 @@ export function SettingSection({
     <div className="space-y-1" data-setting-section>
       {(title || description) && (
         <div className="space-y-1" data-setting-section-head>
-          {title && <h3 className="text-lg font-semibold">{title}</h3>}
+          {title && <h3 className="text-lg leading-6 font-extrabold tracking-tight">{title}</h3>}
           {description && <p className="text-sm text-muted-foreground">{description}</p>}
         </div>
       )}

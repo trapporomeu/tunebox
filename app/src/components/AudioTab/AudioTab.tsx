@@ -26,6 +26,7 @@ import { BOTTOM_SAFE_AREA_PADDING } from '@/lib/constants/ui';
 import { cn } from '@/lib/utils/cn';
 import { usePlatform } from '@/platform/PlatformContext';
 import { usePlayerStore } from '@/stores/playerStore';
+import { EmptyState } from '@/components/ui/empty-state';
 
 interface AudioDevice {
   id: string;
@@ -158,14 +159,16 @@ export function AudioTab() {
           )}
         >
           {allChannels.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-12 border-2 border-dashed border-muted rounded-md">
-              <Speaker className="h-12 w-12 text-muted-foreground mb-4" />
-              <p className="text-muted-foreground mb-4">{t('audioChannels.empty.message')}</p>
-              <Button onClick={() => setCreateDialogOpen(true)}>
-                <Plus className="h-4 w-4 mr-2" />
-                {t('audioChannels.empty.action')}
-              </Button>
-            </div>
+            <EmptyState
+              icon={Speaker}
+              title={t('audioChannels.empty.message')}
+              action={
+                <Button onClick={() => setCreateDialogOpen(true)}>
+                  <Plus className="h-4 w-4 mr-2" />
+                  {t('audioChannels.empty.action')}
+                </Button>
+              }
+            />
           ) : (
             <div className="space-y-3">
               {allChannels.map((channel) => {
@@ -339,14 +342,14 @@ export function AudioTab() {
               })}
             </div>
           ) : (
-            <div className="flex flex-col items-center justify-center py-12 border-2 border-dashed border-muted rounded-md">
-              <CheckCircle2 className="h-12 w-12 text-muted-foreground mb-4" />
-              <p className="text-muted-foreground text-center">
-                {platform.metadata.isTauri
+            <EmptyState
+              icon={Speaker}
+              title={
+                platform.metadata.isTauri
                   ? t('audioChannels.devices.empty')
-                  : t('audioChannels.devices.requiresTauri')}
-              </p>
-            </div>
+                  : t('audioChannels.devices.requiresTauri')
+              }
+            />
           )}
         </div>
       </div>

@@ -363,7 +363,7 @@ function ApiReferenceCard({ serverUrl }: { serverUrl: string }) {
   ];
 
   return (
-    <div className="rounded-lg border border-border/60 p-4 space-y-3">
+    <div className="rounded-3xl border border-border/60 bg-card p-5 space-y-3">
       <div>
         <h3 className="text-sm font-medium">{t('settings.general.api.title')}</h3>
         <p className="text-sm text-muted-foreground">
@@ -381,7 +381,9 @@ function ApiReferenceCard({ serverUrl }: { serverUrl: string }) {
           <div key={ep.path} className="flex items-center gap-2.5 py-1">
             <span
               className={`text-[10px] font-mono font-semibold w-9 text-center rounded px-1 py-px ${
-                ep.method === 'POST' ? 'bg-primary/10 text-primary' : 'bg-muted text-muted-foreground'
+                ep.method === 'POST'
+                  ? 'bg-primary/10 text-primary'
+                  : 'bg-muted text-muted-foreground'
               }`}
             >
               {ep.method}

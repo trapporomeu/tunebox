@@ -83,8 +83,8 @@ export function SettingsLayout() {
 
   return (
     <div className="flex flex-col h-full min-h-0">
-      <div className="flex items-end justify-between gap-4 border-b shrink-0">
-        <nav className="flex gap-1">
+      <div className="flex items-center justify-between gap-4 pb-5 shrink-0">
+        <nav className="flex gap-1 rounded-full bg-muted p-1">
           {tabs.map((tab) => {
             if (tab.tauriOnly && !platform.metadata.isTauri) return null;
 
@@ -98,10 +98,10 @@ export function SettingsLayout() {
                 key={tab.path}
                 to={tab.path}
                 className={cn(
-                  'px-4 py-2 text-sm font-medium transition-colors border-b-2 -mb-px',
+                  'rounded-full px-4 py-1.5 text-sm font-bold transition-colors',
                   isActive
-                    ? 'border-primary text-foreground'
-                    : 'border-transparent text-muted-foreground hover:text-foreground hover:border-muted-foreground/30',
+                    ? 'bg-card text-foreground shadow-xs'
+                    : 'text-muted-foreground hover:text-foreground',
                 )}
               >
                 {tab.label ?? (tab.labelKey ? t(tab.labelKey) : '')}
@@ -110,7 +110,7 @@ export function SettingsLayout() {
           })}
         </nav>
 
-        <div className="relative mb-1.5 w-56 shrink-0">
+        <div className="relative w-56 shrink-0">
           <Search
             className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
             aria-hidden
@@ -130,7 +130,7 @@ export function SettingsLayout() {
             aria-label={t('settings.search.label')}
             autoComplete="off"
             spellCheck={false}
-            className="h-8 w-full rounded-md border border-input bg-background pl-8 pr-8 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="h-10 w-full rounded-full border border-input bg-background pl-8 pr-8 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           />
           {query && (
             <button
@@ -169,7 +169,7 @@ export function SettingsLayout() {
                     <li key={entry.path}>
                       <Link
                         to={entry.path as '/settings'}
-                        className="inline-flex rounded-md border px-3 py-1.5 hover:bg-muted"
+                        className="inline-flex rounded-full border px-3 py-1.5 hover:bg-muted"
                       >
                         {label}
                       </Link>

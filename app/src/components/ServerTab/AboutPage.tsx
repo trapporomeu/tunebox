@@ -87,7 +87,7 @@ export function AboutPage() {
                 href="https://github.com/trapporomeu/tunebox"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-lg border border-border/60 px-4 py-2 text-sm transition-colors hover:bg-muted/50"
+                className="group inline-flex items-center gap-2 rounded-full border border-border/60 px-4 py-2 text-sm transition-colors hover:bg-muted/50"
               >
                 <Github className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
                 GitHub

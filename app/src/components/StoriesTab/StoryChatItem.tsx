@@ -1,6 +1,6 @@
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { GripVertical, Mic, MoreHorizontal, Music, Play, RotateCcw, Trash2 } from 'lucide-react';
+import { GripVertical, MoreHorizontal, Music, Play, RotateCcw, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
@@ -15,6 +15,7 @@ import type { StoryItemDetail } from '@/lib/api/types';
 import { cn } from '@/lib/utils/cn';
 import { useStoryStore } from '@/stores/storyStore';
 import { useServerStore } from '@/stores/serverStore';
+import { VoiceAvatar } from '@/components/VoiceAvatar';
 
 interface StoryChatItemProps {
   item: StoryItemDetail;
@@ -65,8 +66,8 @@ export function StoryChatItem({
   return (
     <div
       className={cn(
-        'flex items-start gap-3 p-4 rounded-lg border transition-colors',
-        isCurrentlyPlaying && 'bg-muted/70 border-primary',
+        'flex items-start gap-3 p-4 rounded-[20px] border bg-card shadow-xs transition-colors',
+        isCurrentlyPlaying && 'bg-accent/40 border-primary/40',
         !isCurrentlyPlaying && 'hover:bg-muted/50',
         isDragging && 'opacity-50 shadow-lg',
       )}
@@ -84,9 +85,9 @@ export function StoryChatItem({
 
       {/* Voice Avatar */}
       <div className="shrink-0">
-        <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center overflow-hidden">
+        <div className="h-10 w-10 rounded-full bg-accent text-primary flex items-center justify-center overflow-hidden">
           {item.engine === 'import' ? (
-            <Music className="h-5 w-5 text-muted-foreground" />
+            <Music className="h-5 w-5" />
           ) : !avatarError ? (
             <img
               src={avatarUrl}
@@ -98,7 +99,7 @@ export function StoryChatItem({
               onError={() => setAvatarError(true)}
             />
           ) : (
-            <Mic className="h-5 w-5 text-muted-foreground" />
+            <VoiceAvatar name={item.profile_name} seed={item.profile_id} />
           )}
         </div>
       </div>
@@ -106,20 +107,22 @@ export function StoryChatItem({
       {/* Content */}
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 mb-2">
-          <span className="font-medium text-sm truncate">
+          <span className="font-extrabold text-sm truncate">
             {item.engine === 'import' ? item.text : item.profile_name}
           </span>
           {item.engine !== 'import' && (
-            <span className="text-xs text-muted-foreground">{item.language}</span>
+            <span className="font-mono text-[11px] uppercase text-muted-foreground">
+              {item.language}
+            </span>
           )}
-          <span className="text-xs text-muted-foreground tabular-nums ml-auto">
+          <span className="font-mono text-xs text-muted-foreground tabular-nums ml-auto">
             {formatTime(itemStartMs)}
           </span>
         </div>
         {item.engine === 'import' ? null : (
           <Textarea
             value={item.text}
-            className="flex-1 resize-none text-sm text-muted-foreground select-text bg-card cursor-text"
+            className="flex-1 resize-none rounded-2xl border-transparent bg-muted/40 text-sm leading-relaxed text-foreground/80 shadow-none select-text cursor-text"
             readOnly
             onDoubleClick={handlePlay}
           />

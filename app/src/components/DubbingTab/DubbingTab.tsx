@@ -149,7 +149,9 @@ export function DubbingTab() {
       />
 
       <div className="flex items-center gap-3 pt-8 pb-4">
-        <h1 className="text-[26px] leading-8 font-extrabold tracking-tight">{t('dubbing.title')}</h1>
+        <h1 className="text-[26px] leading-8 font-extrabold tracking-tight">
+          {t('dubbing.title')}
+        </h1>
         {hasProjects && (
           <div className="ml-auto flex items-center gap-2">
             <Input
@@ -173,14 +175,18 @@ export function DubbingTab() {
               type="button"
               onClick={browse}
               className={cn(
-                'flex w-full flex-col items-center gap-3 rounded-2xl border-2 border-dashed px-8 py-14 transition-colors',
+                'flex w-full flex-col items-center gap-3 rounded-3xl border-2 border-dashed px-8 py-14 transition-colors',
                 dragging
                   ? 'border-primary bg-primary/5'
                   : 'border-border hover:border-muted-foreground/40',
               )}
             >
-              <Upload className="h-8 w-8 text-muted-foreground" />
-              <span className="text-base font-medium">{t('dubbing.empty.drop')}</span>
+              <span className="mb-1 flex size-[72px] items-center justify-center rounded-3xl bg-accent text-primary">
+                <Upload className="size-8" />
+              </span>
+              <span className="text-lg font-extrabold tracking-tight">
+                {t('dubbing.empty.drop')}
+              </span>
               <span className="text-xs text-muted-foreground">{t('dubbing.empty.formats')}</span>
             </button>
             <p className="text-sm text-muted-foreground">{t('dubbing.empty.description')}</p>
@@ -265,9 +271,9 @@ function DubProjectCard({ project }: { project: DubProject }) {
     .join(', ')}`;
 
   return (
-    <div className="group relative overflow-hidden rounded-xl border bg-card transition-colors hover:border-muted-foreground/30">
+    <div className="group relative overflow-hidden rounded-3xl border bg-card shadow-xs transition-colors hover:border-primary/40">
       <Link to="/dubbing/$projectId" params={{ projectId: project.id }} className="block">
-        <div className="relative aspect-video bg-muted">
+        <div className="relative aspect-video bg-accent/60">
           {hasThumbnail ? (
             <img
               src={apiClient.getDubMediaUrl(project.id, 'thumbnail')}
@@ -275,7 +281,7 @@ function DubProjectCard({ project }: { project: DubProject }) {
               className="h-full w-full object-cover"
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center text-muted-foreground">
+            <div className="flex h-full w-full items-center justify-center text-primary/70">
               {project.media.has_video ? (
                 <Clapperboard className="h-8 w-8" />
               ) : (
@@ -284,13 +290,13 @@ function DubProjectCard({ project }: { project: DubProject }) {
             </div>
           )}
           {project.media.duration ? (
-            <span className="absolute bottom-2 right-2 rounded bg-black/70 px-1.5 py-0.5 text-[11px] font-medium text-white tabular-nums">
+            <span className="absolute bottom-2.5 right-2.5 rounded-full bg-black/70 px-2 py-0.5 font-mono text-[11px] font-medium text-white tabular-nums">
               {formatDuration(project.media.duration)}
             </span>
           ) : null}
         </div>
-        <div className="space-y-1.5 p-3 pr-10">
-          <div className="truncate text-sm font-medium">{project.name}</div>
+        <div className="space-y-1.5 p-4 pr-11">
+          <div className="truncate text-[15px] font-extrabold">{project.name}</div>
           <div className="truncate text-xs text-muted-foreground">{languages}</div>
           <div className="flex items-center gap-2 text-xs">
             <DubStatusLabel project={project} job={job} />
@@ -303,7 +309,7 @@ function DubProjectCard({ project }: { project: DubProject }) {
         </div>
       </Link>
 
-      <div className="absolute bottom-2 right-2">
+      <div className="absolute bottom-3 right-3">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" className="h-8 w-8" aria-label={project.name}>

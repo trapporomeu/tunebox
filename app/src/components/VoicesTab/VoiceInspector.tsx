@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Edit2, Mic, X } from 'lucide-react';
+import { Edit2, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -38,6 +38,7 @@ import {
 import { cn } from '@/lib/utils/cn';
 import { usePlayerStore } from '@/stores/playerStore';
 import { useServerStore } from '@/stores/serverStore';
+import { VoiceAvatar } from '@/components/VoiceAvatar';
 
 function makeProfileSchema(t: (key: string) => string) {
   return z.object({
@@ -223,18 +224,16 @@ export function VoiceInspector({ profileId }: VoiceInspectorProps) {
             {/* Avatar */}
             <div className="flex justify-center pt-5 pb-3">
               <div className="relative group">
-                <div className="h-20 w-20 rounded-full bg-muted flex items-center justify-center shrink-0 overflow-hidden border-2 border-border">
-                  {avatarPreview && !avatarError ? (
-                    <img
-                      src={avatarPreview}
-                      alt={profile.name}
-                      className="h-full w-full object-cover"
-                      onError={() => setAvatarError(true)}
-                    />
-                  ) : (
-                    <Mic className="h-8 w-8 text-muted-foreground" />
-                  )}
-                </div>
+                {avatarPreview && !avatarError ? (
+                  <img
+                    src={avatarPreview}
+                    alt={profile.name}
+                    className="size-20 shrink-0 rounded-full object-cover"
+                    onError={() => setAvatarError(true)}
+                  />
+                ) : (
+                  <VoiceAvatar name={profile.name} seed={profile.id} className="size-20 text-2xl" />
+                )}
                 <button
                   type="button"
                   onClick={() => avatarInputRef.current?.click()}
