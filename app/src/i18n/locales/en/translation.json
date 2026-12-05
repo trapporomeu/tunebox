@@ -33,6 +33,13 @@
     },
     "dictate": {
       "needsSetup": "Dictation needs setup. Follow the checklist on this page."
+    },
+    "reason": {
+      "notDownloaded": "{{capability}} isn't ready: {{model}} isn't downloaded{{size}}.",
+      "downloading": "{{capability}} isn't ready: {{model}} is downloading.",
+      "loading": "{{model}} is loading.",
+      "needsSetup": "{{capability}} isn't ready: {{model}} can't run on this computer.",
+      "error": "{{capability}} isn't ready: {{model}} ran into a problem. See Settings → Logs."
     }
   },
   "common": {
@@ -221,7 +228,9 @@
       "samples": "Samples",
       "effects": "Effects",
       "channels": "Channels"
-    }
+    },
+    "empty": "No voices yet. Create your first one to start.",
+    "noMatch": "No voices match your search."
   },
   "voiceInspector": {
     "loading": "Loading…",
@@ -2144,5 +2153,58 @@
     "trimEnd": "Trim end",
     "zoomLeft": "Zoom from left edge",
     "zoomRight": "Zoom from right edge"
+  },
+  "startup": {
+    "message1": "Starting the voice engine…",
+    "message2": "Getting the voice models ready…",
+    "message3": "Almost there…",
+    "message4": "The first start can take a minute.",
+    "failed": "The voice engine couldn't start",
+    "retry": "Try again"
+  },
+  "toast": {
+    "effectsApplied": "Effects applied",
+    "newVersionCreated": "A new version has been created.",
+    "generationImported": "Generation imported",
+    "generationImportedDesc": "Generation imported successfully",
+    "importFailed": "Failed to import generation",
+    "cloudConnected": "Connected to Tunebox Cloud",
+    "cloudLinkedAs": "Linked as {{name}}.",
+    "thisDevice": "this device",
+    "signInTimedOut": "Sign-in timed out",
+    "signInTimedOutDesc": "The browser sign-in was not completed. Try again.",
+    "continueInBrowser": "Continue in your browser",
+    "continueInBrowserDesc": "Authorize this device, then return here.",
+    "signInFailed": "Could not start sign-in",
+    "disconnected": "Disconnected",
+    "disconnectedDesc": "This device is no longer linked. The key stays valid until revoked in your account.",
+    "disconnectFailed": "Could not disconnect",
+    "serverUrlUpdated": "Server URL updated",
+    "connectedTo": "Connected to {{url}}",
+    "settingUpdated": "Setting updated",
+    "keepRunningOn": "Server will continue running when app closes",
+    "keepRunningOff": "Server will stop when app closes",
+    "networkOn": "Network access enabled. Restart the app to apply.",
+    "networkOff": "Network access disabled. Restart the app to apply.",
+    "avatarFailed": "Avatar upload failed",
+    "avatarFailedDesc": "Failed to upload avatar",
+    "playbackError": "Playback error",
+    "playbackErrorDesc": "Failed to play audio file",
+    "noProfile": "No voice selected",
+    "noProfileDesc": "Choose a voice above first.",
+    "generationFailed": "Generation failed",
+    "generationFailedDesc": "Failed to generate audio",
+    "generationErrorDefault": "An error occurred during generation",
+    "generationNotFound": "Generation not found",
+    "generationComplete": "Generation complete",
+    "addedToStory": "Added to story",
+    "addedToStoryDuration": "Audio generated ({{seconds}}s) and added to story",
+    "addedToStoryDesc": "Audio generated and added to story",
+    "storyAddFailed": "Audio generated but failed to add to story",
+    "errorMore": "({{count}} more characters: copy for the full error, or see Settings → Logs)",
+    "copy": "Copy",
+    "copyFullError": "Copy the full error text",
+    "copyFailed": "Could not copy",
+    "copyFailedDesc": "Clipboard unavailable. The full error is in Settings → Logs."
   }
 }

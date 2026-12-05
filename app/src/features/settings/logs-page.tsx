@@ -23,7 +23,11 @@ function LogLine({ entry }: { entry: LogEntry }) {
       <span
         className={cn(
           'whitespace-pre-wrap break-all',
-          entry.stream === 'stderr' ? 'text-warning' : 'text-muted-foreground',
+          entry.level === 'error'
+            ? 'text-destructive'
+            : entry.level === 'warning'
+              ? 'text-warning'
+              : 'text-muted-foreground',
         )}
       >
         {entry.line}

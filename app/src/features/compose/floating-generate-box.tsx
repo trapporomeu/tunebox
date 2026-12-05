@@ -21,8 +21,9 @@ import {
 import { useEngineCapabilities } from '@/hooks/use-engine-capabilities';
 import { useGenerationForm } from '@/hooks/use-generation-form';
 import { useProfile, useProfiles } from '@/hooks/use-profiles';
-import { isCapabilityUsable, useReadiness } from '@/hooks/use-readiness';
+import { isCapabilityUsable, readinessReason, useReadiness } from '@/hooks/use-readiness';
 import { useStory } from '@/hooks/use-stories';
+import { languageName } from '@/i18n/auto-translate';
 import { Button } from '@/kit/button';
 import { Form, FormControl, FormField, FormItem, FormMessage } from '@/kit/form';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/kit/select';
@@ -62,7 +63,7 @@ export function FloatingGenerateBox({
   isPlayerOpen = false,
   showVoiceSelector = false,
 }: FloatingGenerateBoxProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const selectedProfileId = useUIStore((state) => state.selectedProfileId);
   const setSelectedProfileId = useUIStore((state) => state.setSelectedProfileId);
   const setSelectedEngine = useUIStore((state) => state.setSelectedEngine);
@@ -346,7 +347,9 @@ export function FloatingGenerateBox({
       : profileUnsupported
         ? t('generation.button.unsupportedProfile')
         : speechBlocked
-          ? speech?.reason || t('readiness.status.needsAttention')
+          ? speech
+            ? readinessReason(speech, t)
+            : t('readiness.status.needsAttention')
           : activeCount > 0
             ? t('generation.button.addToQueue', { count: activeCount })
             : t('generation.button.generate');
@@ -760,9 +763,9 @@ export function FloatingGenerateBox({
                     <PresetVoicePicker engine={engine} engineName={engineName} />
                   </div>
                 )}
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   {showVoiceSelector && !presetOnly && (
-                    <div className="flex-1">
+                    <div className="min-w-[140px] flex-1">
                       <Select
                         value={selectedProfileId || ''}
                         onValueChange={(value) => setSelectedProfileId(value || null)}
@@ -792,7 +795,7 @@ export function FloatingGenerateBox({
                             .map((code) => ({ value: code, label: ALL_LANGUAGES[code] }))
                         : getLanguageOptionsForEngine(engine);
                       return (
-                        <FormItem className="flex-1 space-y-0">
+                        <FormItem className="min-w-[110px] flex-1 space-y-0">
                           <Select onValueChange={field.onChange} value={field.value}>
                             <FormControl>
                               <SelectTrigger className="h-8 text-xs bg-card border-border rounded-full hover:bg-background/50 transition-all">
@@ -802,7 +805,7 @@ export function FloatingGenerateBox({
                             <SelectContent side="top">
                               {engineLangs.map((lang) => (
                                 <SelectItem key={lang.value} value={lang.value} className="text-xs">
-                                  {lang.label}
+                                  {languageName(lang.value, i18n.language)}
                                 </SelectItem>
                               ))}
                             </SelectContent>
@@ -813,11 +816,11 @@ export function FloatingGenerateBox({
                     }}
                   />
 
-                  <FormItem className="flex-1 space-y-0">
+                  <FormItem className="min-w-[150px] flex-1 space-y-0">
                     <EngineModelSelector form={form} compact />
                   </FormItem>
 
-                  <FormItem className="flex-1 space-y-0">
+                  <FormItem className="min-w-[110px] flex-1 space-y-0">
                     <Select
                       value={selectedPresetId || 'none'}
                       onValueChange={(value) =>

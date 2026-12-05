@@ -1,5 +1,6 @@
 import { RouterProvider } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { apiClient } from '@/api/client';
 import type { HealthResponse } from '@/api/types';
 import { TOP_SAFE_AREA_PADDING } from '@/constants/ui';
@@ -51,28 +52,13 @@ function isPortInUseError(error: unknown): boolean {
 
 const SETUP_STATUS_TIMEOUT_MS = 5000;
 
-const LOADING_MESSAGES = [
-  'Warming up tensors...',
-  'Calibrating synthesizer engine...',
-  'Initializing voice models...',
-  'Loading neural networks...',
-  'Preparing audio pipelines...',
-  'Optimizing waveform generators...',
-  'Tuning frequency analyzers...',
-  'Building voice embeddings...',
-  'Configuring text-to-speech cores...',
-  'Syncing audio buffers...',
-  'Establishing model connections...',
-  'Preprocessing training data...',
-  'Validating voice samples...',
-  'Compiling inference engines...',
-  'Mapping phoneme sequences...',
-  'Aligning prosody parameters...',
-  'Activating speech synthesis...',
-  'Fine-tuning acoustic models...',
-  'Preparing voice cloning matrices...',
-  'Initializing Qwen TTS framework...',
-];
+// Plain words while the engine starts; it can take a while on first run.
+const LOADING_MESSAGE_KEYS = [
+  'startup.message1',
+  'startup.message2',
+  'startup.message3',
+  'startup.message4',
+] as const;
 
 function App() {
   useThemeSync();
@@ -88,6 +74,7 @@ function App() {
 }
 
 function MainApp() {
+  const { t } = useTranslation();
   const platform = usePlatform();
   const [serverReady, setServerReady] = useState(false);
   const [startupError, setStartupError] = useState<string | null>(null);
@@ -241,7 +228,7 @@ function MainApp() {
     }
 
     const interval = setInterval(() => {
-      setLoadingMessageIndex((prev) => (prev + 1) % LOADING_MESSAGES.length);
+      setLoadingMessageIndex((prev) => (prev + 1) % LOADING_MESSAGE_KEYS.length);
     }, 3000);
 
     return () => clearInterval(interval);
@@ -289,7 +276,7 @@ function MainApp() {
           </div>
           {startupError ? (
             <div className="animate-fade-in-delayed max-w-md mx-auto space-y-3">
-              <p className="text-lg font-medium text-destructive">Server startup failed</p>
+              <p className="text-lg font-medium text-destructive">{t('startup.failed')}</p>
               <p className="text-sm text-muted-foreground">{startupError}</p>
               <button
                 type="button"
@@ -301,13 +288,13 @@ function MainApp() {
                   window.location.reload();
                 }}
               >
-                Retry
+                {t('startup.retry')}
               </button>
             </div>
           ) : (
             <div className="animate-fade-in-delayed">
               <p className="text-lg font-medium text-muted-foreground">
-                {LOADING_MESSAGES[loadingMessageIndex]}
+                {t(LOADING_MESSAGE_KEYS[loadingMessageIndex])}
               </p>
             </div>
           )}

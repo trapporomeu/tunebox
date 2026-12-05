@@ -1,4 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
+import i18n from 'i18next';
 import { useEffect, useRef } from 'react';
 import { apiClient } from '@/api/client';
 import { ToastAction } from '@/kit/toast';
@@ -95,16 +96,16 @@ export function useGenerationProgress() {
                   queryClient.invalidateQueries({ queryKey: ['stories'] });
                   queryClient.invalidateQueries({ queryKey: ['stories', storyId] });
                   toast({
-                    title: 'Added to story',
+                    title: i18n.t('toast.addedToStory'),
                     description: data.duration
-                      ? `Audio generated (${data.duration.toFixed(2)}s) and added to story`
-                      : 'Audio generated and added to story',
+                      ? i18n.t('toast.addedToStoryDuration', { seconds: data.duration.toFixed(2) })
+                      : i18n.t('toast.addedToStoryDesc'),
                   });
                 })
                 .catch(() => {
                   toast({
-                    title: 'Generation complete',
-                    description: 'Audio generated but failed to add to story',
+                    title: i18n.t('toast.generationComplete'),
+                    description: i18n.t('toast.storyAddFailed'),
                     variant: 'destructive',
                   });
                 });
@@ -133,18 +134,21 @@ export function useGenerationProgress() {
 
             queryClient.refetchQueries({ queryKey: ['history'] });
 
-            const condensed = condenseError(data.error || 'An error occurred during generation');
+            const condensed = condenseError(data.error || i18n.t('toast.generationErrorDefault'));
             toast({
-              title: data.status === 'not_found' ? 'Generation not found' : 'Generation failed',
+              title:
+                data.status === 'not_found'
+                  ? i18n.t('toast.generationNotFound')
+                  : i18n.t('toast.generationFailed'),
               description: condensed.truncated
-                ? `${condensed.display}\n\n(${condensed.omitted} more characters — copy for the full error, or see Settings → Logs)`
+                ? `${condensed.display}\n\n${i18n.t('toast.errorMore', { count: condensed.omitted })}`
                 : condensed.display,
               variant: 'destructive',
               // Only offered when there is more to read than what is shown, so
               // the common short error keeps a plain toast.
               action: condensed.truncated ? (
                 <ToastAction
-                  altText="Copy the full error text"
+                  altText={i18n.t('toast.copyFullError')}
                   onClick={() => {
                     // Two ways this fails: the Clipboard API is absent outside
                     // a secure context (property access throws), or writeText
@@ -156,16 +160,15 @@ export function useGenerationProgress() {
                         await navigator.clipboard.writeText(condensed.full);
                       } catch {
                         toast({
-                          title: 'Could not copy',
-                          description:
-                            'Clipboard unavailable. The full error is in Settings → Logs.',
+                          title: i18n.t('toast.copyFailed'),
+                          description: i18n.t('toast.copyFailedDesc'),
                           variant: 'destructive',
                         });
                       }
                     })();
                   }}
                 >
-                  Copy
+                  {i18n.t('toast.copy')}
                 </ToastAction>
               ) : undefined,
             });

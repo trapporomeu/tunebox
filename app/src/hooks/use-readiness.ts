@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import type { TFunction } from 'i18next';
 import { useMemo } from 'react';
 import { apiClient } from '@/api/client';
 import type { CapabilityId, CapabilityReadiness } from '@/api/types';
@@ -10,6 +11,37 @@ export const READINESS_QUERY_KEY = ['readiness'] as const;
 /** A capability that can be used now: on disk (it loads on first use) or loading. */
 export function isCapabilityUsable(capability: CapabilityReadiness | undefined): boolean {
   return !capability || capability.state === 'ready' || capability.state === 'loading';
+}
+
+function sizeText(sizeMb: number | null | undefined) {
+  if (!sizeMb) return '';
+  return sizeMb >= 1024 ? ` (${(sizeMb / 1024).toFixed(1)} GB)` : ` (${sizeMb} MB)`;
+}
+
+/**
+ * Why a capability can't be used, in the interface language. Built from the
+ * readiness facts; the server's English `reason` keeps the technical detail.
+ */
+export function readinessReason(capability: CapabilityReadiness, t: TFunction): string {
+  const values = {
+    capability: t(`readiness.capability.${capability.id}`),
+    model: capability.display_name ?? capability.model_name ?? '',
+    size: sizeText(capability.size_mb),
+  };
+  switch (capability.state) {
+    case 'not_downloaded':
+      return t('readiness.reason.notDownloaded', values);
+    case 'downloading':
+      return t('readiness.reason.downloading', values);
+    case 'loading':
+      return t('readiness.reason.loading', values);
+    case 'needs_setup':
+      return t('readiness.reason.needsSetup', values);
+    case 'error':
+      return t('readiness.reason.error', values);
+    default:
+      return capability.reason ?? '';
+  }
 }
 
 /**

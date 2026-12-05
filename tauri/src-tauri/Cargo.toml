@@ -1,6 +1,6 @@
 [package]
 name = "tunebox"
-version = "0.8.0"
+version = "0.8.1"
 description = "A production-quality desktop app for Qwen3-TTS voice cloning and generation"
 authors = ["you"]
 license = ""
@@ -54,6 +54,9 @@ webkit2gtk = "2.0"
 [target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
 tauri-plugin-updater = "2.0"
 tauri-plugin-process = "2.0"
+# A second launch focuses the open window instead of starting another copy
+# that would fight the first one for the server port.
+tauri-plugin-single-instance = "2.0"
 # Observe-only global keyboard tap. Covers macOS, Windows, and Linux
 # (evdev) with left/right modifier fidelity, which the chord engine needs.
 # Vendored in vendor/keytap (copy of keytap 0.4.0) so the build does not

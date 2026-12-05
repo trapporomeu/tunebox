@@ -214,7 +214,14 @@ export function EngineModelSelector({ form, compact, selectedProfile }: EngineMo
   return (
     <Select value={selectValue} onValueChange={handleSelect}>
       <FormControl>
-        <SelectTrigger className={cn(triggerClass, '[&_[data-vram-hint]]:hidden')}>
+        <SelectTrigger
+          className={cn(
+            triggerClass,
+            '[&_[data-vram-hint]]:hidden',
+            // The compact trigger has room for the model name only.
+            compact && '[&_[data-licence]]:hidden whitespace-nowrap',
+          )}
+        >
           <SelectValue />
         </SelectTrigger>
       </FormControl>
@@ -234,10 +241,12 @@ export function EngineModelSelector({ form, compact, selectedProfile }: EngineMo
             >
               <span className="inline-flex items-center gap-1.5">
                 {opt.label}
-                <ModelLicenceBadge
-                  licence={modelsByName.get(opt.modelName)?.licence}
-                  commercialUse={modelsByName.get(opt.modelName)?.commercial_use}
-                />
+                <span data-licence className="inline-flex">
+                  <ModelLicenceBadge
+                    licence={modelsByName.get(opt.modelName)?.licence}
+                    commercialUse={modelsByName.get(opt.modelName)?.commercial_use}
+                  />
+                </span>
               </span>
               {unavailableReason && (
                 <span className="block text-xs text-muted-foreground">{unavailableReason}</span>

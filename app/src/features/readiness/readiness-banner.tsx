@@ -7,7 +7,12 @@ import {
 import { Link, useMatchRoute } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import type { CapabilityId, CapabilityReadiness } from '@/api/types';
-import { isCapabilityUsable, useReadiness, useReadinessDownload } from '@/hooks/use-readiness';
+import {
+  isCapabilityUsable,
+  readinessReason,
+  useReadiness,
+  useReadinessDownload,
+} from '@/hooks/use-readiness';
 import { useServerHealth } from '@/hooks/use-server';
 import { useCaptureSettings } from '@/hooks/use-settings';
 import { Button } from '@/kit/button';
@@ -35,13 +40,13 @@ function CapabilityBanner({ capability }: { capability: CapabilityReadiness }) {
           className={cn('h-4 w-4 shrink-0', isError ? 'text-destructive' : 'text-warning')}
         />
       )}
-      <span className="min-w-0 flex-1">
+      <span className="min-w-0 flex-1" title={capability.reason ?? undefined}>
         {isDownloading
           ? t('readiness.banner.downloading', {
               capability: t(`readiness.capability.${capability.id}`),
               model: capability.display_name,
             })
-          : capability.reason}
+          : readinessReason(capability, t)}
       </span>
       {isDownloading ? (
         <div className="flex items-center gap-2">

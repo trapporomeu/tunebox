@@ -34,7 +34,7 @@ import { BOTTOM_SAFE_AREA_PADDING } from '@/constants/ui';
 import { CapturePill } from '@/features/dictation/capture-pill';
 import { useCaptureRecordingSession } from '@/hooks/use-capture-recording-session';
 import { useDictationReadiness } from '@/hooks/use-dictation-readiness';
-import { isCapabilityUsable, useReadiness } from '@/hooks/use-readiness';
+import { isCapabilityUsable, readinessReason, useReadiness } from '@/hooks/use-readiness';
 import { useCaptureSettings } from '@/hooks/use-settings';
 import {
   AlertDialog,
@@ -170,12 +170,15 @@ export function CapturesTab() {
   const toggleToTalkKeys = captureSettings?.chord_toggle_to_talk_keys ?? [];
   const readiness = useDictationReadiness();
   const capabilityReadiness = useReadiness();
+  const blockingCapability = [
+    capabilityReadiness.get('dictation'),
+    readiness.autoRefine ? capabilityReadiness.get('writing_help') : undefined,
+  ].find((c) => c && !isCapabilityUsable(c));
   const dictateBlockedReason = readiness.canRecord
     ? null
-    : ([
-        capabilityReadiness.get('dictation'),
-        readiness.autoRefine ? capabilityReadiness.get('writing_help') : undefined,
-      ].find((c) => c && !isCapabilityUsable(c))?.reason ?? t('readiness.dictate.needsSetup'));
+    : blockingCapability
+      ? readinessReason(blockingCapability, t)
+      : t('readiness.dictate.needsSetup');
 
   const session = useCaptureRecordingSession({
     onCaptureCreated: (capture) => setSelectedId(capture.id),

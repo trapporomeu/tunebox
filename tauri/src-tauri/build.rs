@@ -180,10 +180,10 @@ fn main() {
         }
     }
 
-    // Ensure all resource files exist so Tauri's bundler doesn't fail.
-    // On non-macOS these are always stubs. On macOS, actool may not produce
-    // Assets.car if the Xcode version doesn't support the .icon format.
-    {
+    // The macOS bundle lists these resources (tauri.macos.conf.json), so
+    // make sure they exist: actool may not produce Assets.car if the Xcode
+    // version doesn't support the .icon format. Other systems don't ship them.
+    if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("macos") {
         let required = ["Assets.car", "tunebox.icns", "partial.plist"];
         for name in required {
             let path = format!("{}/{}", gen_dir, name);

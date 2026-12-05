@@ -1615,17 +1615,18 @@ async fn debug_clipboard_roundtrip(
 /// Final step of the main-window close flow, after the frontend has had its
 /// chance to stop the server.
 ///
-/// On Linux, closing the main window must exit the process: the hidden dictate
-/// pill webview is still a window, so Tauri would otherwise keep running with
-/// no UI, the backend already stopped, and `speak_monitor` retrying
-/// `/events/speak` every 30 s (#1040). On macOS and Windows the window just
-/// closes, as before, so "Keep server running" plus the global hotkey keep
-/// dictation available without the main window.
+/// On Linux and Windows, closing the main window must exit the process: the
+/// hidden dictate pill webview is still a window, so Tauri would otherwise
+/// keep running with no UI and no way to reopen it, the backend already
+/// stopped, and `speak_monitor` retrying `/events/speak` every 30 s (#1040).
+/// Opening the app again would then start a second copy. "Keep server
+/// running" still leaves the server up, through the exit handler. On macOS
+/// the window just closes, as before: the Dock reopens it.
 fn finish_main_window_close(window: &tauri::Window) {
-    if cfg!(target_os = "linux") {
-        window.app_handle().exit(0);
-    } else {
+    if cfg!(target_os = "macos") {
         window.close().ok();
+    } else {
+        window.app_handle().exit(0);
     }
 }
 
@@ -1671,7 +1672,17 @@ pub fn run() {
     #[cfg(target_os = "linux")]
     default_webkit_renderer();
 
-    tauri::Builder::default()
+    let builder = tauri::Builder::default();
+    // Registered first, as the plugin requires.
+    #[cfg(desktop)]
+    let builder = builder.plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
+        if let Some(window) = app.get_webview_window("main") {
+            window.unminimize().ok();
+            window.show().ok();
+            window.set_focus().ok();
+        }
+    }));
+    builder
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_shell::init())

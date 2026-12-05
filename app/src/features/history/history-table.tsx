@@ -368,7 +368,7 @@ export function HistoryTable() {
     } catch (error) {
       toast({
         title: t('history.toast.favoriteFailed'),
-        description: error instanceof Error ? error.message : 'Unknown error',
+        description: error instanceof Error ? error.message : t('common.unknownError'),
         variant: 'destructive',
       });
     }
@@ -412,11 +412,11 @@ export function HistoryTable() {
       }
 
       setEffectsDialogOpen(false);
-      toast({ title: 'Effects applied', description: 'A new version has been created.' });
+      toast({ title: t('toast.effectsApplied'), description: t('toast.newVersionCreated') });
     } catch (error) {
       toast({
         title: t('history.toast.effectsFailed'),
-        description: error instanceof Error ? error.message : 'Unknown error',
+        description: error instanceof Error ? error.message : t('common.unknownError'),
         variant: 'destructive',
       });
     } finally {
@@ -431,7 +431,7 @@ export function HistoryTable() {
     } catch (error) {
       toast({
         title: t('history.toast.versionFailed'),
-        description: error instanceof Error ? error.message : 'Unknown error',
+        description: error instanceof Error ? error.message : t('common.unknownError'),
         variant: 'destructive',
       });
     }
@@ -457,13 +457,13 @@ export function HistoryTable() {
             fileInputRef.current.value = '';
           }
           toast({
-            title: 'Generation imported',
-            description: data.message || 'Generation imported successfully',
+            title: t('toast.generationImported'),
+            description: data.message || t('toast.generationImportedDesc'),
           });
         },
         onError: (error) => {
           toast({
-            title: 'Failed to import generation',
+            title: t('toast.importFailed'),
             description: error.message,
             variant: 'destructive',
           });
@@ -499,7 +499,7 @@ export function HistoryTable() {
         setClearFailedDialogOpen(false);
         toast({
           title: t('history.toast.clearFailedError'),
-          description: error instanceof Error ? error.message : 'Unknown error',
+          description: error instanceof Error ? error.message : t('common.unknownError'),
           variant: 'destructive',
         });
       },

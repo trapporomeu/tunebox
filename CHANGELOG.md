@@ -6,6 +6,21 @@ GitHub release notes.
 
 ## [Unreleased]
 
+## [0.8.1]
+
+- Closing the window on Windows now really closes Tunebox. Before, it kept
+  running hidden, and opening it again started a second copy.
+- Opening Tunebox while it is already open brings the open window forward.
+- The startup screen, the "not ready" messages in Captures and Generate, the
+  notices and the speech language names now follow the app language.
+- New speech starts in the app language when no voice is chosen yet.
+- The Voices page shows a message and a button when there are no voices.
+- The Generate box controls no longer squeeze at the default window size,
+  and the Settings search box no longer gets cut off.
+- Logs color only warnings and errors, not every line.
+- The Windows installer has the Tunebox icon and no longer ships empty Mac
+  files.
+
 ## [0.8.0]
 
 - New look: rounded, calmer interface with its own colors, icon and symbol.

@@ -1,0 +1,9 @@
+{
+  "bundle": {
+    "resources": {
+      "gen/Assets.car": "./",
+      "gen/tunebox.icns": "./",
+      "gen/partial.plist": "./"
+    }
+  }
+}

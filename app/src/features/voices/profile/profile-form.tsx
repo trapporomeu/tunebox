@@ -777,9 +777,9 @@ export function ProfileForm() {
               });
             } catch (avatarError) {
               toast({
-                title: 'Avatar upload failed',
+                title: t('toast.avatarFailed'),
                 description:
-                  avatarError instanceof Error ? avatarError.message : 'Failed to upload avatar',
+                  avatarError instanceof Error ? avatarError.message : t('toast.avatarFailedDesc'),
                 variant: 'destructive',
               });
             }

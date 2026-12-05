@@ -1,4 +1,9 @@
-import { Plus, MagnifyingGlass as Search, Sparkle as Sparkles } from '@phosphor-icons/react';
+import {
+  Microphone,
+  Plus,
+  MagnifyingGlass as Search,
+  Sparkle as Sparkles,
+} from '@phosphor-icons/react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -159,6 +164,22 @@ export function VoicesTab() {
               ))}
             </TableBody>
           </Table>
+          {filteredProfiles.length === 0 && (
+            <div className="flex flex-col items-center gap-3 px-8 py-16 text-center">
+              <div className="flex size-12 items-center justify-center rounded-2xl bg-muted">
+                <Microphone className="size-6 text-muted-foreground" />
+              </div>
+              <p className="text-sm text-muted-foreground">
+                {search.trim() ? t('voicesTab.noMatch') : t('voicesTab.empty')}
+              </p>
+              {!search.trim() && (
+                <Button onClick={() => setDialogOpen(true)}>
+                  <Plus className="h-4 w-4 mr-2" />
+                  {t('voicesTab.newVoice')}
+                </Button>
+              )}
+            </div>
+          )}
         </div>
       </div>
 

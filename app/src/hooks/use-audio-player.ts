@@ -1,3 +1,4 @@
+import i18n from 'i18next';
 import { useRef, useState } from 'react';
 import { useToast } from '@/kit/use-toast';
 
@@ -32,8 +33,8 @@ export function useAudioPlayer() {
       audio.addEventListener('error', () => {
         setIsPlaying(false);
         toast({
-          title: 'Playback error',
-          description: 'Failed to play audio file',
+          title: i18n.t('toast.playbackError'),
+          description: i18n.t('toast.playbackErrorDesc'),
           variant: 'destructive',
         });
         if (audioRef.current) {

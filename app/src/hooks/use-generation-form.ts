@@ -1,5 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQueryClient } from '@tanstack/react-query';
+import i18n from 'i18next';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
 import type { EffectConfig } from '@/api/types';
@@ -42,6 +43,12 @@ interface UseGenerationFormOptions {
   getEffectsChain?: () => EffectConfig[] | undefined;
 }
 
+/** The interface language, when the voice engines know it; else English. */
+function interfaceSpeechLanguage(): LanguageCode {
+  const base = (i18n.language ?? 'en').split('-')[0];
+  return (LANGUAGE_CODES as string[]).includes(base) ? (base as LanguageCode) : 'en';
+}
+
 export function useGenerationForm(options: UseGenerationFormOptions = {}) {
   const { toast } = useToast();
   const generation = useGeneration();
@@ -59,7 +66,7 @@ export function useGenerationForm(options: UseGenerationFormOptions = {}) {
     resolver: zodResolver(generationSchema),
     defaultValues: {
       text: '',
-      language: 'en',
+      language: interfaceSpeechLanguage(),
       seed: undefined,
       modelSize: selectedModelSize ?? '1.7B',
       instruct: '',
@@ -75,8 +82,8 @@ export function useGenerationForm(options: UseGenerationFormOptions = {}) {
   ): Promise<void> {
     if (!selectedProfileId) {
       toast({
-        title: 'No profile selected',
-        description: 'Please select a voice profile from the cards above.',
+        title: i18n.t('toast.noProfile'),
+        description: i18n.t('toast.noProfileDesc'),
         variant: 'destructive',
       });
       return;
@@ -124,8 +131,8 @@ export function useGenerationForm(options: UseGenerationFormOptions = {}) {
     } catch (error) {
       queryClient.invalidateQueries({ queryKey: READINESS_QUERY_KEY });
       toast({
-        title: 'Generation failed',
-        description: error instanceof Error ? error.message : 'Failed to generate audio',
+        title: i18n.t('toast.generationFailed'),
+        description: error instanceof Error ? error.message : i18n.t('toast.generationFailedDesc'),
         variant: 'destructive',
       });
     }

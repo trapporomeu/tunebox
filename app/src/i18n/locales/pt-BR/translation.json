@@ -33,6 +33,13 @@
     },
     "dictate": {
       "needsSetup": "O ditado precisa de configuração. Siga a lista desta página."
+    },
+    "reason": {
+      "notDownloaded": "{{capability}} ainda não está pronto: falta baixar o {{model}}{{size}}.",
+      "downloading": "{{capability}} ainda não está pronto: baixando o {{model}}.",
+      "loading": "Carregando o {{model}}.",
+      "needsSetup": "{{capability}} ainda não está pronto: o {{model}} não roda neste computador.",
+      "error": "{{capability}} ainda não está pronto: o {{model}} deu um problema. Veja em Configurações → Logs."
     }
   },
   "common": {
@@ -221,7 +228,9 @@
       "samples": "Amostras",
       "effects": "Efeitos",
       "channels": "Canais"
-    }
+    },
+    "empty": "Nenhuma voz ainda. Crie a primeira para começar.",
+    "noMatch": "Nenhuma voz encontrada com essa busca."
   },
   "voiceInspector": {
     "loading": "Carregando…",
@@ -2143,5 +2152,58 @@
     "trimEnd": "Cortar o fim",
     "zoomLeft": "Zoom pela borda esquerda",
     "zoomRight": "Zoom pela borda direita"
+  },
+  "startup": {
+    "message1": "Ligando o motor de voz…",
+    "message2": "Preparando os modelos de voz…",
+    "message3": "Quase pronto…",
+    "message4": "A primeira abertura pode levar um minuto.",
+    "failed": "O motor de voz não conseguiu ligar",
+    "retry": "Tentar de novo"
+  },
+  "toast": {
+    "effectsApplied": "Efeitos aplicados",
+    "newVersionCreated": "Uma nova versão foi criada.",
+    "generationImported": "Geração importada",
+    "generationImportedDesc": "Geração importada com sucesso",
+    "importFailed": "Não foi possível importar a geração",
+    "cloudConnected": "Conectado ao Tunebox Cloud",
+    "cloudLinkedAs": "Vinculado como {{name}}.",
+    "thisDevice": "este dispositivo",
+    "signInTimedOut": "O login expirou",
+    "signInTimedOutDesc": "O login no navegador não foi concluído. Tente de novo.",
+    "continueInBrowser": "Continue no navegador",
+    "continueInBrowserDesc": "Autorize este dispositivo e volte aqui.",
+    "signInFailed": "Não foi possível iniciar o login",
+    "disconnected": "Desconectado",
+    "disconnectedDesc": "Este dispositivo não está mais vinculado. A chave continua válida até ser revogada na sua conta.",
+    "disconnectFailed": "Não foi possível desconectar",
+    "serverUrlUpdated": "Endereço do servidor atualizado",
+    "connectedTo": "Conectado a {{url}}",
+    "settingUpdated": "Configuração atualizada",
+    "keepRunningOn": "O servidor continua ligado quando o app fechar",
+    "keepRunningOff": "O servidor desliga quando o app fechar",
+    "networkOn": "Acesso pela rede ligado. Reinicie o app para aplicar.",
+    "networkOff": "Acesso pela rede desligado. Reinicie o app para aplicar.",
+    "avatarFailed": "Não foi possível enviar a foto",
+    "avatarFailedDesc": "Falha ao enviar a foto",
+    "playbackError": "Erro ao tocar",
+    "playbackErrorDesc": "Não foi possível tocar o arquivo de áudio",
+    "noProfile": "Nenhuma voz escolhida",
+    "noProfileDesc": "Escolha uma voz acima primeiro.",
+    "generationFailed": "A geração falhou",
+    "generationFailedDesc": "Não foi possível gerar o áudio",
+    "generationErrorDefault": "Ocorreu um erro na geração",
+    "generationNotFound": "Geração não encontrada",
+    "generationComplete": "Geração concluída",
+    "addedToStory": "Adicionado à história",
+    "addedToStoryDuration": "Áudio gerado ({{seconds}}s) e adicionado à história",
+    "addedToStoryDesc": "Áudio gerado e adicionado à história",
+    "storyAddFailed": "O áudio foi gerado, mas não entrou na história",
+    "errorMore": "(mais {{count}} caracteres: copie para ver o erro inteiro, ou veja em Configurações → Logs)",
+    "copy": "Copiar",
+    "copyFullError": "Copiar o texto inteiro do erro",
+    "copyFailed": "Não foi possível copiar",
+    "copyFailedDesc": "Área de transferência indisponível. O erro inteiro está em Configurações → Logs."
   }
 }

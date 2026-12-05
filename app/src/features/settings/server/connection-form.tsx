@@ -1,5 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CircleNotch as Loader2, XCircle } from '@phosphor-icons/react';
+import i18n from 'i18next';
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
@@ -57,8 +58,8 @@ export function ConnectionForm() {
     setServerUrl(data.serverUrl);
     form.reset(data);
     toast({
-      title: 'Server URL updated',
-      description: `Connected to ${data.serverUrl}`,
+      title: i18n.t('toast.serverUrlUpdated'),
+      description: i18n.t('toast.connectedTo', { url: data.serverUrl }),
     });
   }
 
@@ -132,10 +133,10 @@ export function ConnectionForm() {
                   console.error('Failed to sync setting to Rust:', error);
                 });
                 toast({
-                  title: 'Setting updated',
+                  title: i18n.t('toast.settingUpdated'),
                   description: checked
-                    ? 'Server will continue running when app closes'
-                    : 'Server will stop when app closes',
+                    ? i18n.t('toast.keepRunningOn')
+                    : i18n.t('toast.keepRunningOff'),
                 });
               }}
             />
@@ -164,10 +165,8 @@ export function ConnectionForm() {
                 onCheckedChange={(checked: boolean) => {
                   setMode(checked ? 'remote' : 'local');
                   toast({
-                    title: 'Setting updated',
-                    description: checked
-                      ? 'Network access enabled. Restart the app to apply.'
-                      : 'Network access disabled. Restart the app to apply.',
+                    title: i18n.t('toast.settingUpdated'),
+                    description: checked ? i18n.t('toast.networkOn') : i18n.t('toast.networkOff'),
                   });
                 }}
               />

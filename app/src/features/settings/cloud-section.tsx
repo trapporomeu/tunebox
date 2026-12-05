@@ -1,5 +1,6 @@
 import { Cloud, CircleNotch as Loader2 } from '@phosphor-icons/react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import i18n from 'i18next';
 import { useEffect, useState } from 'react';
 import { apiClient } from '@/api/client';
 import { Button } from '@/kit/button';
@@ -27,8 +28,10 @@ export function CloudSection() {
     if (connected && polling) {
       setPolling(false);
       toast({
-        title: 'Connected to Tunebox Cloud',
-        description: `Linked as ${status?.device_name ?? 'this device'}.`,
+        title: i18n.t('toast.cloudConnected'),
+        description: i18n.t('toast.cloudLinkedAs', {
+          name: status?.device_name ?? i18n.t('toast.thisDevice'),
+        }),
       });
     }
   }, [connected, polling, status?.device_name, toast]);
@@ -41,8 +44,8 @@ export function CloudSection() {
     const timeoutId = window.setTimeout(() => {
       setPolling(false);
       toast({
-        title: 'Sign-in timed out',
-        description: 'The browser sign-in was not completed. Try again.',
+        title: i18n.t('toast.signInTimedOut'),
+        description: i18n.t('toast.signInTimedOutDesc'),
         variant: 'destructive',
       });
     }, 120_000);
@@ -54,13 +57,13 @@ export function CloudSection() {
     onSuccess: () => {
       setPolling(true);
       toast({
-        title: 'Continue in your browser',
-        description: 'Authorize this device, then return here.',
+        title: i18n.t('toast.continueInBrowser'),
+        description: i18n.t('toast.continueInBrowserDesc'),
       });
     },
     onError: (error: Error) =>
       toast({
-        title: 'Could not start sign-in',
+        title: i18n.t('toast.signInFailed'),
         description: error.message,
         variant: 'destructive',
       }),
@@ -71,13 +74,16 @@ export function CloudSection() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['cloud-status'] });
       toast({
-        title: 'Disconnected',
-        description:
-          'This device is no longer linked. The key stays valid until revoked in your account.',
+        title: i18n.t('toast.disconnected'),
+        description: i18n.t('toast.disconnectedDesc'),
       });
     },
     onError: (error: Error) =>
-      toast({ title: 'Could not disconnect', description: error.message, variant: 'destructive' }),
+      toast({
+        title: i18n.t('toast.disconnectFailed'),
+        description: error.message,
+        variant: 'destructive',
+      }),
   });
 
   const busy = startLogin.isPending || polling;
