@@ -11,7 +11,7 @@ import { useChordSync } from '@/hooks/use-chord-sync';
 import { useThemeSync } from '@/hooks/use-theme-sync';
 import { usePlatform } from '@/platform/context';
 import { BrandSeal } from '@/shell/brand-mark';
-import { TitleBarDragRegion } from '@/shell/title-bar-drag-region';
+import { TitleBar } from '@/shell/title-bar';
 import { useLogStore } from '@/state/log';
 import { getDefaultServerUrl, isLoopbackTuneboxServerUrl, useServerStore } from '@/state/server';
 import { useSetupStore } from '@/state/setup';
@@ -269,7 +269,7 @@ function MainApp() {
           TOP_SAFE_AREA_PADDING,
         )}
       >
-        <TitleBarDragRegion />
+        <TitleBar />
         <div className="text-center space-y-6">
           <div className="flex justify-center">
             <BrandSeal label="Tunebox" className="size-32 animate-fade-in-scale" />

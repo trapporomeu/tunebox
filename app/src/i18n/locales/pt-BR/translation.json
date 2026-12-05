@@ -2205,5 +2205,11 @@
     "copyFullError": "Copiar o texto inteiro do erro",
     "copyFailed": "Não foi possível copiar",
     "copyFailedDesc": "Área de transferência indisponível. O erro inteiro está em Configurações → Logs."
+  },
+  "window": {
+    "minimize": "Minimizar",
+    "maximize": "Maximizar",
+    "restore": "Restaurar",
+    "close": "Fechar"
   }
 }

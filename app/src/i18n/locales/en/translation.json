@@ -2206,5 +2206,11 @@
     "copyFullError": "Copy the full error text",
     "copyFailed": "Could not copy",
     "copyFailedDesc": "Clipboard unavailable. The full error is in Settings → Logs."
+  },
+  "window": {
+    "minimize": "Minimize",
+    "maximize": "Maximize",
+    "restore": "Restore",
+    "close": "Close"
   }
 }

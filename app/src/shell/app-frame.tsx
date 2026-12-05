@@ -6,7 +6,7 @@ import { StoryTrackEditor } from '@/features/stories/story-track-editor';
 import { useStory } from '@/hooks/use-stories';
 import { useStoryStore } from '@/state/story';
 import { cn } from '@/utils/cn';
-import { TitleBarDragRegion } from './title-bar-drag-region';
+import { TitleBar } from './title-bar';
 
 interface AppFrameProps {
   children: React.ReactNode;
@@ -26,7 +26,7 @@ export function AppFrame({ children }: AppFrameProps) {
     <div
       className={cn('h-screen bg-background flex flex-col overflow-hidden', TOP_SAFE_AREA_PADDING)}
     >
-      <TitleBarDragRegion />
+      <TitleBar />
       <AudioKeepAlive />
       {children}
       {showTrackEditor ? (

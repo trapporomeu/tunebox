@@ -6,8 +6,8 @@ const isWindows = typeof navigator !== 'undefined' && navigator.userAgent.includ
 
 /**
  * Top safe area padding - height of the drag region bar
- * On macOS this accounts for the overlay titlebar (48px).
- * On Windows the native title bar is outside the webview, so no padding is needed.
+ * On macOS this accounts for the overlay titlebar (48px). On Windows the app
+ * draws its own window buttons in a 32px strip (shell/title-bar.tsx).
  */
 export const TOP_SAFE_AREA_PADDING = isWindows ? 'pt-8' : 'pt-12';
 

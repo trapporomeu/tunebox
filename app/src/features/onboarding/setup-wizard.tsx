@@ -9,7 +9,7 @@ import { TOP_SAFE_AREA_PADDING } from '@/constants/ui';
 import { Button } from '@/kit/button';
 import { router } from '@/router';
 import { BrandSeal } from '@/shell/brand-mark';
-import { TitleBarDragRegion } from '@/shell/title-bar-drag-region';
+import { TitleBar } from '@/shell/title-bar';
 import { useSetupStore } from '@/state/setup';
 import { useUIStore } from '@/state/ui';
 import { cn } from '@/utils/cn';
@@ -176,7 +176,7 @@ export function SetupWizard() {
     <div
       className={cn('h-screen bg-background flex flex-col overflow-hidden', TOP_SAFE_AREA_PADDING)}
     >
-      <TitleBarDragRegion />
+      <TitleBar />
       <div className="flex flex-1 min-h-0">
         <aside className="w-64 shrink-0 border-r border-border bg-sidebar px-6 py-8 flex flex-col gap-8">
           <div className="flex items-center gap-3">

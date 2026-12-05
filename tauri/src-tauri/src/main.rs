@@ -1805,6 +1805,10 @@ pub fn run() {
             #[cfg(windows)]
             if let Some(window) = app.get_webview_window("main") {
                 allow_app_microphone(&window);
+                // The app draws its own minimize, maximize and close buttons
+                // over the page (WindowControls), so the Windows title bar
+                // goes away. Resizing from the edges and the shadow stay.
+                window.set_decorations(false).ok();
             }
 
             // The recovery dialog lives in the main window. Bring it forward
