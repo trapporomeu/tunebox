@@ -33,12 +33,12 @@ The two cloud incumbents sit on opposite halves of the voice I/O loop — Eleven
 - **Expressive speech** — paralinguistic tags like `[laugh]`, `[sigh]`, `[gasp]` via Chatterbox Turbo; natural-language delivery control via Qwen CustomVoice; voices described in plain language via Qwen VoiceDesign and OmniVoice
 - **Unlimited length** — auto-chunking with crossfade for scripts, articles, and chapters
 - **Stories editor** — multi-track timeline for conversations, podcasts, and narratives
-- **Voice input** — global dictation hotkey with push-to-talk and toggle modes, accessibility-verified auto-paste on macOS, in-app mic on every text field, Whisper-based STT
+- **Voice input** — global dictation hotkey with push-to-talk and toggle modes, auto-paste into the focused app on Windows, in-app mic on every text field, Whisper-based STT
 - **Agent voice output** — one tool call (`tunebox_speak`) and any MCP-aware agent (Claude Code, Cursor, Cline) speaks to you in a voice you've cloned
 - **Voice personalities** — attach a free-form persona to any voice profile, then Compose, Rewrite, or Respond via a bundled local LLM — agents can invoke the same modes over MCP
 - **API-first** — REST API plus a built-in MCP server for integrating voice I/O into your own apps and agents
 - **Native performance** — built with Tauri (Rust), not Electron
-- **Runs everywhere** — macOS (MLX/Metal), Windows (CUDA), Linux (CUDA or ROCm), Docker. Installers ship CPU, CUDA and Linux ROCm; Intel Arc works only from source with an XPU build of PyTorch
+- **Runs on Windows and Linux** — Windows (CUDA), Linux (CUDA or ROCm), Docker. Installers ship CPU, CUDA and Linux ROCm; Intel Arc works only from source with an XPU build of PyTorch
 
 ---
 
@@ -46,8 +46,6 @@ The two cloud incumbents sit on opposite halves of the voice I/O loop — Eleven
 
 | Platform              | Download                                               |
 | --------------------- | ------------------------------------------------------ |
-| macOS (Apple Silicon) | [Download DMG](https://github.com/trapporomeu/tunebox/releases/latest) |
-| macOS (Intel)         | [Download DMG](https://github.com/trapporomeu/tunebox/releases/latest) |
 | Windows               | [Download MSI](https://github.com/trapporomeu/tunebox/releases/latest) |
 | Linux (x86_64)        | [AppImage or deb](https://github.com/trapporomeu/tunebox/releases/latest)  |
 | Docker                | `docker compose up`                                    |
@@ -76,7 +74,7 @@ Nine TTS engines with different strengths, switchable per-generation:
 | **Chatterbox Turbo**        | English   | Fast 350M model with paralinguistic emotion/sound tags                                                                                   |
 | **TADA** (1B / 3B)          | 10        | HumeAI speech-language model — 700s+ coherent audio, text-acoustic dual alignment                                                        |
 | **Kokoro**                  | 8         | 54 curated preset voices, tiny 82M model, fast CPU inference                                                                             |
-| **OmniVoice**               | 23        | Zero-shot cloning and attribute-based voice design (gender, age, pitch, accent). Non-commercial (CC-BY-NC) weights, opt-in; not available on Intel Macs |
+| **OmniVoice**               | 23        | Zero-shot cloning and attribute-based voice design (gender, age, pitch, accent). Non-commercial (CC-BY-NC) weights, opt-in |
 
 ### Emotions & Paralinguistic Tags
 
@@ -155,18 +153,17 @@ Multi-voice timeline editor for conversations, podcasts, and narratives.
 
 ### Global Dictation & Voice Input
 
-The other half of the voice I/O loop. Hold a hotkey anywhere on your system, speak, release — on macOS the transcript pastes straight into the focused text field. Or hit the mic on any Tunebox text input and dictate directly into the app.
+The other half of the voice I/O loop. Hold a hotkey anywhere on your system, speak, release — on Windows the transcript pastes straight into the focused text field. Or hit the mic on any Tunebox text input and dictate directly into the app.
 
 - **Configurable chord bindings** — hold-to-speak and tap-to-toggle chords, each rebindable in the in-app chord picker. Holding push-to-talk and tapping `Space` mid-hold upgrades into a toggle session without a gap in audio
-- **Target-aware paste (macOS)** — accessibility-verified injection into the focused text field, with atomic clipboard save/restore so your clipboard isn't clobbered
-- **First-run permissions UX** — in-app gates walk you through the macOS Accessibility and Input Monitoring grants with deep-links to System Settings
+- **Target-aware paste (Windows)** — pastes into the text field you had focused, with atomic clipboard save/restore so your clipboard isn't clobbered
 - **In-app mic button** on every Tunebox text field — generation form, profile descriptions, story titles, anywhere you'd type
 - **LLM refinement** — optional cleanup of ums, stutters, and false starts before paste
 - **On-screen pill** — floating overlay surfacing `recording`, `transcribing`, `refining`, and `speaking` states. Same pill agents use when they speak to you, so there's one mental model for both directions of the loop
 
 ### Speech-to-Text
 
-Tunebox runs OpenAI Whisper for transcription — the same model that backs dictation, the Captures tab, and the `/transcribe` API. Running on MLX (Apple Silicon) or PyTorch (CUDA / ROCm / DirectML / CPU) depending on your platform.
+Tunebox runs OpenAI Whisper for transcription — the same model that backs dictation, the Captures tab, and the `/transcribe` API. Running on PyTorch (CUDA / ROCm / DirectML / CPU) depending on your platform.
 
 | Size                          | Notes                                              |
 | ----------------------------- | -------------------------------------------------- |
@@ -213,7 +210,7 @@ Attach a free-form personality to any voice profile — who this voice is, how t
 
 Agents can reach the same rewrite path over MCP by passing `personality: true` to `tunebox_speak`, turning the tool into a text-in → personality-LLM → TTS pipeline. The same LLM backs dictation's refinement step — one LLM in the app, one model cache, one GPU-memory footprint.
 
-**Local LLM options:** Qwen3 0.6B / 1.7B / 4B, sharing the TTS runtime (MLX on Apple Silicon, PyTorch elsewhere).
+**Local LLM options:** Qwen3 0.6B / 1.7B / 4B, sharing the TTS runtime (PyTorch).
 
 Use cases: agent dev loops (dictate a question, hear the answer in a cloned voice), interactive characters for games and narrative tools, speech assistance for people who can't speak in their original voice.
 
@@ -228,7 +225,6 @@ Use cases: agent dev loops (dictate a question, hear the answer in a cloned voic
 
 | Platform                 | Backend        | Notes                                          |
 | ------------------------ | -------------- | ---------------------------------------------- |
-| macOS (Apple Silicon)    | MLX (Metal)    | 4-5x faster via Metal GPU acceleration         |
 | Windows (NVIDIA)         | PyTorch (CUDA) | Auto-downloads CUDA binary from within the app |
 | Linux (NVIDIA)           | PyTorch (CUDA) | Auto-downloads native Linux CUDA binary from within the app |
 | Linux (AMD)              | PyTorch (ROCm) | Downloads native Linux ROCm binary in-app; auto-configures HSA_OVERRIDE_GFX_VERSION |
@@ -302,7 +298,7 @@ claude mcp add --transport http tunebox \
 {
   "mcpServers": {
     "tunebox": {
-      "command": "/Applications/Tunebox.app/Contents/MacOS/tunebox-mcp",
+      "command": "C:\Program Files\Tunebox\tunebox-mcp.exe",
       "env": { "TUNEBOX_CLIENT_ID": "claude-desktop" }
     }
   }
@@ -380,7 +376,7 @@ just dev     # starts backend + desktop app
 
 Install [just](https://github.com/casey/just): `brew install just` or `cargo install just`. Run `just --list` to see all commands.
 
-**Prerequisites:** [Bun](https://bun.sh), [Rust](https://rustup.rs), [Python 3.12](https://python.org), [Tauri Prerequisites](https://v2.tauri.app/start/prerequisites/), and [Xcode](https://developer.apple.com/xcode/) on macOS.
+**Prerequisites:** [Bun](https://bun.sh), [Rust](https://rustup.rs), [Python 3.12](https://python.org), [Tauri Prerequisites](https://v2.tauri.app/start/prerequisites/).
 
 The repo ships a pre-wired `.mcp.json` at the root — running Claude Code inside this checkout picks up the Tunebox MCP tools automatically once the dev app is running.
 

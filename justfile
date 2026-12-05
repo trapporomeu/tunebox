@@ -343,10 +343,10 @@ build-server: _ensure-venv
 [linux]
 build-server-cuda: _ensure-venv
     PATH="{{ venv_bin }}:$PATH" {{ python }} backend/build_binary.py --cuda
-    rm -rf "${XDG_DATA_HOME:-$HOME/.local/share}/sh.tunebox.app/backends/cuda"
-    mkdir -p "${XDG_DATA_HOME:-$HOME/.local/share}/sh.tunebox.app/backends/cuda"
-    cp -a backend/dist/tunebox-server-cuda/. "${XDG_DATA_HOME:-$HOME/.local/share}/sh.tunebox.app/backends/cuda/"
-    chmod +x "${XDG_DATA_HOME:-$HOME/.local/share}/sh.tunebox.app/backends/cuda/tunebox-server-cuda"
+    rm -rf "${XDG_DATA_HOME:-$HOME/.local/share}/com.trapporomeu.tunebox/backends/cuda"
+    mkdir -p "${XDG_DATA_HOME:-$HOME/.local/share}/com.trapporomeu.tunebox/backends/cuda"
+    cp -a backend/dist/tunebox-server-cuda/. "${XDG_DATA_HOME:-$HOME/.local/share}/com.trapporomeu.tunebox/backends/cuda/"
+    chmod +x "${XDG_DATA_HOME:-$HOME/.local/share}/com.trapporomeu.tunebox/backends/cuda/tunebox-server-cuda"
 
 # Build CUDA server binary and place in app data dir for local testing
 [windows]
@@ -355,7 +355,7 @@ build-server-cuda: _ensure-venv
     $env:PATH = "{{ venv_bin }};$env:PATH"; \
     & "{{ python }}" backend/build_binary.py --cuda; \
     if ($LASTEXITCODE -ne 0) { throw "build_binary.py --cuda failed with exit code $LASTEXITCODE" }; \
-    $dest = "$env:APPDATA/sh.tunebox.app/backends/cuda"; \
+    $dest = "$env:APPDATA/com.trapporomeu.tunebox/backends/cuda"; \
     if (Test-Path $dest) { Remove-Item -Recurse -Force $dest }; \
     New-Item -ItemType Directory -Path $dest -Force | Out-Null; \
     Copy-Item "backend/dist/tunebox-server-cuda/*" $dest -Recurse -Force; \

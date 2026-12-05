@@ -76,7 +76,7 @@ def test_redacts_bearer_and_keeps_the_word(text):
         "model chatterbox-turbo and kokoro-82m ready",
         "generation 3f2b6a1e-9c4d-4e8a-b7f1-2a9c0d4e6f81 complete",
         "wrote /home/user/.cache/huggingface/hub/models--hf_internal/snapshots/abc123",
-        "C:\\Users\\me\\AppData\\Roaming\\sh.tunebox.app\\data\\tunebox.db",
+        "C:\\Users\\me\\AppData\\Roaming\\com.trapporomeu.tunebox\\data\\tunebox.db",
         "hf_hub_download failed for repo",
         "sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "Bearer token missing",

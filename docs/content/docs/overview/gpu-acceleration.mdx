@@ -11,15 +11,13 @@ This page is for the cases where it doesn't:
 
 - You have a GPU but Tunebox is running on CPU
 - You upgraded GPUs (especially to RTX 50-series / Blackwell) and generation broke
-- You want to switch backends manually (e.g. force MLX over PyTorch on Apple Silicon)
+- You want to switch backends manually
 - You see `[UNSUPPORTED - see logs]` next to your GPU in Settings
 
 ## Backend Matrix
 
 | Platform                    | Auto-selected backend     | Notes                                                |
 | --------------------------- | ------------------------- | ---------------------------------------------------- |
-| **macOS Apple Silicon**     | MLX (Metal)               | 4-5x faster than PyTorch via Apple Neural Engine     |
-| **macOS Intel**             | PyTorch CPU               | No GPU acceleration available; PyTorch ≥ 2.2 only    |
 | **Windows + NVIDIA**        | PyTorch CUDA (cu128)      | Auto-downloads the CUDA backend binary on first use  |
 | **Windows + Intel Arc**     | PyTorch XPU               | From source only; not in the installers (see below)  |
 | **Windows generic GPU**     | DirectML                  | From source only; not in the installers (see below)  |
@@ -30,21 +28,6 @@ This page is for the cases where it doesn't:
 
 The detected backend is shown in Settings → GPU. Logs at startup also print the chosen backend and the device name.
 
-## Apple Silicon — MLX vs PyTorch
-
-On M-series Macs, Tunebox ships an MLX-optimized backend that uses the Apple Neural Engine. It's **4-5x faster** than the PyTorch (CPU/Metal) path for supported engines.
-
-| Engine               | MLX support | Notes                                       |
-| -------------------- | ----------- | ------------------------------------------- |
-| Qwen3-TTS            | ✅ Native   | Uses MLX exclusively when available         |
-| Chatterbox / Turbo   | PyTorch MPS | Falls back to Metal via PyTorch             |
-| LuxTTS               | PyTorch MPS |                                             |
-| TADA                 | PyTorch MPS |                                             |
-| Kokoro               | PyTorch MPS | Requires `PYTORCH_ENABLE_MPS_FALLBACK=1`    |
-| Qwen CustomVoice     | PyTorch MPS |                                             |
-| Whisper (transcribe) | ✅ Native   | MLX-Whisper is the default on Apple Silicon |
-
-The Whisper Turbo + MLX combo dropped transcription latency from ~20s to ~2-3s on M-series chips (see CHANGELOG entry for v0.1.10).
 
 ## Windows + NVIDIA — The CUDA Backend Swap
 
@@ -216,12 +199,6 @@ Three places to check that the right backend is being used:
     - Close other GPU applications
   </Accordion>
 
-  <Accordion title="MPS fallback errors on macOS">
-    Some operations don't have a Metal implementation. Tunebox sets `PYTORCH_ENABLE_MPS_FALLBACK=1` for engines that need it (notably Kokoro), but if you launch from a custom env, set it manually:
-    ```bash
-    export PYTORCH_ENABLE_MPS_FALLBACK=1
-    ```
-  </Accordion>
 
   <Accordion title="Generation works but is slow on my GPU">
     - Check Settings → GPU shows your GPU (not CPU)

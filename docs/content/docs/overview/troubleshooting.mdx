@@ -7,16 +7,6 @@ This guide covers common issues you might encounter when using or developing Tun
 
 ## Installation Issues
 
-### macOS: "App is damaged and can't be opened"
-
-This occurs because the app isn't signed with an Apple Developer certificate.
-
-**Solution:**
-```bash
-# Remove the quarantine attribute
-xattr -cr /Applications/Tunebox.app
-```
-
 ### Windows: SmartScreen Warning
 
 Windows SmartScreen may warn that the app is unrecognized.
@@ -54,7 +44,7 @@ If it fails to mount because FUSE is not available, run it with `APPIMAGE_EXTRAC
     Check if port 17493 is already in use:
 
     ```bash
-    # macOS/Linux
+    # Linux
     lsof -i :17493
 
     # Windows
@@ -63,7 +53,7 @@ If it fails to mount because FUSE is not available, run it with `APPIMAGE_EXTRAC
 
     Kill the process using the port:
     ```bash
-    # macOS/Linux
+    # Linux
     kill -9 <PID>
 
     # Windows
@@ -75,22 +65,22 @@ If it fails to mount because FUSE is not available, run it with `APPIMAGE_EXTRAC
     The server binary might not have execute permissions:
 
     ```bash
-    # macOS/Linux
-    chmod +x ~/Library/Application\ Support/sh.tunebox.app/backend/tunebox-server
+    # Linux
+    chmod +x ~/.local/share/com.trapporomeu.tunebox/backend/tunebox-server
     ```
   </Accordion>
 
   <Accordion title="Check Logs">
     View server logs for errors:
 
-    **macOS:**
+    **Linux:**
     ```bash
-    tail -f ~/Library/Application\ Support/sh.tunebox.app/logs/server.log
+    tail -f ~/.local/share/com.trapporomeu.tunebox/logs/server.log
     ```
 
     **Windows:**
     ```bash
-    type %APPDATA%\sh.tunebox.app\logs\server.log
+    type %APPDATA%\com.trapporomeu.tunebox\logs\server.log
     ```
   </Accordion>
 </AccordionGroup>
@@ -107,7 +97,6 @@ Please install flash-attn for faster inference.
 
 **Why it shows up on every platform:**
 - **Windows:** `flash-attn` has no official Windows support. The upstream project (Dao-AILab/flash-attention) still only says it *might* work, and source builds typically fail on recent CUDA/MSVC combinations.
-- **macOS (Apple Silicon):** FlashAttention is CUDA-only and doesn't apply here at all. MLX has its own optimized attention kernels.
 - **Linux:** It's not pinned in our requirements because installing it is fragile and version-sensitive; users who want it install it themselves.
 
 **Solutions (all optional):**
@@ -230,34 +219,6 @@ This is expected behavior. The first generation downloads the selected TTS engin
   </Accordion>
 </AccordionGroup>
 
-### MLX "Failed to load the default metallib" (Apple Silicon)
-
-**Symptoms:**
-- Generation fails with "library not found" or "metallib" errors
-- Server logs reference missing Metal shader libraries
-
-**Solutions:**
-
-<AccordionGroup>
-  <Accordion title="Rebuild the Server Binary">
-    ```bash
-    just build-server
-    ```
-
-    The build script bundles MLX Metal shader libraries on Apple Silicon automatically.
-  </Accordion>
-
-  <Accordion title="Reinstall MLX Dependencies">
-    ```bash
-    pip install -r backend/requirements-mlx.txt
-    ```
-  </Accordion>
-
-  <Accordion title="Verify Backend Detection">
-    Check Settings → Server Status. Should show **Backend: MLX** on Apple Silicon. If it shows **Backend: PYTORCH**, MLX isn't installed correctly.
-  </Accordion>
-</AccordionGroup>
-
 ## Audio Issues
 
 ### No Audio Playback
@@ -297,7 +258,7 @@ This is expected behavior. The first generation downloads the selected TTS engin
     Ensure Python 3.12:
 
     ```bash
-    python3.12 --version  # macOS/Linux
+    python3.12 --version  # Linux
     py -3.12 --version    # Windows
     ```
 
@@ -306,7 +267,7 @@ This is expected behavior. The first generation downloads the selected TTS engin
     so re-running it is usually the fix.
 
     If `just setup` can't find a usable 3.12, install one: `uv python install 3.12`
-    works anywhere; `brew install python@3.12` on macOS; `sudo apt install
+    works anywhere; `sudo apt install
     python3.12 python3.12-venv` on Debian/Ubuntu; or on Windows install from
     [python.org](https://python.org) / `winget install -e --id Python.Python.3.12`
     and use the `py -3.12` launcher.
@@ -316,7 +277,7 @@ This is expected behavior. The first generation downloads the selected TTS engin
     Ensure venv is activated:
 
     ```bash
-    # macOS/Linux
+    # Linux
     source backend/venv/bin/activate
 
     # Windows
@@ -411,9 +372,9 @@ bun run tauri build
 - Close all Tunebox instances
 - Delete the lock file:
   ```bash
-  # macOS
-  rm ~/Library/Application\ Support/sh.tunebox.app/data/tunebox.db-shm
-  rm ~/Library/Application\ Support/sh.tunebox.app/data/tunebox.db-wal
+  # Linux
+  rm ~/.local/share/com.trapporomeu.tunebox/data/tunebox.db-shm
+  rm ~/.local/share/com.trapporomeu.tunebox/data/tunebox.db-wal
   ```
 
 ### Corrupted Database
@@ -429,11 +390,11 @@ bun run tauri build
 </Callout>
 
 ```bash
-# macOS
-rm ~/Library/Application\ Support/sh.tunebox.app/data/tunebox.db*
+# Linux
+rm ~/.local/share/com.trapporomeu.tunebox/data/tunebox.db*
 
 # Windows
-del %APPDATA%\sh.tunebox.app\data\tunebox.db*
+del %APPDATA%\com.trapporomeu.tunebox\data\tunebox.db*
 ```
 
 The wildcard also removes the `tunebox.db-wal` and `tunebox.db-shm` sidecar files that SQLite keeps next to the database in WAL mode, so the reset starts completely clean.
@@ -469,7 +430,7 @@ Restart the app to create a fresh database.
 Clear the model cache and re-download. Replace the `Qwen*` glob with the engine org prefix for other engines (`ResembleAI*` for Chatterbox, `HumeAI*` for TADA, `hexgrad*` for Kokoro, etc.) or use `DELETE /models/{name}` via the API.
 
 ```bash
-# macOS / Linux
+# Linux
 rm -rf ~/.cache/huggingface/hub/models--Qwen*
 
 # Windows
@@ -505,15 +466,6 @@ rmdir /s %USERPROFILE%\.cache\huggingface\hub\models--Qwen*
     Outdated drivers can cause performance issues. Update to the latest NVIDIA drivers.
   </Accordion>
 
-  <Accordion title="Apple Silicon: Confirm MLX Backend">
-    Check Settings → Server Status. Should show **Backend: MLX** on Apple Silicon — MLX is 4–5× faster than PyTorch here. If it shows **Backend: PYTORCH**, reinstall MLX:
-
-    ```bash
-    pip install -r backend/requirements-mlx.txt
-    ```
-
-    GPU availability should read "Metal (Apple Silicon via MLX)".
-  </Accordion>
 </AccordionGroup>
 
 ### High Memory Usage
@@ -598,7 +550,7 @@ When reporting issues, include this information:
 # Check Help → About in the app
 
 # Operating system
-uname -a  # macOS/Linux
+uname -a  # Linux
 systeminfo  # Windows
 
 # Python version (for dev issues)
