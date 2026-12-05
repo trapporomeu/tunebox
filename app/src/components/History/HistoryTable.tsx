@@ -122,14 +122,14 @@ export function HistoryTable() {
     onSuccess: async (data) => {
       await queryClient.invalidateQueries({ queryKey: ['history'] });
       toast({
-        title: 'Cancelling generation',
+        title: t('history.toast.cancelling'),
         description: data.message,
       });
     },
     onError: (error) => {
       toast({
-        title: 'Cancel failed',
-        description: error instanceof Error ? error.message : 'Could not cancel generation',
+        title: t('history.toast.cancelFailed'),
+        description: error instanceof Error ? error.message : t('history.toast.cancelFailedBody'),
         variant: 'destructive',
       });
     },
@@ -257,7 +257,7 @@ export function HistoryTable() {
       {
         onError: (error) => {
           toast({
-            title: 'Failed to download audio',
+            title: t('history.toast.downloadFailed'),
             description: error.message,
             variant: 'destructive',
           });
@@ -272,7 +272,7 @@ export function HistoryTable() {
       {
         onError: (error) => {
           toast({
-            title: 'Failed to export generation',
+            title: t('history.toast.exportFailed'),
             description: error.message,
             variant: 'destructive',
           });
@@ -346,8 +346,8 @@ export function HistoryTable() {
       queryClient.invalidateQueries({ queryKey: ['history'] });
     } catch (error) {
       toast({
-        title: 'Retry failed',
-        description: error instanceof Error ? error.message : 'Could not retry generation',
+        title: t('history.toast.retryFailed'),
+        description: error instanceof Error ? error.message : t('history.toast.retryFailedBody'),
         variant: 'destructive',
       });
     }
@@ -360,8 +360,9 @@ export function HistoryTable() {
       queryClient.invalidateQueries({ queryKey: ['history'] });
     } catch (error) {
       toast({
-        title: 'Regenerate failed',
-        description: error instanceof Error ? error.message : 'Could not regenerate',
+        title: t('history.toast.regenerateFailed'),
+        description:
+          error instanceof Error ? error.message : t('history.toast.regenerateFailedBody'),
         variant: 'destructive',
       });
     }
@@ -373,7 +374,7 @@ export function HistoryTable() {
       queryClient.invalidateQueries({ queryKey: ['history'] });
     } catch (error) {
       toast({
-        title: 'Failed to update favorite',
+        title: t('history.toast.favoriteFailed'),
         description: error instanceof Error ? error.message : 'Unknown error',
         variant: 'destructive',
       });
@@ -421,7 +422,7 @@ export function HistoryTable() {
       toast({ title: 'Effects applied', description: 'A new version has been created.' });
     } catch (error) {
       toast({
-        title: 'Failed to apply effects',
+        title: t('history.toast.effectsFailed'),
         description: error instanceof Error ? error.message : 'Unknown error',
         variant: 'destructive',
       });
@@ -436,7 +437,7 @@ export function HistoryTable() {
       queryClient.invalidateQueries({ queryKey: ['history'] });
     } catch (error) {
       toast({
-        title: 'Failed to switch version',
+        title: t('history.toast.versionFailed'),
         description: error instanceof Error ? error.message : 'Unknown error',
         variant: 'destructive',
       });
@@ -497,14 +498,14 @@ export function HistoryTable() {
       onSuccess: (data) => {
         setClearFailedDialogOpen(false);
         toast({
-          title: 'Cleared failed generations',
-          description: `${data.deleted} failed ${data.deleted === 1 ? 'generation' : 'generations'} removed.`,
+          title: t('history.toast.clearedFailed'),
+          description: t('history.toast.clearedFailedBody', { count: data.deleted }),
         });
       },
       onError: (error) => {
         setClearFailedDialogOpen(false);
         toast({
-          title: 'Failed to clear',
+          title: t('history.toast.clearFailedError'),
           description: error instanceof Error ? error.message : 'Unknown error',
           variant: 'destructive',
         });
@@ -524,14 +525,14 @@ export function HistoryTable() {
       ) : (
         <>
           <div className="flex items-center justify-between gap-2 px-1 pb-2">
-            <span className="text-xs text-muted-foreground">
+            <span className="min-w-0 truncate text-xs text-muted-foreground">
               {selectMode
                 ? t('history.selection.selected', { count: selectedIds.size })
                 : failedCount > 0
                   ? t('history.failedCount', { count: failedCount })
                   : null}
             </span>
-            <div className="flex items-center gap-1">
+            <div className="flex shrink-0 items-center gap-1">
               {selectMode ? (
                 <>
                   <Button
@@ -596,7 +597,7 @@ export function HistoryTable() {
           <div
             ref={scrollRef}
             className={cn(
-              'flex-1 min-h-0 overflow-y-auto space-y-2 pb-4',
+              '@container flex-1 min-h-0 overflow-y-auto space-y-2 pb-4',
               isPlayerVisible && BOTTOM_SAFE_AREA_PADDING,
             )}
           >
@@ -641,12 +642,20 @@ export function HistoryTable() {
                             { name: gen.profile_name, date: formatDate(gen.created_at) },
                           )
                         : isGenerating
-                          ? `Generating speech for ${gen.profile_name}...`
+                          ? t('history.aria.generating', { name: gen.profile_name })
                           : isFailed
-                            ? `Generation failed for ${gen.profile_name}`
+                            ? t('history.aria.failed', { name: gen.profile_name })
                             : isCurrentlyPlaying
-                              ? `Sample from ${gen.profile_name}, ${formatDuration(gen.duration ?? 0)}, ${formatDate(gen.created_at)}. Playing. Press Enter to restart.`
-                              : `Sample from ${gen.profile_name}, ${formatDuration(gen.duration ?? 0)}, ${formatDate(gen.created_at)}. Press Enter to play.`
+                              ? t('history.aria.playing', {
+                                  name: gen.profile_name,
+                                  duration: formatDuration(gen.duration ?? 0),
+                                  date: formatDate(gen.created_at),
+                                })
+                              : t('history.aria.play', {
+                                  name: gen.profile_name,
+                                  duration: formatDuration(gen.duration ?? 0),
+                                  date: formatDate(gen.created_at),
+                                })
                     }
                     onMouseDown={(e) => {
                       if (selectMode) {
@@ -710,7 +719,7 @@ export function HistoryTable() {
                     </div>
 
                     {/* Left side - Meta information */}
-                    <div className="flex flex-col gap-1 w-48 shrink-0 justify-center">
+                    <div className="flex min-w-0 flex-1 flex-col justify-center gap-1 @xl:w-48 @xl:flex-none @xl:shrink-0">
                       <div className="font-extrabold text-sm truncate" title={gen.profile_name}>
                         {gen.profile_name}
                       </div>
@@ -749,12 +758,15 @@ export function HistoryTable() {
                     </div>
 
                     {/* Right side - Transcript textarea */}
-                    <div className="flex-1 min-w-0 flex">
+                    <div className="hidden min-w-0 flex-1 @xl:flex">
                       <Textarea
                         value={gen.text}
                         className="flex-1 resize-none rounded-2xl border-transparent bg-muted/40 text-sm leading-relaxed text-foreground/80 shadow-none select-text focus-visible:bg-background"
                         readOnly
-                        aria-label={`Transcript for sample from ${gen.profile_name}, ${formatDuration(gen.duration ?? 0)}`}
+                        aria-label={t('history.aria.transcript', {
+                          name: gen.profile_name,
+                          duration: formatDuration(gen.duration ?? 0),
+                        })}
                       />
                     </div>
 
@@ -771,7 +783,11 @@ export function HistoryTable() {
                           'h-6 w-6 text-muted-foreground/50 hover:bg-muted-foreground/20 hover:text-muted-foreground',
                           gen.is_favorited && 'text-primary hover:text-primary',
                         )}
-                        aria-label={gen.is_favorited ? 'Unfavorite' : 'Favorite'}
+                        aria-label={
+                          gen.is_favorited
+                            ? t('history.aria.unfavorite')
+                            : t('history.aria.favorite')
+                        }
                         onClick={() => handleToggleFavorite(gen.id)}
                       >
                         <Star
@@ -787,7 +803,7 @@ export function HistoryTable() {
                             'h-6 w-6 text-muted-foreground/50 hover:bg-muted-foreground/20 hover:text-muted-foreground',
                             isVersionsExpanded && 'text-primary hover:text-primary',
                           )}
-                          aria-label="Toggle versions"
+                          aria-label={t('history.aria.versions')}
                           onClick={() => setExpandedVersionsId(isVersionsExpanded ? null : gen.id)}
                         >
                           <AudioLines className="h-2 w-2" />
@@ -800,7 +816,7 @@ export function HistoryTable() {
                             variant="ghost"
                             size="icon"
                             className="h-6 w-6 text-muted-foreground/50 hover:bg-muted-foreground/20 hover:text-muted-foreground"
-                            aria-label="Retry generation"
+                            aria-label={t('history.aria.retry')}
                             onClick={() => handleRetry(gen.id)}
                           >
                             <RotateCcw className="h-2 w-2" />
@@ -809,7 +825,7 @@ export function HistoryTable() {
                             variant="ghost"
                             size="icon"
                             className="h-6 w-6 text-muted-foreground/50 hover:bg-muted-foreground/20 hover:text-muted-foreground"
-                            aria-label="Delete generation"
+                            aria-label={t('history.aria.delete')}
                             disabled={deleteGeneration.isPending}
                             onClick={() => handleDeleteClick(gen.id, gen.profile_name)}
                           >
@@ -821,7 +837,7 @@ export function HistoryTable() {
                           variant="ghost"
                           size="icon"
                           className="h-6 w-6 text-muted-foreground/50 hover:bg-muted-foreground/20 hover:text-muted-foreground"
-                          aria-label="Cancel generation"
+                          aria-label={t('history.aria.cancel')}
                           disabled={isCancelling}
                           onClick={() => cancelGeneration.mutate(gen.id)}
                         >
@@ -967,7 +983,7 @@ export function HistoryTable() {
             {/* End of list indicator */}
             {!hasMore && history.length > 0 && (
               <div className="text-center py-4 text-xs text-muted-foreground">
-                You've reached the end
+                {t('history.end')}
               </div>
             )}
           </div>

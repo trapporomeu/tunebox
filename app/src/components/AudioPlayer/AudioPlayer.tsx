@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
 import { Pause, Play, Repeat, Volume2, VolumeX, X } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
@@ -11,6 +12,7 @@ import { usePlatform } from '@/platform/PlatformContext';
 import { usePlayerStore } from '@/stores/playerStore';
 
 export function AudioPlayer() {
+  const { t } = useTranslation();
   const platform = usePlatform();
   const volumeLabelId = useId();
   const {
@@ -543,9 +545,13 @@ export function AudioPlayer() {
             onClick={handlePlayPause}
             disabled={isLoading || duration === 0}
             className={`shrink-0 -mt-2 ${isPlaying ? 'bg-primary text-primary-foreground' : ''}`}
-            title={duration === 0 && !isLoading ? 'Audio not loaded' : ''}
+            title={duration === 0 && !isLoading ? t('player.notLoaded') : ''}
             aria-label={
-              duration === 0 && !isLoading ? 'Audio not loaded' : isPlaying ? 'Pause' : 'Play'
+              duration === 0 && !isLoading
+                ? t('player.notLoaded')
+                : isPlaying
+                  ? t('player.pause')
+                  : t('player.play')
             }
           >
             {isPlaying ? (
@@ -564,7 +570,7 @@ export function AudioPlayer() {
               max={100}
               step={0.1}
               className="w-full"
-              aria-label="Playback position"
+              aria-label={t('player.position')}
               aria-valuetext={`${formatAudioDuration(currentTime)} of ${formatAudioDuration(duration)}`}
             />
 
@@ -584,8 +590,8 @@ export function AudioPlayer() {
             size="icon"
             onClick={toggleLoop}
             className={isLooping ? 'bg-primary text-primary-foreground' : ''}
-            title="Toggle loop"
-            aria-label={isLooping ? 'Stop looping' : 'Loop'}
+            title={t('player.toggleLoop')}
+            aria-label={isLooping ? t('player.stopLoop') : t('player.loop')}
           >
             <Repeat className="h-4 w-4" />
           </Button>
@@ -594,7 +600,7 @@ export function AudioPlayer() {
           <div
             className="flex items-center gap-2 shrink-0 w-[120px]"
             role="group"
-            aria-label="Volume"
+            aria-label={t('player.volume')}
           >
             <Button
               variant="ghost"
@@ -625,8 +631,8 @@ export function AudioPlayer() {
             size="icon"
             onClick={handleClose}
             className="shrink-0"
-            title="Close player"
-            aria-label="Close player"
+            title={t('player.close')}
+            aria-label={t('player.close')}
           >
             <X className="h-5 w-5" />
           </Button>

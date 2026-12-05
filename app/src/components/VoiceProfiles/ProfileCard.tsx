@@ -91,7 +91,7 @@ export function ProfileCard({ profile, disabled }: ProfileCardProps) {
     <>
       <Card
         className={cn(
-          'group/card relative flex h-[188px] cursor-pointer flex-col rounded-[20px] p-3.5 transition-[border-color,box-shadow,opacity]',
+          '@container group/card relative flex h-[188px] cursor-pointer flex-col rounded-[20px] p-3.5 transition-[border-color,box-shadow,opacity]',
           disabled ? 'opacity-45 hover:opacity-70' : 'hover:border-input',
           isSelected && !disabled && 'border-primary ring-1 ring-primary',
         )}
@@ -105,9 +105,11 @@ export function ProfileCard({ profile, disabled }: ProfileCardProps) {
         <div className="flex items-start justify-between gap-2">
           <VoiceAvatar name={profile.name} seed={profile.id} />
           {isSelected && !disabled && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-[11px] font-extrabold text-primary-foreground">
+            <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-primary px-2 py-0.5 text-[11px] font-extrabold text-primary-foreground">
               <Check className="size-3" strokeWidth={3} aria-hidden="true" />
-              {t('profiles.card.inUse', 'Em uso')}
+              <span className="sr-only @[11rem]:not-sr-only">
+                {t('profiles.card.inUse', 'Em uso')}
+              </span>
             </span>
           )}
         </div>

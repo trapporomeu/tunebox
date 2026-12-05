@@ -724,6 +724,10 @@
         "name": "Deep Voice",
         "description": "Lower pitch with added warmth"
       }
+    },
+    "picker": {
+      "search": "Search by voice or text…",
+      "empty": "No generations found"
     }
   },
   "stories": {
@@ -891,7 +895,39 @@
       "generating": "Generating...",
       "loadingModel": "Loading model..."
     },
-    "emptyHint": "Write some text below and press the arrow to hear it."
+    "emptyHint": "Write some text below and press the arrow to hear it.",
+    "toast": {
+      "cancelling": "Cancelling generation",
+      "cancelFailed": "Cancel failed",
+      "cancelFailedBody": "Could not cancel generation",
+      "downloadFailed": "Failed to download audio",
+      "exportFailed": "Failed to export generation",
+      "retryFailed": "Retry failed",
+      "retryFailedBody": "Could not retry generation",
+      "regenerateFailed": "Regenerate failed",
+      "regenerateFailedBody": "Could not regenerate",
+      "favoriteFailed": "Failed to update favorite",
+      "effectsFailed": "Failed to apply effects",
+      "versionFailed": "Failed to switch version",
+      "clearedFailed": "Cleared failed generations",
+      "clearedFailedBody_one": "{{count}} failed generation removed.",
+      "clearFailedError": "Failed to clear",
+      "clearedFailedBody_other": "{{count}} failed generations removed."
+    },
+    "aria": {
+      "generating": "Generating speech for {{name}}…",
+      "failed": "Generation failed for {{name}}",
+      "playing": "Sample from {{name}}, {{duration}}, {{date}}. Playing. Press Enter to restart.",
+      "play": "Sample from {{name}}, {{duration}}, {{date}}. Press Enter to play.",
+      "transcript": "Transcript for sample from {{name}}, {{duration}}",
+      "unfavorite": "Unfavorite",
+      "favorite": "Favorite",
+      "versions": "Toggle versions",
+      "retry": "Retry generation",
+      "delete": "Delete generation",
+      "cancel": "Cancel generation"
+    },
+    "end": "You've reached the end"
   },
   "generation": {
     "modelPicker": {
@@ -2033,5 +2069,76 @@
       "download": "Download",
       "failed": "Export failed"
     }
+  },
+  "player": {
+    "notLoaded": "Audio not loaded",
+    "pause": "Pause",
+    "play": "Play",
+    "position": "Playback position",
+    "toggleLoop": "Toggle loop",
+    "stopLoop": "Stop looping",
+    "loop": "Loop",
+    "volume": "Volume",
+    "close": "Close player"
+  },
+  "sampleUpload": {
+    "recordedBody": "Audio has been recorded successfully.",
+    "captured": "System audio captured",
+    "capturedBody": "Audio has been captured successfully.",
+    "recordingError": "Recording error",
+    "captureError": "System audio capture error",
+    "noFile": "No file selected",
+    "noFileBody": "Please select an audio file first.",
+    "transcribeFailed": "Transcription failed",
+    "transcribeFailedBody": "Failed to transcribe audio",
+    "added": "Sample added",
+    "addedBody": "Audio sample has been added successfully.",
+    "addFailed": "Failed to add sample",
+    "title": "Add Audio Sample",
+    "description": "Upload an audio file and provide the reference text that matches the audio.",
+    "tabs": {
+      "upload": "Upload",
+      "record": "Record",
+      "system": "System Audio"
+    },
+    "referenceText": "Reference Text",
+    "referencePlaceholder": "Enter the exact text spoken in the audio…"
+  },
+  "trackEditor": {
+    "adjustVolume": "Adjust clip volume",
+    "clipVolume": "Clip volume",
+    "toast": {
+      "versionFailed": "Failed to set version",
+      "trimFailed": "Failed to trim clip",
+      "badSplit": "Invalid split point",
+      "badSplitBody": "Playhead must be within the selected clip",
+      "splitFailed": "Failed to split clip",
+      "duplicateFailed": "Failed to duplicate clip",
+      "deleteFailed": "Failed to delete clip",
+      "regenerateFailed": "Failed to regenerate",
+      "moveFailed": "Failed to move item",
+      "volumeFailed": "Failed to update volume"
+    },
+    "resize": "Resize track editor",
+    "playPause": "Play/Pause (Space)",
+    "stop": "Stop",
+    "splitHint": "Split at playhead (S)",
+    "split": "Split at playhead",
+    "duplicateHint": "Duplicate (Cmd/Ctrl+D)",
+    "duplicate": "Duplicate clip",
+    "deleteHint": "Delete (Delete/Backspace)",
+    "delete": "Delete clip",
+    "regenerateHint": "Regenerate",
+    "regenerate": "Regenerate clip",
+    "changeVersion": "Change version/take",
+    "zoomOut": "Zoom out",
+    "zoomIn": "Zoom in",
+    "seek": "Seek timeline",
+    "addAbove": "Add track above",
+    "addBelow": "Add track below",
+    "trimStart": "Trim start",
+    "trimEnd": "Trim end",
+    "zoomLeft": "Zoom from left edge",
+    "zoomRight": "Zoom from right edge"
   }
 }

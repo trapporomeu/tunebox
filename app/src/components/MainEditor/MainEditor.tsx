@@ -83,15 +83,20 @@ export function MainEditor() {
         <div className="absolute top-0 left-0 right-0 h-16 bg-gradient-to-b from-background to-transparent z-0 pointer-events-none" />
 
         <div className="absolute top-0 left-0 right-0 z-10">
-          <div className="mb-4 px-1">
+          <div className="@container mb-4 px-1">
             <div className="flex items-center justify-between gap-3">
               <h1 className="min-w-0 truncate text-[26px] leading-8 font-extrabold tracking-tight">
                 {t('main.title')}
               </h1>
               <div className="flex shrink-0 gap-2">
-                <Button variant="outline" onClick={handleImportClick}>
-                  <Upload className="mr-2 h-4 w-4" />
-                  {t('main.importVoice')}
+                <Button
+                  variant="outline"
+                  onClick={handleImportClick}
+                  aria-label={t('main.importVoice')}
+                  title={t('main.importVoice')}
+                >
+                  <Upload className="h-4 w-4 @lg:mr-2" />
+                  <span className="hidden @lg:inline">{t('main.importVoice')}</span>
                 </Button>
                 <input
                   ref={fileInputRef}

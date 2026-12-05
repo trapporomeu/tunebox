@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Mic, Monitor, Upload } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -50,6 +51,7 @@ interface SampleUploadProps {
 }
 
 export function SampleUpload({ profileId, open, onOpenChange }: SampleUploadProps) {
+  const { t } = useTranslation();
   const platform = usePlatform();
   const addSample = useAddSample();
   const transcribe = useTranscription();
@@ -87,8 +89,8 @@ export function SampleUpload({ profileId, open, onOpenChange }: SampleUploadProp
       }
       form.setValue('file', file, { shouldValidate: true });
       toast({
-        title: 'Recording complete',
-        description: 'Audio has been recorded successfully.',
+        title: t('audioSample.recordingComplete'),
+        description: t('sampleUpload.recordedBody'),
       });
     },
   });
@@ -114,8 +116,8 @@ export function SampleUpload({ profileId, open, onOpenChange }: SampleUploadProp
       }
       form.setValue('file', file, { shouldValidate: true });
       toast({
-        title: 'System audio captured',
-        description: 'Audio has been captured successfully.',
+        title: t('sampleUpload.captured'),
+        description: t('sampleUpload.capturedBody'),
       });
     },
   });
@@ -124,7 +126,7 @@ export function SampleUpload({ profileId, open, onOpenChange }: SampleUploadProp
   useEffect(() => {
     if (recordingError) {
       toast({
-        title: 'Recording error',
+        title: t('sampleUpload.recordingError'),
         description: recordingError,
         variant: 'destructive',
       });
@@ -135,7 +137,7 @@ export function SampleUpload({ profileId, open, onOpenChange }: SampleUploadProp
   useEffect(() => {
     if (systemRecordingError) {
       toast({
-        title: 'System audio capture error',
+        title: t('sampleUpload.captureError'),
         description: systemRecordingError,
         variant: 'destructive',
       });
@@ -146,8 +148,8 @@ export function SampleUpload({ profileId, open, onOpenChange }: SampleUploadProp
     const file = form.getValues('file');
     if (!file) {
       toast({
-        title: 'No file selected',
-        description: 'Please select an audio file first.',
+        title: t('sampleUpload.noFile'),
+        description: t('sampleUpload.noFileBody'),
         variant: 'destructive',
       });
       return;
@@ -160,8 +162,9 @@ export function SampleUpload({ profileId, open, onOpenChange }: SampleUploadProp
       form.setValue('referenceText', result.text, { shouldValidate: true });
     } catch (error) {
       toast({
-        title: 'Transcription failed',
-        description: error instanceof Error ? error.message : 'Failed to transcribe audio',
+        title: t('sampleUpload.transcribeFailed'),
+        description:
+          error instanceof Error ? error.message : t('sampleUpload.transcribeFailedBody'),
         variant: 'destructive',
       });
     }
@@ -176,15 +179,15 @@ export function SampleUpload({ profileId, open, onOpenChange }: SampleUploadProp
       });
 
       toast({
-        title: 'Sample added',
-        description: 'Audio sample has been added successfully.',
+        title: t('sampleUpload.added'),
+        description: t('sampleUpload.addedBody'),
       });
 
       handleOpenChange(false);
     } catch (error) {
       toast({
-        title: 'Error',
-        description: error instanceof Error ? error.message : 'Failed to add sample',
+        title: t('common.error'),
+        description: error instanceof Error ? error.message : t('sampleUpload.addFailed'),
         variant: 'destructive',
       });
     }
@@ -224,10 +227,8 @@ export function SampleUpload({ profileId, open, onOpenChange }: SampleUploadProp
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Add Audio Sample</DialogTitle>
-          <DialogDescription>
-            Upload an audio file and provide the reference text that matches the audio.
-          </DialogDescription>
+          <DialogTitle>{t('sampleUpload.title')}</DialogTitle>
+          <DialogDescription>{t('sampleUpload.description')}</DialogDescription>
         </DialogHeader>
 
         <Form {...form}>
@@ -238,16 +239,16 @@ export function SampleUpload({ profileId, open, onOpenChange }: SampleUploadProp
               >
                 <TabsTrigger value="upload" className="flex items-center gap-2">
                   <Upload className="h-4 w-4 shrink-0" />
-                  Upload
+                  {t('sampleUpload.tabs.upload')}
                 </TabsTrigger>
                 <TabsTrigger value="record" className="flex items-center gap-2">
                   <Mic className="h-4 w-4 shrink-0" />
-                  Record
+                  {t('sampleUpload.tabs.record')}
                 </TabsTrigger>
                 {platform.metadata.isTauri && isSystemAudioSupported && (
                   <TabsTrigger value="system" className="flex items-center gap-2">
                     <Monitor className="h-4 w-4 shrink-0" />
-                    System Audio
+                    {t('sampleUpload.tabs.system')}
                   </TabsTrigger>
                 )}
               </TabsList>
@@ -320,10 +321,10 @@ export function SampleUpload({ profileId, open, onOpenChange }: SampleUploadProp
               name="referenceText"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Reference Text</FormLabel>
+                  <FormLabel>{t('sampleUpload.referenceText')}</FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder="Enter the exact text spoken in the audio..."
+                      placeholder={t('sampleUpload.referencePlaceholder')}
                       className="min-h-[100px]"
                       {...field}
                     />
