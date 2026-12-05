@@ -158,7 +158,7 @@ function inlineMarkdown(text: string): React.ReactNode {
           href={match[4]}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-accent hover:underline"
+          className="text-primary hover:underline"
         >
           {match[3]}
         </a>,
@@ -202,7 +202,7 @@ function ChangelogEntryCard({ entry }: { entry: ChangelogEntry }) {
       {isLong && (
         <button
           onClick={() => setExpanded(!expanded)}
-          className="text-xs text-accent hover:underline mt-2"
+          className="text-xs text-primary hover:underline mt-2"
         >
           {expanded ? t('settings.changelog.showLess') : t('settings.changelog.showMore')}
         </button>

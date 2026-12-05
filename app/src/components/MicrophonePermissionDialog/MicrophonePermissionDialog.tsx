@@ -87,7 +87,7 @@ export function MicrophonePermissionDialog() {
       <DialogContent>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <MicOff className="h-5 w-5 text-amber-500" />
+            <MicOff className="h-5 w-5 text-warning" />
             {t('microphonePermission.title')}
           </DialogTitle>
           <DialogDescription className="leading-relaxed">
@@ -95,7 +95,7 @@ export function MicrophonePermissionDialog() {
           </DialogDescription>
         </DialogHeader>
         {stillBlocked && (
-          <p className="text-sm text-amber-600 dark:text-amber-400">
+          <p className="text-sm text-warning">
             {t(`microphonePermission.stillBlocked.${os === 'macos' ? 'macos' : 'default'}`)}
           </p>
         )}

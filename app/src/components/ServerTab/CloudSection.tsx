@@ -137,7 +137,7 @@ export function CloudSection() {
           description="Revoke this device, add API keys, or manage billing from your account."
         >
           <a
-            className="text-sm text-accent hover:underline"
+            className="text-sm text-primary hover:underline"
             href={status?.dashboard_url}
             rel="noopener noreferrer"
             target="_blank"

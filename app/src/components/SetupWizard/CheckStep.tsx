@@ -41,7 +41,7 @@ export function CheckStep({ check, isFetching, error, onRecheck }: CheckStepProp
                 className={cn(
                   'min-w-0 flex-1 text-sm',
                   probe?.status === 'warn' && !isFetching
-                    ? 'text-amber-600 dark:text-amber-400'
+                    ? 'text-warning'
                     : probe?.status === 'error' && !isFetching
                       ? 'text-destructive'
                       : 'text-muted-foreground',
@@ -75,9 +75,9 @@ export function CheckStep({ check, isFetching, error, onRecheck }: CheckStepProp
 function ProbeIcon({ status }: { status?: SetupProbe['status'] }) {
   if (!status)
     return <Loader2 className="mt-0.5 h-4 w-4 shrink-0 animate-spin text-muted-foreground" />;
-  if (status === 'ok') return <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" />;
+  if (status === 'ok') return <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />;
   if (status === 'warn')
-    return <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />;
+    return <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning" />;
   return <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />;
 }
 

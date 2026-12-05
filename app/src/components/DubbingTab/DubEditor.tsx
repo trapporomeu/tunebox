@@ -495,7 +495,7 @@ function DubEditorBody({ project }: { project: DubProjectDetail }) {
               <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
               <span>
                 {caps?.llm.notice}{' '}
-                <Link to="/settings/captures" className="text-accent hover:underline">
+                <Link to="/settings/captures" className="text-primary hover:underline">
                   {t('dubbing.editor.llmSetUp')}
                 </Link>
               </span>
@@ -506,7 +506,7 @@ function DubEditorBody({ project }: { project: DubProjectDetail }) {
         {(project.source_missing || project.warnings.length > 0 || blockedVoice) && (
           <div className="space-y-1">
             {blockedVoice && (
-              <p className="flex items-center gap-1.5 text-xs text-amber-600 dark:text-amber-400">
+              <p className="flex items-center gap-1.5 text-xs text-warning">
                 <AlertTriangle className="h-3.5 w-3.5" />
                 {t('dubbing.editor.voiceCantSpeak', {
                   voice: blockedVoice,
@@ -515,7 +515,7 @@ function DubEditorBody({ project }: { project: DubProjectDetail }) {
               </p>
             )}
             {project.source_missing && (
-              <p className="flex items-center gap-1.5 text-xs text-amber-600 dark:text-amber-400">
+              <p className="flex items-center gap-1.5 text-xs text-warning">
                 <AlertTriangle className="h-3.5 w-3.5" />
                 {t('dubbing.editor.sourceMissing')}
               </p>
@@ -523,7 +523,7 @@ function DubEditorBody({ project }: { project: DubProjectDetail }) {
             {project.warnings.map((warning) => (
               <p
                 key={warning.code}
-                className="flex items-center gap-1.5 text-xs text-amber-600 dark:text-amber-400"
+                className="flex items-center gap-1.5 text-xs text-warning"
               >
                 <AlertTriangle className="h-3.5 w-3.5" />
                 {warning.message}
@@ -558,7 +558,7 @@ function DubEditorBody({ project }: { project: DubProjectDetail }) {
                 className={cn(
                   'min-w-[64px] text-center tabular-nums',
                   issueLines.length > 0
-                    ? 'text-amber-600 dark:text-amber-400'
+                    ? 'text-warning'
                     : 'text-muted-foreground',
                 )}
               >
@@ -728,16 +728,16 @@ function LanguageTab({
   let tone: string;
   if (translating) {
     state = t('dubbing.editor.languageState.translating');
-    tone = 'bg-accent/15 text-accent';
+    tone = 'bg-primary/15 text-primary';
   } else if (!summary || summary.translated === 0) {
     state = t('dubbing.editor.languageState.untranslated');
     tone = 'bg-muted text-muted-foreground';
   } else if (summary.issue_count > 0) {
     state = t('dubbing.editor.languageState.issues', { count: summary.issue_count });
-    tone = 'bg-amber-500/15 text-amber-600 dark:text-amber-400';
+    tone = 'bg-warning-soft text-warning';
   } else {
     state = t('dubbing.editor.languageState.ready');
-    tone = 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400';
+    tone = 'bg-success-soft text-success';
   }
   return (
     <button
@@ -746,7 +746,7 @@ function LanguageTab({
       className={cn(
         'flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-colors',
         active
-          ? 'border-accent bg-accent/10 text-foreground'
+          ? 'border-primary bg-primary/10 text-foreground'
           : 'text-muted-foreground hover:text-foreground',
       )}
     >

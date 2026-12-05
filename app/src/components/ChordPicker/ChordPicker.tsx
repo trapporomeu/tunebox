@@ -151,7 +151,7 @@ export function ChordPicker({
         <div
           ref={captureRef}
           tabIndex={-1}
-          className="rounded-lg border border-border bg-muted/30 p-6 outline-none focus:ring-2 focus:ring-accent"
+          className="rounded-lg border border-border bg-muted/30 p-6 outline-none focus:ring-2 focus:ring-primary"
         >
           <div className="flex flex-col items-center gap-3">
             <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -200,7 +200,7 @@ function ChordKey({ name }: { name: string }) {
     >
       {displayLabelForKey(name)}
       {side ? (
-        <span className="absolute -top-1 -right-1 h-3.5 min-w-[0.875rem] px-0.5 rounded-sm bg-accent text-[8px] font-bold leading-none flex items-center justify-center text-accent-foreground">
+        <span className="absolute -top-1 -right-1 h-3.5 min-w-[0.875rem] px-0.5 rounded-sm bg-primary text-[8px] font-bold leading-none flex items-center justify-center text-primary-foreground">
           {side}
         </span>
       ) : null}

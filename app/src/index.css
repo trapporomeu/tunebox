@@ -1,122 +1,308 @@
+/* Tunebox — design system "Cabine suave".
+   Cores em HSL sem hsl() (padrão shadcn); o @theme envolve com hsl(). */
 @import "tailwindcss" source(".");
 @import "loaders.css/loaders.min.css";
+@import "@fontsource-variable/nunito";
+@import "@fontsource/roboto-mono/400.css";
+@import "@fontsource/roboto-mono/500.css";
 
-@theme {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
+@custom-variant dark (&:is(.dark *));
 
+@theme inline {
+  /* Cores (geradas a partir de :root/.dark) */
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
-
   --color-card: hsl(var(--card));
   --color-card-foreground: hsl(var(--card-foreground));
-
   --color-popover: hsl(var(--popover));
   --color-popover-foreground: hsl(var(--popover-foreground));
-
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
-
   --color-secondary: hsl(var(--secondary));
   --color-secondary-foreground: hsl(var(--secondary-foreground));
-
   --color-muted: hsl(var(--muted));
   --color-muted-foreground: hsl(var(--muted-foreground));
-
   --color-accent: hsl(var(--accent));
   --color-accent-foreground: hsl(var(--accent-foreground));
-
   --color-destructive: hsl(var(--destructive));
   --color-destructive-foreground: hsl(var(--destructive-foreground));
-
+  --color-destructive-soft: hsl(var(--destructive-soft));
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
   --color-sidebar: hsl(var(--sidebar));
-
+  --color-success: hsl(var(--success));
+  --color-success-foreground: hsl(var(--success-foreground));
+  --color-success-soft: hsl(var(--success-soft));
+  --color-warning: hsl(var(--warning));
+  --color-warning-foreground: hsl(var(--warning-foreground));
+  --color-warning-soft: hsl(var(--warning-soft));
+  --color-info: hsl(var(--info));
+  --color-info-foreground: hsl(var(--info-foreground));
+  --color-info-soft: hsl(var(--info-soft));
+  --color-recording: hsl(var(--recording));
+  --color-recording-foreground: hsl(var(--recording-foreground));
+  --color-recording-text: hsl(var(--recording-text));
+  --color-recording-soft: hsl(var(--recording-soft));
+  --color-playing: hsl(var(--playing));
+  --color-waveform: hsl(var(--waveform));
+  --color-waveform-progress: hsl(var(--waveform-progress));
+  --color-waveform-cursor: hsl(var(--waveform-cursor));
+  --color-waveform-selection: hsl(var(--waveform-selection));
+  --color-level-low: hsl(var(--level-low));
+  --color-level-ok: hsl(var(--level-ok));
+  --color-level-high: hsl(var(--level-high));
+  --color-level-clip: hsl(var(--level-clip));
+  --color-focus: hsl(var(--focus));
+  --color-overlay: hsl(var(--overlay));
   --color-chart-1: hsl(var(--chart-1));
   --color-chart-2: hsl(var(--chart-2));
   --color-chart-3: hsl(var(--chart-3));
   --color-chart-4: hsl(var(--chart-4));
   --color-chart-5: hsl(var(--chart-5));
-}
+  --color-sidebar-foreground: hsl(var(--foreground));
+  --color-sidebar-accent: hsl(var(--accent));
+  --color-sidebar-accent-foreground: hsl(var(--accent-foreground));
+  --color-sidebar-border: hsl(var(--border));
+  --color-sidebar-ring: hsl(var(--ring));
 
-:root {
-  --background: 0 0% 95%;
-  --foreground: 0 0% 5%;
-  --card: 0 0% 97%;
-  --card-foreground: 0 0% 5%;
-  --popover: 0 0% 97%;
-  --popover-foreground: 0 0% 5%;
-  --primary: 43 55% 58%;
-  --primary-foreground: 0 0% 100%;
-  --secondary: 0 0% 92%;
-  --secondary-foreground: 0 0% 11%;
-  --muted: 0 0% 90%;
-  --muted-foreground: 0 0% 47%;
-  --accent: 43 55% 58%;
-  --accent-foreground: 0 0% 100%;
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 0 0% 98%;
-  --border: 0 0% 85%;
-  --input: 0 0% 88%;
-  --ring: 0 0% 5%;
-  --sidebar: 0 0% 92%;
-  --radius: 0.5rem;
-  --chart-1: 12 76% 61%;
-  --chart-2: 173 58% 39%;
-  --chart-3: 197 37% 24%;
-  --chart-4: 43 74% 66%;
-  --chart-5: 27 87% 67%;
-}
+  /* Tipografia */
+  --font-sans: "Nunito Variable", "Nunito", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", "Noto Sans TC", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-mono: "Roboto Mono", "Noto Sans Mono", ui-monospace, SFMono-Regular, monospace;
+  --text-display: 32px;  --text-display--line-height: 40px;
+  --text-title-1: 26px;  --text-title-1--line-height: 32px;
+  --text-title-2: 20px;  --text-title-2--line-height: 28px;
+  --text-title-3: 16px;  --text-title-3--line-height: 24px;
+  --text-body-lg: 16px;  --text-body-lg--line-height: 26px;
+  --text-body: 14px;     --text-body--line-height: 22px;
+  --text-body-sm: 13px;  --text-body-sm--line-height: 20px;
+  --text-caption: 12px;  --text-caption--line-height: 16px;
+  --text-overline: 11px; --text-overline--line-height: 16px;
 
-.dark {
-  --background: 0 0% 6%;
-  --foreground: 0 0% 95%;
-  --card: 0 0% 8%;
-  --card-foreground: 0 0% 95%;
-  --popover: 0 0% 8%;
-  --popover-foreground: 0 0% 95%;
-  --primary: 0 0% 18%;
-  --primary-foreground: 0 0% 95%;
-  --secondary: 0 0% 12%;
-  --secondary-foreground: 0 0% 95%;
-  --muted: 0 0% 12%;
-  --muted-foreground: 0 0% 60%;
-  --accent: 43 50% 45%;
-  --accent-foreground: 0 0% 95%;
-  --destructive: 0 62.8% 50%;
-  --destructive-foreground: 0 0% 95%;
-  --border: 0 0% 12%;
-  --input: 0 0% 12%;
-  --ring: 0 0% 40%;
-  --sidebar: 0 0% 4%;
-  --chart-1: 220 70% 50%;
-  --chart-2: 160 60% 45%;
-  --chart-3: 30 80% 55%;
-  --chart-4: 280 65% 60%;
-  --chart-5: 340 75% 55%;
+  /* Raios */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-full: 9999px;
+
+  /* Sombras (trocam por tema) */
+  --shadow-xs: var(--elev-xs);
+  --shadow-sm: var(--elev-sm);
+  --shadow-md: var(--elev-md);
+  --shadow-lg: var(--elev-lg);
+  --shadow-pill: var(--elev-pill);
+
+  /* Movimento */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --animate-rec-pulse: rec-pulse 1600ms var(--ease-standard) infinite;
+  --animate-indeterminate: indeterminate 1400ms var(--ease-standard) infinite;
+
+  @keyframes rec-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 hsl(var(--recording) / 0.45); }
+    50% { box-shadow: 0 0 0 8px hsl(var(--recording) / 0); }
+  }
+  @keyframes indeterminate {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(250%); }
+  }
 }
 
 @layer base {
+  :root {
+    --background: 170 14% 97%;
+    --foreground: 190 22% 15%;
+    --card: 170 20% 99%;
+    --card-foreground: 190 22% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 190 22% 15%;
+    --primary: 184 36% 32%;
+    --primary-foreground: 170 20% 98%;
+    --secondary: 176 14% 91%;
+    --secondary-foreground: 190 22% 18%;
+    --muted: 175 10% 92%;
+    --muted-foreground: 186 9% 36%;
+    --accent: 178 22% 91%;
+    --accent-foreground: 184 40% 22%;
+    --destructive: 352 48% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --destructive-soft: 352 40% 95%;
+    --border: 175 10% 86%;
+    --input: 180 7% 50%;
+    --ring: 184 44% 38%;
+    --sidebar: 170 12% 94.5%;
+    --success: 152 34% 30%;
+    --success-foreground: 0 0% 100%;
+    --success-soft: 150 24% 92%;
+    --warning: 30 70% 34%;
+    --warning-foreground: 0 0% 100%;
+    --warning-soft: 34 70% 93%;
+    --info: 208 52% 38%;
+    --info-foreground: 0 0% 100%;
+    --info-soft: 208 50% 94%;
+    --recording: 12 64% 50%;
+    --recording-foreground: 0 0% 100%;
+    --recording-text: 12 60% 40%;
+    --recording-soft: 14 66% 94%;
+    --playing: 184 36% 32%;
+    --waveform: 182 16% 74%;
+    --waveform-progress: 184 36% 36%;
+    --waveform-cursor: 190 22% 15%;
+    --waveform-selection: 184 40% 50%;
+    --level-low: 180 7% 56%;
+    --level-ok: 152 34% 36%;
+    --level-high: 30 70% 44%;
+    --level-clip: 352 52% 46%;
+    --focus: 184 44% 38%;
+    --overlay: 190 30% 8%;
+    --chart-1: 182 40% 36%;
+    --chart-2: 26 84% 44%;
+    --chart-3: 208 76% 42%;
+    --chart-4: 328 44% 56%;
+    --chart-5: 200 16% 24%;
+    --radius: 1rem;
+    --elev-xs: 0 1px 2px 0 rgba(30, 44, 47, 0.06);
+    --elev-sm: 0 1px 2px 0 rgba(30, 44, 47, 0.05), 0 4px 12px -2px rgba(30, 44, 47, 0.06);
+    --elev-md: 0 2px 4px -1px rgba(30, 44, 47, 0.06), 0 10px 24px -6px rgba(30, 44, 47, 0.12);
+    --elev-lg: 0 4px 8px -2px rgba(30, 44, 47, 0.06), 0 24px 48px -12px rgba(30, 44, 47, 0.22);
+    --elev-pill: 0 0 0 1px rgba(255, 255, 255, 0.10), 0 12px 32px -8px rgba(0, 0, 0, 0.45);
+    --titlebar-h: 44px;
+    --sidebar-w: 232px;
+    --listpane-w: 320px;
+  }
+
+  .dark {
+    --background: 190 14% 9%;
+    --foreground: 170 12% 90%;
+    --card: 190 12% 12%;
+    --card-foreground: 170 12% 90%;
+    --popover: 190 12% 14%;
+    --popover-foreground: 170 12% 90%;
+    --primary: 180 26% 58%;
+    --primary-foreground: 190 30% 9%;
+    --secondary: 188 10% 18%;
+    --secondary-foreground: 170 12% 90%;
+    --muted: 188 10% 17%;
+    --muted-foreground: 178 7% 64%;
+    --accent: 184 18% 18%;
+    --accent-foreground: 180 30% 76%;
+    --destructive: 352 50% 70%;
+    --destructive-foreground: 352 40% 10%;
+    --destructive-soft: 352 20% 17%;
+    --border: 188 9% 21%;
+    --input: 188 7% 44%;
+    --ring: 180 36% 64%;
+    --sidebar: 190 14% 7.5%;
+    --success: 152 28% 60%;
+    --success-foreground: 152 40% 9%;
+    --success-soft: 152 18% 16%;
+    --warning: 34 62% 62%;
+    --warning-foreground: 34 50% 9%;
+    --warning-soft: 34 30% 16%;
+    --info: 208 50% 70%;
+    --info-foreground: 208 50% 10%;
+    --info-soft: 208 24% 17%;
+    --recording: 14 60% 62%;
+    --recording-foreground: 14 50% 9%;
+    --recording-text: 14 62% 68%;
+    --recording-soft: 14 30% 17%;
+    --playing: 180 26% 58%;
+    --waveform: 184 10% 34%;
+    --waveform-progress: 180 26% 58%;
+    --waveform-cursor: 170 12% 90%;
+    --waveform-selection: 180 30% 60%;
+    --level-low: 188 7% 46%;
+    --level-ok: 152 28% 56%;
+    --level-high: 34 62% 58%;
+    --level-clip: 352 54% 64%;
+    --focus: 180 36% 64%;
+    --overlay: 190 30% 3%;
+    --chart-1: 178 36% 50%;
+    --chart-2: 30 80% 60%;
+    --chart-3: 214 84% 66%;
+    --chart-4: 326 62% 82%;
+    --chart-5: 176 8% 88%;
+    --elev-xs: 0 0 0 1px rgba(255, 255, 255, 0.04);
+    --elev-sm: 0 0 0 1px rgba(255, 255, 255, 0.05), 0 1px 0 0 rgba(255, 255, 255, 0.04) inset;
+    --elev-md: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+    --elev-lg: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 48px -12px rgba(0, 0, 0, 0.6);
+    --elev-pill: 0 0 0 1px rgba(20, 25, 26, 0.12), 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+  }
+
   * {
     @apply border-border;
   }
-  html,
-  body {
-    @apply overflow-hidden;
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
   body {
     @apply bg-background text-foreground;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 22px;
+    overscroll-behavior: none;
   }
-  /* Hide scrollbars globally */
-  * {
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none; /* IE and Edge */
+  :lang(ja), :lang(ko), :lang(zh), :lang(bn) {
+    line-height: 1.7; /* CJK e bengali precisam de mais entrelinha */
+    letter-spacing: 0;
   }
-  *::-webkit-scrollbar {
-    display: none; /* Chrome, Safari, Opera */
+  code, kbd, samp, pre, .tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Foco visível em tudo, nunca removido */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  /* Barras de rolagem escondidas (o app inteiro) */
+  * { scrollbar-width: none; }
+  *::-webkit-scrollbar { display: none; }
+
+  /* Área de arrastar da janela (Tauri, titleBarStyle: overlay) */
+  [data-tauri-drag-region] {
+    -webkit-app-region: drag;
+  }
+  [data-tauri-drag-region] :is(button, a, input, [role="button"]) {
+    -webkit-app-region: no-drag;
+  }
+}
+
+@layer utilities {
+  /* Sugere rolagem com fades nas bordas: use em contêineres roláveis */
+  .scroll-fade-y {
+    mask-image: linear-gradient(to bottom, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+  }
+  .scroll-fade-x {
+    mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+  }
+  /* Versões que só mostram o fade no lado que ainda tem conteúdo (via data-attrs do hook useScrollEdges) */
+  .scroll-fade-y[data-at-top] { mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent 100%); }
+  .scroll-fade-y[data-at-bottom] { mask-image: linear-gradient(to bottom, transparent 0, #000 24px); }
+  .scroll-fade-y[data-at-top][data-at-bottom] { mask-image: none; }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer base {
+  html,
+  body {
+    @apply overflow-hidden;
   }
 }
 
@@ -175,14 +361,14 @@
 }
 
 .dark .sidebar-logo {
-  filter: drop-shadow(0 0 6px hsl(var(--accent) / 0.5))
-    drop-shadow(0 0 14px hsl(var(--accent) / 0.35)) drop-shadow(0 0 28px hsl(var(--accent) / 0.2));
+  filter: drop-shadow(0 0 6px hsl(var(--primary) / 0.5))
+    drop-shadow(0 0 14px hsl(var(--primary) / 0.35)) drop-shadow(0 0 28px hsl(var(--primary) / 0.2));
 }
 
 /* react-loaders */
 .line-scale-pulse-out-rapid > div,
 .line-scale > div {
-  background-color: hsl(var(--accent)) !important;
+  background-color: hsl(var(--primary)) !important;
 }
 
 .loader-hidden {

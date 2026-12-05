@@ -259,7 +259,7 @@ export function DubExportDialog({ open, onOpenChange, project, language }: DubEx
         {!isText && (
           <div className="space-y-1.5 rounded-lg bg-muted/50 p-3 text-xs">
             {overflow > 0 && (
-              <p className="flex items-center gap-1.5 text-amber-600 dark:text-amber-400">
+              <p className="flex items-center gap-1.5 text-warning">
                 <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                 {t('dubbing.export.overflow', { count: overflow })}
               </p>
@@ -301,8 +301,8 @@ export function DubExportDialog({ open, onOpenChange, project, language }: DubEx
         )}
 
         {finished && (
-          <div className="flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-3 text-xs">
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
+          <div className="flex items-center gap-2 rounded-lg border border-success/30 bg-success-soft p-3 text-xs">
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-success" />
             <div className="min-w-0 flex-1">
               <div className="font-medium">{t('dubbing.export.done')}</div>
               <div className="break-all text-muted-foreground">{finished.path}</div>

@@ -29,7 +29,7 @@ function ModelsLink({ capability }: { capability: EngineCapabilityFilter }) {
     <Link
       to="/models"
       search={{ capability }}
-      className="text-xs font-medium text-accent hover:underline"
+      className="text-xs font-medium text-primary hover:underline"
     >
       {t(`generation.capabilities.link.${capability}`)}
     </Link>
@@ -156,7 +156,7 @@ interface NoticeProps {
 /** One line under the text box about a control the engine won't honour. */
 export function ComposerNotice({ children, capability }: NoticeProps) {
   return (
-    <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-0.5 px-3 text-xs text-amber-600 dark:text-amber-400">
+    <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-0.5 px-3 text-xs text-warning">
       <span>{children}</span>
       {capability && <ModelsLink capability={capability} />}
     </div>

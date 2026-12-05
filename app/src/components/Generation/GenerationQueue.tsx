@@ -91,7 +91,7 @@ export function GenerationQueue() {
           aria-label={t('generation.queue.title')}
         >
           {running.length > 0 ? (
-            <Loader2 className="h-3 w-3 animate-spin text-accent" />
+            <Loader2 className="h-3 w-3 animate-spin text-primary" />
           ) : (
             <ListOrdered className="h-3 w-3" />
           )}
@@ -123,12 +123,12 @@ export function GenerationQueue() {
                     isQueued(g) ? (
                       <ListOrdered className="h-3.5 w-3.5 text-muted-foreground" />
                     ) : (
-                      <Loader2 className="h-3.5 w-3.5 animate-spin text-accent" />
+                      <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" />
                     )
                   ) : failed ? (
                     <CircleX className="h-3.5 w-3.5 text-destructive" />
                   ) : (
-                    <CircleCheck className="h-3.5 w-3.5 text-emerald-500" />
+                    <CircleCheck className="h-3.5 w-3.5 text-success" />
                   )}
                 </span>
                 <div className="min-w-0 flex-1">

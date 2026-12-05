@@ -207,8 +207,8 @@ export function SetupWizard() {
                     <span
                       className={cn(
                         'flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs tabular-nums',
-                        active && 'border-accent text-accent',
-                        done && 'border-accent bg-accent text-accent-foreground',
+                        active && 'border-primary text-primary',
+                        done && 'border-primary bg-primary text-primary-foreground',
                         !active && !done && 'border-border',
                       )}
                     >

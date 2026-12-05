@@ -73,7 +73,7 @@ export function DesignStartingPointChips({ prompt, onPick }: StartingPointChipsP
               className={cn(
                 'rounded-full border px-2.5 py-1 text-xs transition-colors',
                 isActive
-                  ? 'border-accent bg-accent text-accent-foreground'
+                  ? 'border-primary bg-primary text-primary-foreground'
                   : 'border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground',
               )}
             >

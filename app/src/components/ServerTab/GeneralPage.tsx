@@ -224,10 +224,10 @@ function ConnectionStatus({
   }
   if (health) {
     return (
-      <div className="flex items-center gap-2 rounded-full border border-accent/30 px-3 py-1">
+      <div className="flex items-center gap-2 rounded-full border border-primary/30 px-3 py-1">
         <span className="relative flex h-2 w-2">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent/60" />
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-accent shadow-[0_0_6px_1px_hsl(var(--accent)/0.5)]" />
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary/60" />
+          <span className="relative inline-flex h-2 w-2 rounded-full bg-primary shadow-[0_0_6px_1px_hsl(var(--primary)/0.5)]" />
         </span>
         <span className="text-xs text-muted-foreground">
           {t('settings.general.connection.online')}
@@ -381,7 +381,7 @@ function ApiReferenceCard({ serverUrl }: { serverUrl: string }) {
           <div key={ep.path} className="flex items-center gap-2.5 py-1">
             <span
               className={`text-[10px] font-mono font-semibold w-9 text-center rounded px-1 py-px ${
-                ep.method === 'POST' ? 'bg-accent/10 text-accent' : 'bg-muted text-muted-foreground'
+                ep.method === 'POST' ? 'bg-primary/10 text-primary' : 'bg-muted text-muted-foreground'
               }`}
             >
               {ep.method}
@@ -396,7 +396,7 @@ function ApiReferenceCard({ serverUrl }: { serverUrl: string }) {
           href={`${serverUrl}/docs`}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-accent hover:underline"
+          className="text-primary hover:underline"
         >
           {t('settings.general.api.viewReference')}
         </a>

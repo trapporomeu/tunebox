@@ -100,7 +100,7 @@ function ChordKeys({ keys }: { keys: string[] }) {
           >
             {displayLabelForKey(k)}
             {side ? (
-              <span className="absolute -top-1 -right-1 h-3 min-w-[0.75rem] px-0.5 rounded-sm bg-accent text-[7px] font-bold leading-none flex items-center justify-center text-accent-foreground">
+              <span className="absolute -top-1 -right-1 h-3 min-w-[0.75rem] px-0.5 rounded-sm bg-primary text-[7px] font-bold leading-none flex items-center justify-center text-primary-foreground">
                 {side}
               </span>
             ) : null}
@@ -504,7 +504,7 @@ export function CapturesTab() {
               <ListPaneTitle>{t('captures.title')}</ListPaneTitle>
               <Badge
                 variant="secondary"
-                className="h-5 px-1.5 -ml-2 text-[10px] font-medium text-accent bg-accent/10 border border-accent/20"
+                className="h-5 px-1.5 -ml-2 text-[10px] font-medium text-primary bg-primary/10 border border-primary/20"
               >
                 {t('captures.beta')}
               </Badge>
@@ -563,7 +563,7 @@ export function CapturesTab() {
                       {refined && (
                         <Badge
                           variant="secondary"
-                          className="h-5 px-1.5 text-[10px] gap-1 font-medium bg-accent/10 text-accent border border-accent/20"
+                          className="h-5 px-1.5 text-[10px] gap-1 font-medium bg-primary/10 text-primary border border-primary/20"
                         >
                           <Sparkles className="h-2.5 w-2.5" />
                           {t('captures.transcript.refined')}
@@ -587,7 +587,7 @@ export function CapturesTab() {
         <div className="absolute top-0 left-0 right-0 z-20 px-8">
           <div className="flex items-center gap-3 py-4">
             <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
               <span>
                 {t('captures.header.modelSummary', {
                   stt: sttModel.charAt(0).toUpperCase() + sttModel.slice(1),
@@ -640,7 +640,7 @@ export function CapturesTab() {
                   (session.isUploading && !session.isRecording) ||
                   (!readiness.canRecord && !session.isRecording)
                 }
-                className="relative overflow-hidden transition-all bg-accent text-accent-foreground hover:bg-accent/90"
+                className="relative overflow-hidden transition-all bg-primary text-primary-foreground hover:bg-primary/90"
               >
                 {session.isRecording ? (
                   <>
@@ -752,7 +752,7 @@ export function CapturesTab() {
                   className={cn(
                     'gap-2 rounded-r-none border-r-0 pr-3 pl-2 transition-colors',
                     playbackState !== 'idle' &&
-                      'border-accent/50 text-foreground bg-accent/10 hover:bg-accent/15 hover:text-foreground hover:border-accent/50',
+                      'border-primary/50 text-foreground bg-primary/10 hover:bg-primary/15 hover:text-foreground hover:border-primary/50',
                   )}
                 >
                   {playbackState === 'generating' ? (
@@ -784,7 +784,7 @@ export function CapturesTab() {
                       className={cn(
                         'rounded-l-none px-2 transition-colors',
                         playbackState !== 'idle' &&
-                          'border-accent/50 bg-accent/10 hover:bg-accent/15 hover:text-foreground hover:border-accent/50',
+                          'border-primary/50 bg-primary/10 hover:bg-primary/15 hover:text-foreground hover:border-primary/50',
                       )}
                       disabled={!profiles || !profiles.length}
                     >
@@ -809,7 +809,7 @@ export function CapturesTab() {
                           </div>
                         </div>
                         {v.id === playAsVoiceId && (
-                          <Check className="h-3.5 w-3.5 text-accent shrink-0" />
+                          <Check className="h-3.5 w-3.5 text-primary shrink-0" />
                         )}
                       </DropdownMenuItem>
                     ))}

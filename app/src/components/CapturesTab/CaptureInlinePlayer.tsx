@@ -46,7 +46,7 @@ export function CaptureInlinePlayer({
     const ws = WaveSurfer.create({
       container,
       waveColor: cssHsla('--muted-foreground', 1),
-      progressColor: cssHsla('--accent', 1),
+      progressColor: cssHsla('--primary', 1),
       cursorColor: 'transparent',
       barWidth: 2,
       barRadius: 2,

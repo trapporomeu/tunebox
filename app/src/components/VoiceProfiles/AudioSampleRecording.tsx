@@ -12,9 +12,14 @@ const MemoizedWaveform = memo(function MemoizedWaveform({
 }: {
   audioStream: MediaStream;
 }) {
+  // Canvas strokes can't read CSS variables, so resolve the recording token here.
+  const recordingVar = getComputedStyle(document.documentElement)
+    .getPropertyValue('--recording')
+    .trim();
+  const strokeColor = recordingVar ? `hsl(${recordingVar})` : 'currentColor';
   return (
     <div className="absolute inset-0 pointer-events-none flex items-center justify-center opacity-30">
-      <Visualizer audio={audioStream} autoStart strokeColor="#b39a3d">
+      <Visualizer audio={audioStream} autoStart strokeColor={strokeColor}>
         {({ canvasRef }) => (
           <canvas ref={canvasRef} width={500} height={150} className="w-full h-full" />
         )}
@@ -102,11 +107,11 @@ export function AudioSampleRecording({
           )}
 
           {isRecording && (
-            <div className="relative flex flex-col items-center justify-center gap-4 p-4 border-2 border-accent rounded-lg bg-accent/5 min-h-[180px] overflow-hidden">
+            <div className="relative flex flex-col items-center justify-center gap-4 p-4 border-2 border-primary rounded-lg bg-primary/5 min-h-[180px] overflow-hidden">
               {showWaveform && audioStream && <MemoizedWaveform audioStream={audioStream} />}
               <div className="relative z-10 flex items-center gap-4">
                 <div className="flex items-center gap-2">
-                  <div className="h-3 w-3 rounded-full bg-accent animate-pulse" />
+                  <div className="h-3 w-3 rounded-full bg-primary animate-pulse" />
                   <span className="text-lg font-mono font-semibold">
                     {formatAudioDuration(duration)}
                   </span>
@@ -115,7 +120,7 @@ export function AudioSampleRecording({
               <Button
                 type="button"
                 onClick={onStop}
-                className="relative z-10 flex items-center gap-2 bg-accent text-accent-foreground hover:bg-accent/90"
+                className="relative z-10 flex items-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90"
               >
                 <Square className="h-4 w-4" />
                 {t('audioSample.stopRecording')}

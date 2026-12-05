@@ -20,14 +20,14 @@ function CapabilityBanner({ capability }: { capability: CapabilityReadiness }) {
     <output
       className={cn(
         'mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border px-4 py-2.5 text-sm',
-        isError ? 'border-destructive/40 bg-destructive/5' : 'border-amber-500/30 bg-amber-500/10',
+        isError ? 'border-destructive/40 bg-destructive/5' : 'border-warning/30 bg-warning-soft',
       )}
     >
       {isDownloading ? (
         <Loader2 className="h-4 w-4 shrink-0 animate-spin text-muted-foreground" />
       ) : (
         <AlertCircle
-          className={cn('h-4 w-4 shrink-0', isError ? 'text-destructive' : 'text-amber-500')}
+          className={cn('h-4 w-4 shrink-0', isError ? 'text-destructive' : 'text-warning')}
         />
       )}
       <span className="min-w-0 flex-1">

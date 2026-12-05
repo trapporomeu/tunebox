@@ -238,9 +238,9 @@ export function VoiceInspector({ profileId }: VoiceInspectorProps) {
                 <button
                   type="button"
                   onClick={() => avatarInputRef.current?.click()}
-                  className="absolute inset-0 rounded-full bg-accent/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer"
+                  className="absolute inset-0 rounded-full bg-primary/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer"
                 >
-                  <Edit2 className="h-5 w-5 text-accent-foreground" />
+                  <Edit2 className="h-5 w-5 text-primary-foreground" />
                 </button>
                 {avatarPreview && (
                   <button

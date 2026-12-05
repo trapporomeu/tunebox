@@ -63,7 +63,7 @@ export function DubReadinessRow({ className }: { className?: string }) {
       ) : (
         <button
           type="button"
-          className="text-accent hover:underline"
+          className="text-primary hover:underline"
           onClick={() => install.mutate(separation.name)}
         >
           {t('dubbing.readiness.install')}
@@ -77,7 +77,7 @@ export function DubReadinessRow({ className }: { className?: string }) {
         caps.llm.kind === 'custom' ? (
           <Ok label={t('dubbing.readiness.custom')} />
         ) : (
-          <Link to="/settings/captures" className="text-accent hover:underline">
+          <Link to="/settings/captures" className="text-primary hover:underline">
             {t('dubbing.readiness.setUp')}
           </Link>
         ),
@@ -110,7 +110,7 @@ export function DubReadinessRow({ className }: { className?: string }) {
 function Ok({ label }: { label?: string }) {
   const { t } = useTranslation();
   return (
-    <span className="inline-flex items-center gap-1 text-emerald-500">
+    <span className="inline-flex items-center gap-1 text-success">
       <Check className="h-3.5 w-3.5" />
       {label ?? t('dubbing.readiness.ready')}
     </span>

@@ -159,7 +159,7 @@ export function GenerationPage() {
           <h3 className="text-sm font-semibold">{t('settings.generation.sidebar.differencesTitle')}</h3>
           <ul className="space-y-3 text-sm text-muted-foreground">
             <li className="flex gap-2.5">
-              <Mic className="h-4 w-4 shrink-0 mt-0.5 text-accent" />
+              <Mic className="h-4 w-4 shrink-0 mt-0.5 text-primary" />
               <span className="leading-relaxed">
                 <span className="text-foreground font-medium">
                   {t('settings.generation.sidebar.clone.title')}
@@ -168,7 +168,7 @@ export function GenerationPage() {
               </span>
             </li>
             <li className="flex gap-2.5">
-              <Languages className="h-4 w-4 shrink-0 mt-0.5 text-accent" />
+              <Languages className="h-4 w-4 shrink-0 mt-0.5 text-primary" />
               <span className="leading-relaxed">
                 <span className="text-foreground font-medium">
                   {t('settings.generation.sidebar.engines.title')}
@@ -177,7 +177,7 @@ export function GenerationPage() {
               </span>
             </li>
             <li className="flex gap-2.5">
-              <Zap className="h-4 w-4 shrink-0 mt-0.5 text-accent" />
+              <Zap className="h-4 w-4 shrink-0 mt-0.5 text-primary" />
               <span className="leading-relaxed">
                 <span className="text-foreground font-medium">{t('settings.generation.sidebar.agentReady.title')}</span>{' '}
                 {t('settings.generation.sidebar.agentReady.body')}

@@ -225,14 +225,14 @@ export function DubImportDialog({
             className={cn(
               'flex w-full flex-col items-center gap-2 rounded-xl border-2 border-dashed px-6 py-8 transition-colors',
               dragging
-                ? 'border-accent bg-accent/5'
+                ? 'border-primary bg-primary/5'
                 : 'border-border hover:border-muted-foreground/40',
             )}
           >
             <Upload className="h-6 w-6 text-muted-foreground" />
             <span className="text-sm">
               {t('dubbing.import.dropHint')}{' '}
-              <span className="text-accent">{t('dubbing.import.chooseFile').toLowerCase()}</span>
+              <span className="text-primary">{t('dubbing.import.chooseFile').toLowerCase()}</span>
             </span>
             <span className="text-xs text-muted-foreground">{t('dubbing.empty.formats')}</span>
           </button>
@@ -284,7 +284,7 @@ export function DubImportDialog({
                   <span>{t('dubbing.import.voiceOverOn')}</span>
                   <button
                     type="button"
-                    className="text-accent hover:underline"
+                    className="text-primary hover:underline"
                     onClick={() => setVoiceOver(false)}
                   >
                     {t('dubbing.import.useSeparation')}
@@ -301,7 +301,7 @@ export function DubImportDialog({
                   ) : (
                     <button
                       type="button"
-                      className="text-accent hover:underline"
+                      className="text-primary hover:underline"
                       onClick={() => installSeparation.mutate()}
                     >
                       {t('dubbing.import.installSeparation')}
@@ -309,7 +309,7 @@ export function DubImportDialog({
                   )}
                   <button
                     type="button"
-                    className="text-accent hover:underline"
+                    className="text-primary hover:underline"
                     onClick={() => setVoiceOver(true)}
                   >
                     {t('dubbing.import.useVoiceOver')}
@@ -410,7 +410,7 @@ export function DubImportDialog({
                 className={cn(
                   'rounded-lg border px-3 py-2.5 text-left text-sm transition-colors',
                   voiceMode === mode
-                    ? 'border-accent bg-accent/10'
+                    ? 'border-primary bg-primary/10'
                     : 'hover:border-muted-foreground/40',
                 )}
               >

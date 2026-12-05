@@ -107,9 +107,9 @@ export function EffectsList() {
               <div className="text-[11px] text-muted-foreground font-medium uppercase tracking-wider mb-2 px-1">
                 {t('effects.sections.new')}
               </div>
-              <div className="rounded-xl border-2 border-accent/40 bg-accent/5 p-3">
+              <div className="rounded-xl border-2 border-primary/40 bg-primary/5 p-3">
                 <div className="flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-accent" />
+                  <Sparkles className="h-4 w-4 text-primary" />
                   <span className="text-sm font-medium">{t('effects.unsaved.title')}</span>
                 </div>
                 <p className="text-xs text-muted-foreground mt-1">{t('effects.unsaved.hint')}</p>
@@ -148,14 +148,14 @@ function PresetCard({
       className={cn(
         'w-full text-left rounded-xl border p-3 h-[88px] transition-all duration-150',
         isSelected
-          ? 'border-accent/50 bg-accent/10'
+          ? 'border-primary/50 bg-primary/10'
           : 'border-border bg-card hover:bg-muted/50 hover:border-border',
       )}
       onClick={onSelect}
     >
       <div className="flex items-center gap-2">
         <Wand2
-          className={cn('h-4 w-4 shrink-0', isSelected ? 'text-accent' : 'text-muted-foreground')}
+          className={cn('h-4 w-4 shrink-0', isSelected ? 'text-primary' : 'text-muted-foreground')}
         />
         <span className="text-sm font-medium truncate">{name}</span>
         {preset.is_builtin && (

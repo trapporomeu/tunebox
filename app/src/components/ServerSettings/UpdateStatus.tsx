@@ -107,7 +107,7 @@ export function UpdateStatus() {
             )}
 
             {status.readyToInstall && (
-              <div className="space-y-3 p-4 border rounded-lg bg-accent/30 border-accent/50">
+              <div className="space-y-3 p-4 border rounded-lg bg-primary/30 border-primary/50">
                 <div className="flex items-center gap-2">
                   <div>
                     <div className="font-semibold">Update Ready to Install</div>

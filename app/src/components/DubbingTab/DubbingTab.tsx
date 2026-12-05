@@ -175,7 +175,7 @@ export function DubbingTab() {
               className={cn(
                 'flex w-full flex-col items-center gap-3 rounded-2xl border-2 border-dashed px-8 py-14 transition-colors',
                 dragging
-                  ? 'border-accent bg-accent/5'
+                  ? 'border-primary bg-primary/5'
                   : 'border-border hover:border-muted-foreground/40',
               )}
             >
@@ -190,7 +190,7 @@ export function DubbingTab() {
       ) : (
         <div className="relative min-h-0 flex-1 overflow-y-auto pb-32">
           {dragging && (
-            <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-2xl border-2 border-dashed border-accent bg-background/80">
+            <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-2xl border-2 border-dashed border-primary bg-background/80">
               <span className="text-base font-medium">{t('dubbing.empty.drop')}</span>
             </div>
           )}
@@ -415,21 +415,21 @@ export function DubStatusLabel({
       label = t('dubbing.status.preparingPercent', {
         percent: Math.round((job?.progress ?? 0) * 100),
       });
-      tone = 'text-accent';
+      tone = 'text-primary';
       break;
     case 'generating': {
       const counts = jobCounts(job);
       label = counts ? t('dubbing.status.generatingCount', counts) : t('dubbing.status.generating');
-      tone = 'text-accent';
+      tone = 'text-primary';
       break;
     }
     case 'exporting':
       label = t('dubbing.status.exporting');
-      tone = 'text-accent';
+      tone = 'text-primary';
       break;
     case 'working':
       label = t('dubbing.status.working');
-      tone = 'text-accent';
+      tone = 'text-primary';
       break;
     case 'ready':
       label = t('dubbing.status.ready');
@@ -437,16 +437,16 @@ export function DubStatusLabel({
       break;
     case 'done':
       label = t('dubbing.status.done');
-      tone = 'text-emerald-500';
+      tone = 'text-success';
       break;
     case 'needs_attention':
     case 'interrupted':
       label = t('dubbing.status.needsAttention');
-      tone = 'text-amber-500';
+      tone = 'text-warning';
       break;
     case 'empty':
       label = t('dubbing.status.empty');
-      tone = 'text-amber-500';
+      tone = 'text-warning';
       break;
     default:
       label = t('dubbing.status.new');

@@ -323,10 +323,10 @@ export function AudioTab() {
                       <div
                         className={cn(
                           'h-4 w-4 rounded border-2 flex items-center justify-center shrink-0',
-                          isConnected ? 'bg-accent border-accent' : 'border-muted-foreground/30',
+                          isConnected ? 'bg-primary border-primary' : 'border-muted-foreground/30',
                         )}
                       >
-                        {isConnected && <Check className="h-3 w-3 text-accent-foreground" />}
+                        {isConnected && <Check className="h-3 w-3 text-primary-foreground" />}
                       </div>
                     ) : device.is_default ? (
                       <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />

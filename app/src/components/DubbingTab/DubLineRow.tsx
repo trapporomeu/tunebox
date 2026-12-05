@@ -134,7 +134,7 @@ export const DubLineRow = memo(function DubLineRow({
       onClick={() => onSelect(line)}
       className={cn(
         'grid grid-cols-[72px_minmax(0,1fr)_minmax(0,1.2fr)_auto] gap-3 border-b px-3 py-3 transition-colors',
-        selected ? 'bg-accent/10' : playing ? 'bg-muted/60' : 'hover:bg-muted/30',
+        selected ? 'bg-primary/10' : playing ? 'bg-muted/60' : 'hover:bg-muted/30',
       )}
     >
       <div className="pt-1 text-[11px] leading-5 text-muted-foreground tabular-nums">
@@ -152,7 +152,7 @@ export const DubLineRow = memo(function DubLineRow({
                 className={cn(
                   'rounded-full px-2 py-0.5 text-[11px] font-medium',
                   issue === 'low_confidence' || issue === 'check_translation'
-                    ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+                    ? 'bg-warning-soft text-warning'
                     : 'bg-destructive/15 text-destructive',
                 )}
               >
@@ -205,7 +205,7 @@ export const DubLineRow = memo(function DubLineRow({
             <span className="flex-1">{suggestion}</span>
             <button
               type="button"
-              className="font-medium text-accent hover:underline"
+              className="font-medium text-primary hover:underline"
               onClick={(event) => {
                 event.stopPropagation();
                 onAcceptSuggestion(line);
@@ -267,7 +267,7 @@ export const DubLineRow = memo(function DubLineRow({
             <Button
               variant="ghost"
               size="icon"
-              className={cn('h-7 w-7', line.locked && 'text-accent')}
+              className={cn('h-7 w-7', line.locked && 'text-primary')}
               title={line.locked ? t('dubbing.line.unlock') : t('dubbing.line.lock')}
               aria-label={line.locked ? t('dubbing.line.unlock') : t('dubbing.line.lock')}
               onClick={(event) => {
@@ -297,17 +297,17 @@ export function TakeBadge({ line }: { line: DubLine }) {
       tone = 'bg-destructive/15 text-destructive';
     } else if (translation.fit_status === 'tight') {
       label = t('dubbing.line.tight');
-      tone = 'bg-amber-500/15 text-amber-600 dark:text-amber-400';
+      tone = 'bg-warning-soft text-warning';
     } else {
       label = t('dubbing.line.fits');
-      tone = 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400';
+      tone = 'bg-success-soft text-success';
     }
   } else if (state === 'stale') {
     label = t('dubbing.line.stale');
     tone = 'bg-muted text-muted-foreground';
   } else if (state === 'queued') {
     label = t('dubbing.line.queued');
-    tone = 'bg-accent/15 text-accent';
+    tone = 'bg-primary/15 text-primary';
   } else if (state === 'failed') {
     label = t('dubbing.line.failed');
     tone = 'bg-destructive/15 text-destructive';

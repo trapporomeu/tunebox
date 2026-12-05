@@ -361,8 +361,8 @@ export function StoryContent() {
         }}
       />
       {isDraggingFile && (
-        <div className="absolute inset-0 z-30 pointer-events-none flex items-center justify-center bg-accent/10 border-2 border-dashed border-accent rounded-lg m-4">
-          <div className="flex flex-col items-center gap-2 text-accent">
+        <div className="absolute inset-0 z-30 pointer-events-none flex items-center justify-center bg-primary/10 border-2 border-dashed border-primary rounded-lg m-4">
+          <div className="flex flex-col items-center gap-2 text-primary">
             <Music className="h-8 w-8" />
             <span className="text-sm font-medium">{t('storyContent.dropToImport')}</span>
           </div>

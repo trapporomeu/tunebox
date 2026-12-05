@@ -51,7 +51,7 @@ function ChordPreview({ keys }: { keys: string[] }) {
           >
             {displayLabelForKey(k)}
             {side ? (
-              <span className="absolute -top-1 -right-1 h-3 min-w-[0.75rem] px-0.5 rounded-sm bg-accent text-[7px] font-bold leading-none flex items-center justify-center text-accent-foreground">
+              <span className="absolute -top-1 -right-1 h-3 min-w-[0.75rem] px-0.5 rounded-sm bg-primary text-[7px] font-bold leading-none flex items-center justify-center text-primary-foreground">
                 {side}
               </span>
             ) : null}
@@ -542,7 +542,7 @@ export function CapturesPage() {
             <label htmlFor="customLlmApiKey" className="block text-xs font-medium text-muted-foreground pt-1">
               {t('settings.captures.refinement.customEndpoint.apiKeyLabel')}
               {customLlmApiKeyConfigured ? (
-                <span className="ml-2 text-[10px] uppercase tracking-wide text-emerald-600">
+                <span className="ml-2 text-[10px] uppercase tracking-wide text-success">
                   {t('settings.captures.refinement.customEndpoint.apiKeyConfigured')}
                 </span>
               ) : null}
@@ -636,7 +636,7 @@ export function CapturesPage() {
                         </div>
                       ) : null}
                     </div>
-                    {v.id === defaultVoiceId && <Check className="h-3.5 w-3.5 text-accent shrink-0" />}
+                    {v.id === defaultVoiceId && <Check className="h-3.5 w-3.5 text-primary shrink-0" />}
                   </DropdownMenuItem>
                 ))}
               </DropdownMenuContent>
@@ -679,7 +679,7 @@ export function CapturesPage() {
           <h3 className="text-sm font-semibold">{t('settings.captures.sidebar.differencesTitle')}</h3>
           <ul className="space-y-3 text-sm text-muted-foreground">
             <li className="flex gap-2.5">
-              <Lock className="h-4 w-4 shrink-0 mt-0.5 text-accent" />
+              <Lock className="h-4 w-4 shrink-0 mt-0.5 text-primary" />
               <span className="leading-relaxed">
                 <span className="text-foreground font-medium">
                   {customLlmActive
@@ -692,7 +692,7 @@ export function CapturesPage() {
               </span>
             </li>
             <li className="flex gap-2.5">
-              <Volume2 className="h-4 w-4 shrink-0 mt-0.5 text-accent" />
+              <Volume2 className="h-4 w-4 shrink-0 mt-0.5 text-primary" />
               <span className="leading-relaxed">
                 <span className="text-foreground font-medium">
                   {t('settings.captures.sidebar.playAs.title')}
@@ -701,7 +701,7 @@ export function CapturesPage() {
               </span>
             </li>
             <li className="flex gap-2.5">
-              <Laptop className="h-4 w-4 shrink-0 mt-0.5 text-accent" />
+              <Laptop className="h-4 w-4 shrink-0 mt-0.5 text-primary" />
               <span className="leading-relaxed">
                 <span className="text-foreground font-medium">
                   {t('settings.captures.sidebar.crossPlatform.title')}
@@ -711,9 +711,9 @@ export function CapturesPage() {
             </li>
           </ul>
           {isWindows && (
-            <div className="rounded-lg border border-accent/20 bg-accent/5 px-3 py-2.5">
+            <div className="rounded-lg border border-primary/20 bg-primary/5 px-3 py-2.5">
               <div className="flex items-start gap-2.5">
-                <Info className="h-4 w-4 shrink-0 mt-0.5 text-accent" />
+                <Info className="h-4 w-4 shrink-0 mt-0.5 text-primary" />
                 <div className="flex-1 min-w-0 space-y-0.5">
                   <p className="text-sm font-medium text-foreground">
                     {t('settings.captures.sidebar.windowsCaveat.title')}

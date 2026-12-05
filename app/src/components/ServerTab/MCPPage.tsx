@@ -173,7 +173,7 @@ export function MCPPage() {
                       {' · '}
                       {b.last_seen_at ? (
                         <span title={t('settings.mcp.bindings.lastSeenTitle', { when: b.last_seen_at })}>
-                          <Plug className="inline h-3 w-3 text-emerald-500" />{' '}
+                          <Plug className="inline h-3 w-3 text-success" />{' '}
                           {t('settings.mcp.bindings.lastSeen', { when: formatDate(b.last_seen_at) })}
                         </span>
                       ) : (
@@ -276,25 +276,25 @@ export function MCPPage() {
           <h3 className="text-sm font-semibold">{t('settings.mcp.sidebar.toolsTitle')}</h3>
           <ul className="text-sm text-muted-foreground space-y-1.5 leading-relaxed">
             <li>
-              <code className="text-accent">tunebox_speak</code>
+              <code className="text-primary">tunebox_speak</code>
               <div>{t('settings.mcp.sidebar.tools.speak')}</div>
             </li>
             <li>
-              <code className="text-accent">tunebox_transcribe</code>
+              <code className="text-primary">tunebox_transcribe</code>
               <div>{t('settings.mcp.sidebar.tools.transcribe')}</div>
             </li>
             <li>
-              <code className="text-accent">tunebox_list_captures</code>
+              <code className="text-primary">tunebox_list_captures</code>
               <div>{t('settings.mcp.sidebar.tools.listCaptures')}</div>
             </li>
             <li>
-              <code className="text-accent">tunebox_list_profiles</code>
+              <code className="text-primary">tunebox_list_profiles</code>
               <div>{t('settings.mcp.sidebar.tools.listProfiles')}</div>
             </li>
           </ul>
         </div>
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Waypoints className="h-3.5 w-3.5 text-accent" />
+          <Waypoints className="h-3.5 w-3.5 text-primary" />
           <span>
             <Trans i18nKey="settings.mcp.sidebar.postSpeak" components={{ code: <code /> }} />
           </span>

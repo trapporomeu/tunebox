@@ -92,7 +92,7 @@ export function ProfileCard({ profile, disabled }: ProfileCardProps) {
         className={cn(
           'cursor-pointer transition-all flex flex-col h-[162px]',
           disabled ? 'opacity-40 hover:opacity-60' : 'hover:shadow-md',
-          isSelected && !disabled && 'ring-2 border-transparent ring-accent shadow-md',
+          isSelected && !disabled && 'ring-2 border-transparent ring-primary shadow-md',
         )}
         onClick={handleSelect}
         tabIndex={0}
@@ -125,10 +125,10 @@ export function ProfileCard({ profile, disabled }: ProfileCardProps) {
               </Badge>
             )}
             {profile.effects_chain && profile.effects_chain.length > 0 && (
-              <Sparkles className="h-3.5 w-3.5 text-accent fill-accent" />
+              <Sparkles className="h-3.5 w-3.5 text-primary fill-primary" />
             )}
             {profile.personality?.trim() && (
-              <Wand2 className="h-3.5 w-3.5 text-accent" />
+              <Wand2 className="h-3.5 w-3.5 text-primary" />
             )}
           </div>
           <div className="flex gap-0.5 justify-end items-end mt-auto">

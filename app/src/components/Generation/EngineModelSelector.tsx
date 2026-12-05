@@ -249,7 +249,7 @@ export function EngineModelSelector({ form, compact, selectedProfile }: EngineMo
                 <span className="block text-xs text-muted-foreground">{unavailableReason}</span>
               )}
               {vramHint && (
-                <span data-vram-hint className="block text-xs text-amber-600 dark:text-amber-400">
+                <span data-vram-hint className="block text-xs text-warning">
                   {vramHint}
                 </span>
               )}

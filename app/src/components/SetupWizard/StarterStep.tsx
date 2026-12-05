@@ -112,7 +112,7 @@ export function StarterStep({
 
         {download.phase === 'done' && (
           <p className="flex items-center gap-2 text-sm text-muted-foreground">
-            <CheckCircle2 className="h-4 w-4 text-accent" />
+            <CheckCircle2 className="h-4 w-4 text-primary" />
             {t('setup.starter.downloadDone')}
           </p>
         )}
@@ -190,7 +190,7 @@ function TierCard({
       className={cn(
         'w-full rounded-xl border p-4 text-left transition-colors',
         selected
-          ? 'border-accent bg-accent/5 shadow-[0_0_0_1px_hsl(var(--accent)/0.4)]'
+          ? 'border-primary bg-primary/5 shadow-[0_0_0_1px_hsl(var(--primary)/0.4)]'
           : 'border-border/60 hover:bg-muted/40',
         (disabled || (locked && !selected)) && 'cursor-not-allowed opacity-50 hover:bg-transparent',
       )}
@@ -199,16 +199,16 @@ function TierCard({
         <span
           className={cn(
             'mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border',
-            selected ? 'border-accent' : 'border-muted-foreground/40',
+            selected ? 'border-primary' : 'border-muted-foreground/40',
           )}
         >
-          {selected && <span className="h-2 w-2 rounded-full bg-accent" />}
+          {selected && <span className="h-2 w-2 rounded-full bg-primary" />}
         </span>
         <div className="min-w-0 flex-1 space-y-2">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-medium">{t(`setup.starter.tiers.${tier.id}.name`)}</span>
             {recommended && (
-              <Badge className="h-5 rounded-full border-accent/40 bg-accent/10 px-2 text-[11px] font-medium text-accent hover:bg-accent/10">
+              <Badge className="h-5 rounded-full border-primary/40 bg-primary/10 px-2 text-[11px] font-medium text-primary hover:bg-primary/10">
                 {t('setup.starter.recommended')}
               </Badge>
             )}
@@ -233,15 +233,15 @@ function TierCard({
                   className={cn(
                     'h-4 rounded-full px-1.5 py-0 text-[10px] font-medium',
                     model.commercial_use === false
-                      ? 'border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400'
-                      : 'border-accent/30 text-accent',
+                      ? 'border-warning/40 bg-warning-soft text-warning'
+                      : 'border-primary/30 text-primary',
                   )}
                 >
                   {model.commercial_use === false
                     ? t('setup.starter.nonCommercial')
                     : t('setup.starter.commercialOk')}
                 </Badge>
-                {model.downloaded && <CheckCircle2 className="h-3 w-3 text-accent" />}
+                {model.downloaded && <CheckCircle2 className="h-3 w-3 text-primary" />}
               </li>
             ))}
           </ul>

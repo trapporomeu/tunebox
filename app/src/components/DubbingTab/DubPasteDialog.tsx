@@ -92,7 +92,7 @@ export function DubPasteDialog({
               <span>· {t(`dubbing.paste.shape.${plan.shape}`)}</span>
             </div>
             {plan.unmatched.length > 0 && (
-              <p className="text-xs text-amber-600 dark:text-amber-400">
+              <p className="text-xs text-warning">
                 {t('dubbing.paste.unmatched', { count: plan.unmatched.length })}
               </p>
             )}

@@ -560,7 +560,7 @@ export function ModelManagement({ capability }: { capability?: EngineCapabilityF
       ) : modelStatus ? (
         <div className="flex-1 min-h-0 overflow-y-auto space-y-6 pb-6">
           {capability && (
-            <div className="flex items-center justify-between gap-3 rounded-lg border border-accent/30 bg-accent/5 px-3 py-2 text-sm">
+            <div className="flex items-center justify-between gap-3 rounded-lg border border-primary/30 bg-primary/5 px-3 py-2 text-sm">
               <span>{t(`models.capabilityFilter.${capability}`)}</span>
               <Button variant="ghost" size="sm" className="h-7 text-xs" asChild>
                 <Link to="/models" search={{}}>
@@ -591,9 +591,9 @@ export function ModelManagement({ capability }: { capability?: EngineCapabilityF
                         ) : isDownloading ? (
                           <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
                         ) : model.loaded ? (
-                          <CircleCheck className="h-4 w-4 text-accent" />
+                          <CircleCheck className="h-4 w-4 text-primary" />
                         ) : model.downloaded ? (
-                          <CircleCheck className="h-4 w-4 text-emerald-500" />
+                          <CircleCheck className="h-4 w-4 text-success" />
                         ) : (
                           <Download className="h-4 w-4 text-muted-foreground/50" />
                         )}
@@ -639,7 +639,7 @@ export function ModelManagement({ capability }: { capability?: EngineCapabilityF
                           </Badge>
                         )}
                         {model.loaded && (
-                          <Badge className="text-[10px] h-5 bg-accent/15 text-accent border-accent/30 hover:bg-accent/15">
+                          <Badge className="text-[10px] h-5 bg-primary/15 text-primary border-primary/30 hover:bg-primary/15">
                             {t('models.status.loaded')}
                           </Badge>
                         )}
@@ -754,7 +754,7 @@ export function ModelManagement({ capability }: { capability?: EngineCapabilityF
                     className="h-5 text-xs"
                   />
                   {freshSelectedModel.loaded && (
-                    <Badge className="text-xs bg-accent/15 text-accent border-accent/30 hover:bg-accent/15">
+                    <Badge className="text-xs bg-primary/15 text-primary border-primary/30 hover:bg-primary/15">
                       <CircleCheck className="h-3 w-3 mr-1" />
                       {t('models.status.loaded')}
                     </Badge>

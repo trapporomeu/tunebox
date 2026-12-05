@@ -117,8 +117,8 @@ export function AudioPlayer() {
         const wavesurfer = WaveSurfer.create({
           container,
           waveColor: getCSSVar('--muted'),
-          progressColor: getCSSVar('--accent'),
-          cursorColor: getCSSVar('--accent'),
+          progressColor: getCSSVar('--primary'),
+          cursorColor: getCSSVar('--primary'),
           cursorWidth: 3,
           barWidth: 2,
           barRadius: 2,
@@ -542,7 +542,7 @@ export function AudioPlayer() {
             size="icon"
             onClick={handlePlayPause}
             disabled={isLoading || duration === 0}
-            className={`shrink-0 -mt-2 ${isPlaying ? 'bg-accent text-accent-foreground' : ''}`}
+            className={`shrink-0 -mt-2 ${isPlaying ? 'bg-primary text-primary-foreground' : ''}`}
             title={duration === 0 && !isLoading ? 'Audio not loaded' : ''}
             aria-label={
               duration === 0 && !isLoading ? 'Audio not loaded' : isPlaying ? 'Pause' : 'Play'
@@ -583,7 +583,7 @@ export function AudioPlayer() {
             variant="ghost"
             size="icon"
             onClick={toggleLoop}
-            className={isLooping ? 'bg-accent text-accent-foreground' : ''}
+            className={isLooping ? 'bg-primary text-primary-foreground' : ''}
             title="Toggle loop"
             aria-label={isLooping ? 'Stop looping' : 'Loop'}
           >

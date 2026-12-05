@@ -953,7 +953,7 @@ export function ProfileForm() {
                             onClick={() => setVoiceSource('clone')}
                             className={`inline-flex items-center gap-2 px-3 py-1.5 text-sm rounded-md transition-colors ${
                               voiceSource === 'clone'
-                                ? 'bg-accent text-accent-foreground shadow-sm'
+                                ? 'bg-primary text-primary-foreground shadow-sm'
                                 : 'text-muted-foreground hover:text-foreground'
                             }`}
                           >
@@ -965,7 +965,7 @@ export function ProfileForm() {
                             onClick={() => setVoiceSource('builtin')}
                             className={`inline-flex items-center gap-2 px-3 py-1.5 text-sm rounded-md transition-colors ${
                               voiceSource === 'builtin'
-                                ? 'bg-accent text-accent-foreground shadow-sm'
+                                ? 'bg-primary text-primary-foreground shadow-sm'
                                 : 'text-muted-foreground hover:text-foreground'
                             }`}
                           >
@@ -977,7 +977,7 @@ export function ProfileForm() {
                             onClick={() => setVoiceSource('design')}
                             className={`inline-flex items-center gap-2 px-3 py-1.5 text-sm rounded-md transition-colors ${
                               voiceSource === 'design'
-                                ? 'bg-accent text-accent-foreground shadow-sm'
+                                ? 'bg-primary text-primary-foreground shadow-sm'
                                 : 'text-muted-foreground hover:text-foreground'
                             }`}
                           >
@@ -1056,7 +1056,7 @@ export function ProfileForm() {
                                   }}
                                   className={`text-left px-3 py-2 rounded-md border text-sm transition-colors ${
                                     selectedPresetVoiceId === voice.voice_id
-                                      ? 'border-accent bg-accent/10 text-accent-foreground'
+                                      ? 'border-primary bg-primary/10 text-primary-foreground'
                                       : 'border-border hover:bg-muted'
                                   }`}
                                 >
@@ -1297,9 +1297,9 @@ export function ProfileForm() {
                               <button
                                 type="button"
                                 onClick={() => avatarInputRef.current?.click()}
-                                className="absolute inset-0 rounded-full bg-accent/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer"
+                                className="absolute inset-0 rounded-full bg-primary/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer"
                               >
-                                <Edit2 className="h-6 w-6 text-accent-foreground" />
+                                <Edit2 className="h-6 w-6 text-primary-foreground" />
                               </button>
                               {(avatarPreview || editingProfile?.avatar_path) && (
                                 <button

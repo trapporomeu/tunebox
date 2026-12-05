@@ -73,7 +73,7 @@ export function AboutPage() {
                   href="https://github.com/trapporomeu"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-accent hover:underline"
+                  className="text-primary hover:underline"
                 >
                   Romeu
                 </a>

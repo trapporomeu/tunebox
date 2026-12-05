@@ -48,7 +48,7 @@ export function DubJobStrip({ active, last }: { active: DubJob | null; last: Dub
         : active.stage_label || active.kind;
     return (
       <div className="flex items-center gap-4 bg-background px-4 py-3">
-        <Loader2 className="h-4 w-4 shrink-0 animate-spin text-accent" />
+        <Loader2 className="h-4 w-4 shrink-0 animate-spin text-primary" />
         <div className="min-w-0 flex-1 space-y-1.5">
           <div className="flex items-baseline gap-2 text-sm">
             <span className="font-medium">{label}</span>
@@ -84,7 +84,7 @@ export function DubJobStrip({ active, last }: { active: DubJob | null; last: Dub
           : last.error || t('dubbing.job.failed');
     return (
       <div className="flex items-center gap-4 bg-background px-4 py-3">
-        <AlertTriangle className="h-4 w-4 shrink-0 text-amber-500" />
+        <AlertTriangle className="h-4 w-4 shrink-0 text-warning" />
         <div className="min-w-0 flex-1 text-sm">
           <span className="font-medium">{last.stage_label || last.kind}</span>
           <span className="ml-2 text-xs text-muted-foreground">{reason}</span>

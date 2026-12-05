@@ -19,9 +19,9 @@ const FIX_PATH: Record<CapabilityId, string> = {
 function dotClass(capability: CapabilityReadiness | undefined, serverDown: boolean): string {
   if (serverDown || capability?.state === 'error') return 'bg-destructive';
   if (!capability) return 'bg-muted-foreground/40';
-  if (capability.state === 'ready') return 'bg-emerald-500';
-  if (capability.state === 'downloading' || capability.state === 'loading') return 'bg-sky-500';
-  return 'bg-amber-500';
+  if (capability.state === 'ready') return 'bg-success';
+  if (capability.state === 'downloading' || capability.state === 'loading') return 'bg-info';
+  return 'bg-warning';
 }
 
 /** Rail button whose dot summarises readiness; its popover lists each capability. */

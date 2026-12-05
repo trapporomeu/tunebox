@@ -83,7 +83,7 @@ export function Sidebar({ isMacOS }: SidebarProps) {
                   style={{
                     maskImage: 'linear-gradient(to bottom, black, transparent 60%)',
                     WebkitMaskImage: 'linear-gradient(to bottom, black, transparent 60%)',
-                    border: `1px solid hsl(var(--accent) / ${accentOpacity})`,
+                    border: `1px solid hsl(var(--primary) / ${accentOpacity})`,
                   }}
                 />
               )}
@@ -103,7 +103,7 @@ export function Sidebar({ isMacOS }: SidebarProps) {
         {updateStatus.available && (
           <Link
             to="/settings"
-            className="text-[9px] font-semibold tracking-wide uppercase px-2 py-0.5 rounded-full bg-accent/15 text-accent hover:bg-accent/25 transition-colors"
+            className="text-[9px] font-semibold tracking-wide uppercase px-2 py-0.5 rounded-full bg-primary/15 text-primary hover:bg-primary/25 transition-colors"
           >
             {t('nav.updateBadge')}
           </Link>

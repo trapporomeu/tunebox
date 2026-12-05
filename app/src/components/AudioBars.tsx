@@ -11,7 +11,7 @@ interface AudioBarsProps {
 }
 
 export function AudioBars({ mode, className, barClassName }: AudioBarsProps) {
-  const activeColor = mode !== 'idle' ? 'bg-accent' : 'bg-muted-foreground/40';
+  const activeColor = mode !== 'idle' ? 'bg-primary' : 'bg-muted-foreground/40';
   return (
     <div className={cn('flex items-center gap-[2px] h-5', className)}>
       {[0, 1, 2, 3, 4].map((i) => (

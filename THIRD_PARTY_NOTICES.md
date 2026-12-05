@@ -1,6 +1,6 @@
 # Third-party notices
 
-<!-- inputs-sha256: ba7563e3a72f69c79aa94226ba0dadb6b7590d23499ac95014e4fe8210d870a0 -->
+<!-- inputs-sha256: 3d66581871b50c6af958f36b00ce34eb980012254db0995f7903dd592843a1a4 -->
 
 Tunebox's own source code is MIT licensed (see `LICENSE`). The distributed
 desktop installers and server archives bundle the third-party software below.
@@ -307,7 +307,7 @@ read from an installed environment.
 | mlx-audio | latest at build time | MIT | https://github.com/Blaizzy/mlx-audio |
 | miniaudio | latest at build time | MIT | https://github.com/irmen/pyminiaudio |
 
-## JavaScript app (119 packages)
+## JavaScript app (121 packages)
 
 | Package | Version | Licence | Source |
 | --- | --- | --- | --- |
@@ -320,6 +320,8 @@ read from an installed environment.
 | @floating-ui/dom | 1.7.4 | MIT | https://github.com/floating-ui/floating-ui |
 | @floating-ui/react-dom | 2.1.6 | MIT | https://github.com/floating-ui/floating-ui |
 | @floating-ui/utils | 0.2.10 | MIT | https://github.com/floating-ui/floating-ui |
+| @fontsource-variable/nunito | 5.3.0 | OFL-1.1 | https://github.com/fontsource/font-files |
+| @fontsource/roboto-mono | 5.3.0 | OFL-1.1 | https://github.com/fontsource/font-files |
 | @hookform/resolvers | 3.10.0 | MIT | https://github.com/react-hook-form/resolvers |
 | @radix-ui/number | 1.1.1 | MIT | https://github.com/radix-ui/primitives |
 | @radix-ui/primitive | 1.1.3 | MIT | https://github.com/radix-ui/primitives |

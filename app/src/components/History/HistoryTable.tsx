@@ -612,7 +612,7 @@ export function HistoryTable() {
                   className={cn(
                     'border rounded-md bg-card transition-colors text-left w-full',
                     isCurrentlyPlaying && 'bg-muted/70',
-                    isSelected && 'border-accent',
+                    isSelected && 'border-primary',
                   )}
                 >
                   {/* Main row */}
@@ -719,7 +719,7 @@ export function HistoryTable() {
                       </div>
                       <div className="text-xs text-muted-foreground truncate">
                         {isInProgress ? (
-                          <span className="text-accent">
+                          <span className="text-primary">
                             {gen.status === 'loading_model'
                               ? 'Loading model...'
                               : isQueued
@@ -757,7 +757,7 @@ export function HistoryTable() {
                         size="icon"
                         className={cn(
                           'h-6 w-6 text-muted-foreground/50 hover:bg-muted-foreground/20 hover:text-muted-foreground',
-                          gen.is_favorited && 'text-accent hover:text-accent',
+                          gen.is_favorited && 'text-primary hover:text-primary',
                         )}
                         aria-label={gen.is_favorited ? 'Unfavorite' : 'Favorite'}
                         onClick={() => handleToggleFavorite(gen.id)}
@@ -773,7 +773,7 @@ export function HistoryTable() {
                           size="icon"
                           className={cn(
                             'h-6 w-6 text-muted-foreground/50 hover:bg-muted-foreground/20 hover:text-muted-foreground',
-                            isVersionsExpanded && 'text-accent hover:text-accent',
+                            isVersionsExpanded && 'text-primary hover:text-primary',
                           )}
                           aria-label="Toggle versions"
                           onClick={() => setExpandedVersionsId(isVersionsExpanded ? null : gen.id)}
@@ -929,7 +929,7 @@ export function HistoryTable() {
                                   )}
                                   <span className="flex-1" />
                                   {v.is_default && (
-                                    <span className="text-[10px] bg-accent/15 text-accent px-1.5 py-0.5 rounded-full">
+                                    <span className="text-[10px] bg-primary/15 text-primary px-1.5 py-0.5 rounded-full">
                                       active
                                     </span>
                                   )}

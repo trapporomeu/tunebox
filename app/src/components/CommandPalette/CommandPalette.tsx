@@ -168,7 +168,7 @@ export function CommandPalette() {
                         onClick={() => run(item)}
                         className={cn(
                           'flex cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-sm',
-                          active ? 'bg-accent text-accent-foreground' : 'text-foreground',
+                          active ? 'bg-primary text-primary-foreground' : 'text-foreground',
                         )}
                       >
                         {Icon && <Icon className="h-4 w-4 shrink-0 opacity-80" aria-hidden />}
@@ -180,7 +180,7 @@ export function CommandPalette() {
                                 key={cap}
                                 className={
                                   active
-                                    ? 'border-accent-foreground/30 bg-transparent text-accent-foreground'
+                                    ? 'border-primary-foreground/30 bg-transparent text-primary-foreground'
                                     : undefined
                                 }
                               >
@@ -192,7 +192,7 @@ export function CommandPalette() {
                           <span
                             className={cn(
                               'shrink-0 text-xs',
-                              active ? 'text-accent-foreground/80' : 'text-muted-foreground',
+                              active ? 'text-primary-foreground/80' : 'text-muted-foreground',
                             )}
                           >
                             {item.hint}

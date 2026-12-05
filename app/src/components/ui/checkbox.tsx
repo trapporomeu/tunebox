@@ -27,15 +27,15 @@ const Checkbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(
           }
         }}
         className={cn(
-          'h-4 w-4 rounded border-2 flex items-center justify-center shrink-0 transition-colors',
-          checked ? 'bg-accent border-accent' : 'border-muted-foreground/30',
+          'h-5 w-5 rounded-lg border-[1.5px] flex items-center justify-center shrink-0 transition-colors',
+          checked ? 'bg-primary border-primary' : 'border-input',
           disabled && 'opacity-50 cursor-not-allowed',
           !disabled && 'cursor-pointer',
           className,
         )}
         {...props}
       >
-        {checked && <Check className="h-3 w-3 text-accent-foreground" />}
+        {checked && <Check className="h-3.5 w-3.5 text-primary-foreground" strokeWidth={3} />}
       </button>
     );
   },

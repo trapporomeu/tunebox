@@ -237,10 +237,10 @@ function VoiceRow({
       <TableCell>
         {enabledEffects.length > 0 ? (
           <span
-            className="inline-flex items-center gap-1 text-xs text-accent"
+            className="inline-flex items-center gap-1 text-xs text-primary"
             title={effectsSummary}
           >
-            <Sparkles className="h-3 w-3 fill-accent" />
+            <Sparkles className="h-3 w-3 fill-primary" />
             {enabledEffects.length}
           </span>
         ) : (

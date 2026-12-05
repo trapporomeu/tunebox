@@ -80,7 +80,7 @@ function ClipWaveform({
       return value ? `hsl(${value})` : '';
     };
 
-    const waveColor = getCSSVar('--accent-foreground');
+    const waveColor = getCSSVar('--primary-foreground');
 
     // Hand WaveSurfer a muted <audio> element so the MediaElement backend
     // can never bleed audio. Web Audio is doing the actual playback in
@@ -1403,7 +1403,7 @@ export function StoryTrackEditor({ storyId, items }: StoryTrackEditorProps) {
                     className={cn(
                       'absolute rounded select-none overflow-visible z-10',
                       isSelected && 'ring-2 ring-primary ring-offset-1',
-                      isTrimming && 'ring-2 ring-accent',
+                      isTrimming && 'ring-2 ring-primary',
                     )}
                     style={style}
                   >
@@ -1411,7 +1411,7 @@ export function StoryTrackEditor({ storyId, items }: StoryTrackEditorProps) {
                       type="button"
                       className={cn(
                         'w-full h-full rounded cursor-move overflow-hidden',
-                        'bg-accent/80 hover:bg-accent border border-accent-foreground/20',
+                        'bg-primary/80 hover:bg-primary border border-primary-foreground/20',
                         'flex flex-col justify-center',
                         isDragging && 'opacity-80 shadow-lg z-20',
                         !isDragging && 'transition-all duration-100',
@@ -1426,7 +1426,7 @@ export function StoryTrackEditor({ storyId, items }: StoryTrackEditorProps) {
                     >
                       {/* Clip label */}
                       <div className="absolute top-0 left-1 right-1 z-10">
-                        <p className="text-[9px] font-medium text-accent-foreground truncate">
+                        <p className="text-[9px] font-medium text-primary-foreground truncate">
                           {item.engine === 'import' ? item.text : item.profile_name}
                         </p>
                       </div>
@@ -1468,10 +1468,10 @@ export function StoryTrackEditor({ storyId, items }: StoryTrackEditorProps) {
 
               {/* Playhead - always visible */}
               <div
-                className="absolute top-0 bottom-0 w-1 bg-accent z-30 pointer-events-none rounded-full"
+                className="absolute top-0 bottom-0 w-1 bg-primary z-30 pointer-events-none rounded-full"
                 style={{ left: `${playheadLeft}px` }}
               >
-                <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-3 h-3 bg-accent rounded-full" />
+                <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-3 h-3 bg-primary rounded-full" />
               </div>
             </div>
           </div>

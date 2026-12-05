@@ -24,7 +24,7 @@ export function ModelLicenceBadge({ licence, commercialUse, className }: ModelLi
       className={cn(
         'h-4 shrink-0 whitespace-nowrap rounded-full px-1.5 py-0 text-[10px] font-medium',
         nonCommercial
-          ? 'border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400'
+          ? 'border-warning/40 bg-warning-soft text-warning'
           : 'text-muted-foreground',
         className,
       )}

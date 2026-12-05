@@ -81,7 +81,7 @@ export function GenerationPicker({ selectedId, onSelect, className }: Generation
                 type="button"
                 className={cn(
                   'w-full text-left px-3 py-2 hover:bg-muted/50 transition-colors border-b border-border/30 last:border-0',
-                  gen.id === selectedId && 'bg-accent/10',
+                  gen.id === selectedId && 'bg-primary/10',
                 )}
                 onClick={() => {
                   onSelect(gen);

@@ -38,7 +38,7 @@ export function PillAudioBars({ mode }: { mode: 'generating' | 'playing' | 'idle
       {[0, 1, 2, 3, 4].map((i) => (
         <motion.div
           key={`${mode}-${i}`}
-          className={cn('w-[3px] rounded-full', mode === 'idle' ? 'bg-accent/30' : 'bg-accent')}
+          className={cn('w-[3px] rounded-full', mode === 'idle' ? 'bg-primary/30' : 'bg-primary')}
           animate={
             mode === 'generating'
               ? { height: ['6px', '16px', '6px'] }
@@ -107,9 +107,9 @@ export function CapturePill({
   const dot = (
     <span className="relative flex h-2 w-2 shrink-0">
       {state === 'recording' && (
-        <span className="absolute inset-0 rounded-full bg-accent animate-ping opacity-70" />
+        <span className="absolute inset-0 rounded-full bg-primary animate-ping opacity-70" />
       )}
-      <span className="relative rounded-full h-2 w-2 bg-accent" />
+      <span className="relative rounded-full h-2 w-2 bg-primary" />
     </span>
   );
 
@@ -118,7 +118,7 @@ export function CapturePill({
       type="button"
       onClick={onStop}
       aria-label={t('captures.pill.stopAria')}
-      className="relative flex h-2 w-2 shrink-0 items-center justify-center rounded-full focus:outline-none focus:ring-2 focus:ring-accent/50"
+      className="relative flex h-2 w-2 shrink-0 items-center justify-center rounded-full focus:outline-none focus:ring-2 focus:ring-primary/50"
     >
       {dot}
     </button>
@@ -129,13 +129,13 @@ export function CapturePill({
   // the success moment without changing the pill's dimensions.
   const completedStroke =
     state === 'completed'
-      ? 'shadow-[inset_0_0_0_2px_hsl(var(--accent)/0.6)]'
+      ? 'shadow-[inset_0_0_0_2px_hsl(var(--primary)/0.6)]'
       : null;
 
   return (
     <div
       className={cn(
-        'inline-flex items-center gap-3 px-4 h-10 rounded-full text-accent',
+        'inline-flex items-center gap-3 px-4 h-10 rounded-full text-primary',
         'bg-white/80 ring-1 ring-black/5 shadow-lg backdrop-blur-xl',
         'dark:bg-black/55 dark:ring-0 dark:shadow-none dark:backdrop-blur-md',
         completedStroke,
@@ -149,7 +149,7 @@ export function CapturePill({
         {labelText}
       </span>
       <PillAudioBars mode={barMode} />
-      <span className="text-xs tabular-nums text-accent/70 font-medium shrink-0 -ml-1">
+      <span className="text-xs tabular-nums text-primary/70 font-medium shrink-0 -ml-1">
         {formatElapsed(elapsedMs)}
       </span>
     </div>

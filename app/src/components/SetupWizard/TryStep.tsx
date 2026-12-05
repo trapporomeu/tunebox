@@ -219,7 +219,7 @@ export function TryStep({ tier, download, onProfile, result, onResult }: TryStep
                 <Play />
                 {t('setup.try.play')}
               </Button>
-              <div className="h-6 w-16 text-accent">
+              <div className="h-6 w-16 text-primary">
                 <AudioBars mode={playing ? 'playing' : 'idle'} />
               </div>
               {seconds !== null && (
@@ -248,7 +248,7 @@ export function TryStep({ tier, download, onProfile, result, onResult }: TryStep
       {sttModel && phase === 'done' && (
         <div className="rounded-xl border border-border/60 p-4 space-y-2">
           <div className="flex items-center gap-3">
-            <Mic className="h-4 w-4 text-accent" />
+            <Mic className="h-4 w-4 text-primary" />
             <span className="text-sm font-medium">{t('setup.try.sttTitle')}</span>
             <Button
               size="sm"

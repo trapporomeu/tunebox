@@ -409,7 +409,7 @@ export function FloatingGenerateBox({
         </div>
       )}
       <motion.div
-        className="bg-background/30 backdrop-blur-2xl border border-accent/20 rounded-[2rem] shadow-2xl hover:bg-background/40 hover:border-accent/20 transition-all duration-300 p-3"
+        className="bg-background/30 backdrop-blur-2xl border border-primary/20 rounded-[2rem] shadow-2xl hover:bg-background/40 hover:border-primary/20 transition-all duration-300 p-3"
         transition={{ duration: 0.6, ease: 'easeInOut' }}
       >
         <Form {...form}>
@@ -552,7 +552,7 @@ export function FloatingGenerateBox({
                                     className={cn(
                                       'h-10 w-10 rounded-full transition-all duration-200',
                                       active
-                                        ? 'bg-accent text-accent-foreground border border-accent hover:bg-accent/90'
+                                        ? 'bg-primary text-primary-foreground border border-primary hover:bg-primary/90'
                                         : 'bg-card border border-border hover:bg-background/50',
                                     )}
                                     aria-label={active ? t('generation.persona.ariaLabelActive') : t('generation.persona.ariaLabelInactive')}
@@ -627,7 +627,7 @@ export function FloatingGenerateBox({
                           className={cn(
                             'h-10 w-10 rounded-full transition-all duration-200',
                             isInstructExpanded
-                              ? 'bg-accent text-accent-foreground border border-accent hover:bg-accent/90'
+                              ? 'bg-primary text-primary-foreground border border-primary hover:bg-primary/90'
                               : 'bg-card border border-border hover:bg-background/50',
                           )}
                           aria-label={
@@ -652,7 +652,7 @@ export function FloatingGenerateBox({
                     type="submit"
                     disabled={isPending || !selectedProfileId || profileUnsupported || speechBlocked}
                     className={cn(
-                      'h-10 rounded-full bg-accent hover:bg-accent/90 hover:scale-105 text-accent-foreground shadow-lg hover:shadow-accent/50 transition-all duration-200',
+                      'h-10 rounded-full bg-primary hover:bg-primary/90 hover:scale-105 text-primary-foreground shadow-lg hover:shadow-primary/50 transition-all duration-200',
                       showGenerateHint ? 'gap-2 px-3.5' : 'w-10',
                     )}
                     size={showGenerateHint ? 'default' : 'icon'}
@@ -705,7 +705,7 @@ export function FloatingGenerateBox({
                                 ? t('generation.instruct.placeholderOmnivoice')
                                 : t('generation.instruct.placeholder')
                             }
-                            className="resize-none bg-transparent border border-accent/20 focus-visible:ring-1 focus-visible:ring-accent/40 rounded-2xl text-sm placeholder:text-muted-foreground/60 w-full px-3 py-2"
+                            className="resize-none bg-transparent border border-primary/20 focus-visible:ring-1 focus-visible:ring-primary/40 rounded-2xl text-sm placeholder:text-muted-foreground/60 w-full px-3 py-2"
                             style={{ minHeight: '60px', maxHeight: '160px' }}
                             maxLength={500}
                           />
