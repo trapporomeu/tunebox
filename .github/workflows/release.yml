@@ -928,7 +928,8 @@ jobs:
             exit 0
           fi
           missing=""
-          for platform in darwin-aarch64 darwin-x86_64 windows-x86_64 linux-x86_64; do
+          # macOS builds are off (see the release matrix), so only Windows and Linux.
+          for platform in windows-x86_64 linux-x86_64; do
             jq -e --arg p "$platform" '.platforms[$p].url' "$RUNNER_TEMP/latest.json" >/dev/null || missing="$missing $platform"
           done
           if [ -n "$missing" ]; then

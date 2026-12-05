@@ -6,6 +6,15 @@ GitHub release notes.
 
 ## [Unreleased]
 
+## [0.8.0]
+
+- New look: rounded, calmer interface with its own colors, icon and symbol.
+- The app runs in any language. Eleven come translated; any other is
+  translated once by the local language model and kept on this computer.
+- The local server moved to port 17620, so Tunebox and Voicebox can run on
+  the same computer. Agents set up for 0.7.1 need the new address.
+- Brazilian Portuguese translation finished.
+
 ## [0.7.1]
 
 First Tunebox release.
