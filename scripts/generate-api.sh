@@ -65,12 +65,12 @@ echo "Generating TypeScript client..."
 cd app
 bunx --bun openapi-typescript-codegen \
     --input openapi.json \
-    --output src/lib/api \
+    --output src/api \
     --client fetch \
     --useOptions \
     --exportSchemas true
 
-echo "API client generated in app/src/lib/api"
+echo "API client generated in app/src/api"
 
 # Clean up
 if [ "$STARTED_BACKEND" = true ]; then

@@ -66,7 +66,7 @@ class TauriLifecycle implements PlatformLifecycle {
       // Listen for window close request from Rust
       await listen<null>('window-close-requested', async () => {
         // Import store here to avoid circular dependency
-        const { useServerStore } = await import('@/stores/serverStore');
+        const { useServerStore } = await import('@/state/server');
         const keepRunning = useServerStore.getState().keepServerRunningOnClose;
 
         // Check if server was started by this app instance

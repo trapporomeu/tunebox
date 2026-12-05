@@ -8,7 +8,7 @@ target
 .tauri
 
 # Generated files
-app/src/lib/api
+app/src/api
 
 # Config files (don't lint/format)
 *.config.js

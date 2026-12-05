@@ -257,24 +257,24 @@ If your model produces trailing silence, set `needs_trim=True` on your `ModelCon
 
 ### 3.1 TypeScript Types
 
-In `app/src/lib/api/types.ts`:
+In `app/src/api/types.ts`:
 - Add to the `engine` union type on `GenerationRequest`
 
 ### 3.2 Language Maps
 
-In `app/src/lib/constants/languages.ts`:
+In `app/src/constants/languages.ts`:
 - Add entry to `ENGINE_LANGUAGES` record
 - Add any new language codes to `ALL_LANGUAGES` if needed
 
 ### 3.3 Engine/Model Selector
 
-In `app/src/components/Generation/EngineModelSelector.tsx`:
+In `app/src/features/compose/engine-model-selector.tsx`:
 - Add entry to `ENGINE_OPTIONS` and `ENGINE_DESCRIPTIONS`
 - Add to `ENGLISH_ONLY_ENGINES` if applicable
 
 ### 3.4 Form Hook
 
-In `app/src/lib/hooks/useGenerationForm.ts`:
+In `app/src/hooks/use-generation-form.ts`:
 - Add to Zod schema enum for `engine`
 - Add engine-to-model-name mapping
 - Update payload construction for engine-specific fields
@@ -283,7 +283,7 @@ In `app/src/lib/hooks/useGenerationForm.ts`:
 
 ### 3.5 Model Management
 
-In `app/src/components/ServerSettings/ModelManagement.tsx`:
+In `app/src/features/settings/server/model-management.tsx`:
 - Add description to `MODEL_DESCRIPTIONS` record
 - Add model name to `voiceModels` filter condition
 
@@ -662,8 +662,8 @@ Use this as a gate between phases. Do not proceed to the next phase until every 
 
 ### Phase 2–3: Route, Service, and Frontend
 - [ ] Confirmed zero changes needed in routes/services (or documented why custom behavior is needed)
-- [ ] Added engine to TypeScript union type in `app/src/lib/api/types.ts`
-- [ ] Added language map entry in `app/src/lib/constants/languages.ts`
+- [ ] Added engine to TypeScript union type in `app/src/api/types.ts`
+- [ ] Added language map entry in `app/src/constants/languages.ts`
 - [ ] Added to `ENGINE_OPTIONS` and `ENGINE_DESCRIPTIONS` in `EngineModelSelector.tsx`
 - [ ] Added to Zod schema and model-name mapping in `useGenerationForm.ts`
 - [ ] Added description in `ModelManagement.tsx`

@@ -123,7 +123,7 @@ After starting the backend server:
 ```bash
 ./scripts/generate-api.sh
 ```
-This downloads the OpenAPI schema and generates the TypeScript client in `app/src/lib/api/`
+This downloads the OpenAPI schema and generates the TypeScript client in `app/src/api/`
 
 ### Convert Assets to Web Formats
 

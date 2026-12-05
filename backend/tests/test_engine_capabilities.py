@@ -92,13 +92,13 @@ def test_engines_route():
 
 
 def test_tag_vocabulary_matches_the_composer():
-    source = (REPO / "app/src/components/Generation/ParalinguisticInput.tsx").read_text()
+    source = (REPO / "app/src/features/compose/paralinguistic-input.tsx").read_text()
     app_tags = re.findall(r"\{ tag: '\[([^\]]+)\]'", source)
     assert app_tags == list(caps.PARALINGUISTIC_TAGS)
 
 
 def test_app_language_lists_match_the_server():
-    source = (REPO / "app/src/lib/constants/languages.ts").read_text()
+    source = (REPO / "app/src/constants/languages.ts").read_text()
     block = source.split("export const ENGINE_LANGUAGES", 1)[1].split("} as const;", 1)[0]
     app = {
         engine: set(re.findall(r"'([a-z]{2})'", body))

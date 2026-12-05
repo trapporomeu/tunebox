@@ -1,0 +1,33 @@
+import { useTranslation } from 'react-i18next';
+import { cn } from '@/utils/cn';
+import { Badge } from './badge';
+
+interface ModelLicenceBadgeProps {
+  licence?: string;
+  commercialUse?: boolean;
+  className?: string;
+}
+
+/** Small badge naming a model's weights licence; non-commercial licences get a warning style. */
+export function ModelLicenceBadge({ licence, commercialUse, className }: ModelLicenceBadgeProps) {
+  const { t } = useTranslation();
+  if (!licence) return null;
+  const nonCommercial = commercialUse === false;
+  return (
+    <Badge
+      variant="outline"
+      title={
+        nonCommercial
+          ? t('models.licence.nonCommercialTooltip', { licence })
+          : t('models.licence.tooltip', { licence })
+      }
+      className={cn(
+        'h-4 shrink-0 whitespace-nowrap rounded-full px-1.5 py-0 text-[10px] font-medium',
+        nonCommercial ? 'border-warning/40 bg-warning-soft text-warning' : 'text-muted-foreground',
+        className,
+      )}
+    >
+      {nonCommercial ? t('models.licence.nonCommercialLabel', { licence }) : licence}
+    </Badge>
+  );
+}

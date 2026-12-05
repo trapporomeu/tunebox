@@ -64,11 +64,11 @@ Follow the guide's phases in order. Key files to modify:
 - Update regex in `backend/models.py`
 
 **Frontend (Phase 3):**
-- `app/src/lib/api/types.ts` — engine union type
-- `app/src/lib/constants/languages.ts` — ENGINE_LANGUAGES
-- `app/src/components/Generation/EngineModelSelector.tsx` — ENGINE_OPTIONS, ENGINE_DESCRIPTIONS
-- `app/src/lib/hooks/useGenerationForm.ts` — Zod schema, model-name mapping
-- `app/src/components/ServerSettings/ModelManagement.tsx` — MODEL_DESCRIPTIONS
+- `app/src/api/types.ts` — engine union type
+- `app/src/constants/languages.ts` — ENGINE_LANGUAGES
+- `app/src/features/compose/engine-model-selector.tsx` — ENGINE_OPTIONS, ENGINE_DESCRIPTIONS
+- `app/src/hooks/use-generation-form.ts` — Zod schema, model-name mapping
+- `app/src/features/settings/server/model-management.tsx` — MODEL_DESCRIPTIONS
 
 **Dependencies (Phase 4):**
 - `backend/requirements.txt`

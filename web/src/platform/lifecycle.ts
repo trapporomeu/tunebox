@@ -1,5 +1,5 @@
 import type { PlatformLifecycle, ServerLogEntry } from '@/platform/types';
-import { getDefaultServerUrl } from '@/stores/serverStore';
+import { getDefaultServerUrl } from '@/state/server';
 
 class WebLifecycle implements PlatformLifecycle {
   onServerReady?: () => void;

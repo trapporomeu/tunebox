@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { matchScore, normalize, rankItems, textContainsQuery } from '../src/lib/utils/fuzzy';
+import { matchScore, normalize, rankItems, textContainsQuery } from '../src/utils/fuzzy';
 
 const generate = {
   label: 'Generate speech',

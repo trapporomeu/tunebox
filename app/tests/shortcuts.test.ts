@@ -8,7 +8,7 @@ import {
   shortcutHint,
   shortcutKeycaps,
   shortcutsForScope,
-} from '../src/lib/utils/shortcuts';
+} from '../src/utils/shortcuts';
 
 const key = (
   k: string,

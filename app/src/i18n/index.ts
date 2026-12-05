@@ -1,17 +1,17 @@
 import i18n from 'i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import { initReactI18next } from 'react-i18next';
-import bn from './locales/bn/translation.json';
-import en from './locales/en/translation.json';
-import es from './locales/es/translation.json';
-import fr from './locales/fr/translation.json';
-import it from './locales/it/translation.json';
-import ja from './locales/ja/translation.json';
-import ko from './locales/ko/translation.json';
-import ptBR from './locales/pt-BR/translation.json';
-import vi from './locales/vi/translation.json';
-import zhCN from './locales/zh-CN/translation.json';
-import zhTW from './locales/zh-TW/translation.json';
+import bn from '@/i18n/locales/bn/translation.json';
+import en from '@/i18n/locales/en/translation.json';
+import es from '@/i18n/locales/es/translation.json';
+import fr from '@/i18n/locales/fr/translation.json';
+import it from '@/i18n/locales/it/translation.json';
+import ja from '@/i18n/locales/ja/translation.json';
+import ko from '@/i18n/locales/ko/translation.json';
+import ptBR from '@/i18n/locales/pt-BR/translation.json';
+import vi from '@/i18n/locales/vi/translation.json';
+import zhCN from '@/i18n/locales/zh-CN/translation.json';
+import zhTW from '@/i18n/locales/zh-TW/translation.json';
 
 export const SUPPORTED_LANGUAGES = [
   { code: 'en', label: 'English' },

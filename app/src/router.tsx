@@ -1,16 +1,10 @@
 import {
-  createRootRoute,
-  createRoute,
-  createRouter,
-  Outlet,
-  redirect,
-} from '@tanstack/react-router';
-import {
   Waveform as AudioLines,
   Cube as Box,
   ClosedCaptioning as Captions,
   Cpu,
   FilmStrip as Film,
+  ClockCounterClockwise as History,
   Info,
   Microphone as Mic,
   Plug,
@@ -19,41 +13,44 @@ import {
   Sparkle as Sparkles,
   SpeakerHigh as Volume2,
   MagicWand as Wand2,
-  ClockCounterClockwise as History,
 } from '@phosphor-icons/react';
-import { AppFrame } from '@/components/AppFrame/AppFrame';
-import { CapturesTab } from '@/components/CapturesTab/CapturesTab';
-import { DubbingTab } from '@/components/DubbingTab/DubbingTab';
-import { DubEditor } from '@/components/DubbingTab/DubEditor';
-import { CommandPalette } from '@/components/CommandPalette/CommandPalette';
-import { ShortcutCheatsheet } from '@/components/CommandPalette/ShortcutCheatsheet';
-import { EffectsTab } from '@/components/EffectsTab/EffectsTab';
-import { MainEditor } from '@/components/MainEditor/MainEditor';
-import { MicrophonePermissionDialog } from '@/components/MicrophonePermissionDialog/MicrophonePermissionDialog';
-import { ModelsTab } from '@/components/ModelsTab/ModelsTab';
-import { PageReadinessBanner } from '@/components/Readiness/ReadinessBanner';
-import { ServerDownBanner } from '@/components/Readiness/ServerDownBanner';
-import { AboutPage } from '@/components/ServerTab/AboutPage';
-import { CapturesPage } from '@/components/ServerTab/CapturesPage';
-import { ChangelogPage } from '@/components/ServerTab/ChangelogPage';
-import { GeneralPage } from '@/components/ServerTab/GeneralPage';
-import { GenerationPage } from '@/components/ServerTab/GenerationPage';
-import { GpuPage } from '@/components/ServerTab/GpuPage';
-import { LogsPage } from '@/components/ServerTab/LogsPage';
-import { MCPPage } from '@/components/ServerTab/MCPPage';
-import { SettingsLayout } from '@/components/ServerTab/ServerTab';
-import { Sidebar } from '@/components/Sidebar';
-import { StoriesTab } from '@/components/StoriesTab/StoriesTab';
-import { Toaster } from '@/components/ui/toaster';
-import { VoicesTab } from '@/components/VoicesTab/VoicesTab';
-import { useGlobalShortcuts } from '@/lib/hooks/useGlobalShortcuts';
-import { useGenerationProgress } from '@/lib/hooks/useGenerationProgress';
-import { useModelDownloadToast } from '@/lib/hooks/useModelDownloadToast';
 import {
-  type EngineCapabilityFilter,
-  isEngineCapabilityFilter,
-} from '@/lib/utils/engineCapabilities';
-import { MODEL_DISPLAY_NAMES, useRestoreActiveTasks } from '@/lib/hooks/useRestoreActiveTasks';
+  createRootRoute,
+  createRoute,
+  createRouter,
+  Outlet,
+  redirect,
+} from '@tanstack/react-router';
+import { CapturesTab } from '@/features/captures/captures-screen';
+import { MainEditor } from '@/features/compose/main-editor';
+import { DubEditor } from '@/features/dubbing/dub-editor';
+import { DubbingTab } from '@/features/dubbing/dubbing-screen';
+import { EffectsTab } from '@/features/effects/effects-screen';
+import { ModelsTab } from '@/features/models/models-screen';
+import { CommandPalette } from '@/features/palette/command-palette';
+import { ShortcutCheatsheet } from '@/features/palette/shortcut-cheatsheet';
+import { MicrophonePermissionDialog } from '@/features/permissions/microphone-permission-dialog';
+import { PageReadinessBanner } from '@/features/readiness/readiness-banner';
+import { ServerDownBanner } from '@/features/readiness/server-down-banner';
+import { AboutPage } from '@/features/settings/about-page';
+import { CapturesPage } from '@/features/settings/captures-page';
+import { ChangelogPage } from '@/features/settings/changelog-page';
+import { GeneralPage } from '@/features/settings/general-page';
+import { GenerationPage } from '@/features/settings/generation-page';
+import { GpuPage } from '@/features/settings/gpu-page';
+import { LogsPage } from '@/features/settings/logs-page';
+import { MCPPage } from '@/features/settings/mcp-page';
+import { SettingsLayout } from '@/features/settings/server-screen';
+import { StoriesTab } from '@/features/stories/stories-screen';
+import { VoicesTab } from '@/features/voices/voices-screen';
+import { useGenerationProgress } from '@/hooks/use-generation-progress';
+import { useGlobalShortcuts } from '@/hooks/use-global-shortcuts';
+import { useModelDownloadToast } from '@/hooks/use-model-download-toast';
+import { MODEL_DISPLAY_NAMES, useRestoreActiveTasks } from '@/hooks/use-restore-active-tasks';
+import { Toaster } from '@/kit/toaster';
+import { AppFrame } from '@/shell/app-frame';
+import { Sidebar } from '@/shell/sidebar';
+import { type EngineCapabilityFilter, isEngineCapabilityFilter } from '@/utils/engine-capabilities';
 
 // Simple platform check that works in both web and Tauri
 const isMacOS = () => navigator.platform.toLowerCase().includes('mac');

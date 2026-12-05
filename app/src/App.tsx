@@ -1,26 +1,22 @@
 import { RouterProvider } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
-import { BrandSeal } from '@/components/BrandMark';
-import { DictateWindow } from '@/components/DictateWindow/DictateWindow';
-import { SetupWizard } from '@/components/SetupWizard/SetupWizard';
-import ShinyText from '@/components/ShinyText';
-import { TitleBarDragRegion } from '@/components/TitleBarDragRegion';
-import { useAutoUpdater } from '@/hooks/useAutoUpdater';
-import { useThemeSync } from '@/hooks/useThemeSync';
-import { apiClient } from '@/lib/api/client';
-import type { HealthResponse } from '@/lib/api/types';
-import { useChordSync } from '@/lib/hooks/useChordSync';
-import { TOP_SAFE_AREA_PADDING } from '@/lib/constants/ui';
-import { cn } from '@/lib/utils/cn';
-import { usePlatform } from '@/platform/PlatformContext';
-import { router } from '@/router';
-import { useLogStore } from '@/stores/logStore';
-import {
-  getDefaultServerUrl,
-  isLoopbackTuneboxServerUrl,
-  useServerStore,
-} from '@/stores/serverStore';
-import { useSetupStore } from '@/stores/setupStore';
+import { apiClient } from '@/api/client';
+import type { HealthResponse } from '@/api/types';
+import { TOP_SAFE_AREA_PADDING } from '@/constants/ui';
+import { DictateWindow } from '@/features/dictation/dictate-window';
+import { SetupWizard } from '@/features/onboarding/setup-wizard';
+import { useAutoUpdater } from '@/hooks/use-auto-updater';
+import { useChordSync } from '@/hooks/use-chord-sync';
+import { useThemeSync } from '@/hooks/use-theme-sync';
+import ShinyText from '@/kit/shiny-text';
+import { usePlatform } from '@/platform/context';
+import { BrandSeal } from '@/shell/brand-mark';
+import { TitleBarDragRegion } from '@/shell/title-bar-drag-region';
+import { useLogStore } from '@/state/log';
+import { getDefaultServerUrl, isLoopbackTuneboxServerUrl, useServerStore } from '@/state/server';
+import { useSetupStore } from '@/state/setup';
+import { cn } from '@/utils/cn';
+import { router } from './router';
 
 function isDictateView(): boolean {
   if (typeof window === 'undefined') return false;

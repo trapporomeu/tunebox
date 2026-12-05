@@ -321,7 +321,7 @@ REFERENCE_DURATION_TOLERANCE_SECONDS = 0.5
 Container metadata, resampling and the frontend WebM-to-WAV conversion can
 make a clip trimmed or recorded to exactly the limit decode a few hundred
 milliseconds longer. Mirrors ``REFERENCE_AUDIO_TOLERANCE_SECONDS`` in
-``app/src/lib/utils/referenceAudio.ts``.
+``app/src/utils/reference-audio.ts``.
 """
 
 
