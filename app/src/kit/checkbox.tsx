@@ -1,5 +1,5 @@
-import { Check } from '@phosphor-icons/react';
 import * as React from 'react';
+import { Check } from '@/kit/icons';
 import { cn } from '@/utils/cn';
 
 export interface CheckboxProps {

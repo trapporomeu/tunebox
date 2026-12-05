@@ -1,10 +1,10 @@
-import { Check, Copy, Plug, Trash as Trash2, Graph as Waypoints } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { useMCPBindings } from '@/hooks/use-mcp-bindings';
 import { useProfiles } from '@/hooks/use-profiles';
 import { useCaptureSettings } from '@/hooks/use-settings';
 import { Button } from '@/kit/button';
+import { Check, Copy, Plug, Trash as Trash2, Graph as Waypoints } from '@/kit/icons';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/kit/select';
 import { useServerStore } from '@/state/server';
 import { formatDate } from '@/utils/format';

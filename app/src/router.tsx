@@ -1,20 +1,4 @@
 import {
-  Waveform as AudioLines,
-  Cube as Box,
-  ClosedCaptioning as Captions,
-  Cpu,
-  FilmStrip as Film,
-  ClockCounterClockwise as History,
-  Info,
-  Microphone as Mic,
-  Plug,
-  Scroll as ScrollText,
-  GearSix as Settings,
-  Sparkle as Sparkles,
-  SpeakerHigh as Volume2,
-  MagicWand as Wand2,
-} from '@phosphor-icons/react';
-import {
   createRootRoute,
   createRoute,
   createRouter,
@@ -47,6 +31,22 @@ import { useGenerationProgress } from '@/hooks/use-generation-progress';
 import { useGlobalShortcuts } from '@/hooks/use-global-shortcuts';
 import { useModelDownloadToast } from '@/hooks/use-model-download-toast';
 import { MODEL_DISPLAY_NAMES, useRestoreActiveTasks } from '@/hooks/use-restore-active-tasks';
+import {
+  Waveform as AudioLines,
+  Cube as Box,
+  ClosedCaptioning as Captions,
+  Cpu,
+  FilmStrip as Film,
+  ClockCounterClockwise as History,
+  Info,
+  Microphone as Mic,
+  Plug,
+  Scroll as ScrollText,
+  GearSix as Settings,
+  Sparkle as Sparkles,
+  SpeakerHigh as Volume2,
+  MagicWand as Wand2,
+} from '@/kit/icons';
 import { Toaster } from '@/kit/toaster';
 import { AppFrame } from '@/shell/app-frame';
 import { Sidebar } from '@/shell/sidebar';

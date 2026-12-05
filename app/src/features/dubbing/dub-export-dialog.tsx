@@ -1,9 +1,3 @@
-import {
-  Warning as AlertTriangle,
-  CheckCircle as CheckCircle2,
-  DownloadSimple as Download,
-  CircleNotch as Loader2,
-} from '@phosphor-icons/react';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -18,6 +12,12 @@ import { dubLanguageName, isDubJobActive } from '@/hooks/use-dub';
 import { Button } from '@/kit/button';
 import { Checkbox } from '@/kit/checkbox';
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/kit/dialog';
+import {
+  Warning as AlertTriangle,
+  CheckCircle as CheckCircle2,
+  DownloadSimple as Download,
+  CircleNotch as Loader2,
+} from '@/kit/icons';
 import { Progress } from '@/kit/progress';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/kit/select';
 import { usePlatform } from '@/platform/context';

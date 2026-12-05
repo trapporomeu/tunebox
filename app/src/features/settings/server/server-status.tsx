@@ -1,7 +1,7 @@
-import { CircleNotch as Loader2, XCircle } from '@phosphor-icons/react';
 import { useServerHealth } from '@/hooks/use-server';
 import { Badge } from '@/kit/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/kit/card';
+import { CircleNotch as Loader2, XCircle } from '@/kit/icons';
 import { useServerStore } from '@/state/server';
 
 export function ServerStatus() {

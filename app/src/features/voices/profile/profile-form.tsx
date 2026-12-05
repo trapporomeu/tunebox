@@ -1,13 +1,4 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import {
-  PencilSimpleLine as Edit2,
-  Microphone as Mic,
-  Monitor,
-  MusicNotes as Music,
-  Sparkle as Sparkles,
-  UploadSimple as Upload,
-  X,
-} from '@phosphor-icons/react';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -43,6 +34,15 @@ import {
   FormLabel,
   FormMessage,
 } from '@/kit/form';
+import {
+  PencilSimpleLine as Edit2,
+  Microphone as Mic,
+  Monitor,
+  MusicNotes as Music,
+  Sparkle as Sparkles,
+  UploadSimple as Upload,
+  X,
+} from '@/kit/icons';
 import { Input } from '@/kit/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/kit/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/kit/tabs';

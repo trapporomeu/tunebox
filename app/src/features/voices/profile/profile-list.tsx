@@ -1,10 +1,10 @@
-import { Info, Microphone as Mic, Sparkle as Sparkles } from '@phosphor-icons/react';
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { isProfileCompatibleWithEngine } from '@/features/compose/engine-model-selector';
 import { useProfiles } from '@/hooks/use-profiles';
 import { Button } from '@/kit/button';
 import { EmptyState } from '@/kit/empty-state';
+import { Info, Microphone as Mic, Sparkle as Sparkles } from '@/kit/icons';
 import { useUIStore } from '@/state/ui';
 import { ProfileCard } from './profile-card';
 import { ProfileForm } from './profile-form';

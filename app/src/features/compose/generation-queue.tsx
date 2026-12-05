@@ -1,16 +1,16 @@
-import {
-  CheckCircle as CircleCheck,
-  XCircle as CircleX,
-  ListNumbers as ListOrdered,
-  CircleNotch as Loader2,
-  X,
-} from '@phosphor-icons/react';
 import { useMutation, useQueries, useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { apiClient } from '@/api/client';
 import type { HistoryResponse } from '@/api/types';
 import { Button } from '@/kit/button';
+import {
+  CheckCircle as CircleCheck,
+  XCircle as CircleX,
+  ListNumbers as ListOrdered,
+  CircleNotch as Loader2,
+  X,
+} from '@/kit/icons';
 import { Popover, PopoverContent, PopoverTrigger } from '@/kit/popover';
 import { useToast } from '@/kit/use-toast';
 import { useGenerationStore } from '@/state/generation';

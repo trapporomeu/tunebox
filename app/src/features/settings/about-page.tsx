@@ -1,7 +1,7 @@
-import { ArrowUpRight, GithubLogo as Github } from '@phosphor-icons/react';
 import type { CSSProperties, ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ArrowUpRight, GithubLogo as Github } from '@/kit/icons';
 import { usePlatform } from '@/platform/context';
 import { BrandSeal } from '@/shell/brand-mark';
 import { LegalNoticesDialog } from './legal-notices-dialog';
@@ -106,6 +106,17 @@ export function AboutPage() {
               >
                 {t('settings.about.legal.open')}
               </button>
+            </p>
+            <p className="text-xs text-muted-foreground/40 pt-1">
+              {t('settings.about.iconsBy')}{' '}
+              <a
+                href="https://icons8.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-muted-foreground/60 transition-colors"
+              >
+                Icons8
+              </a>
             </p>
             <LegalNoticesDialog open={legalOpen} onOpenChange={setLegalOpen} />
           </FadeIn>

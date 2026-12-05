@@ -1,4 +1,3 @@
-import { Keyboard } from '@phosphor-icons/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/kit/button';
@@ -10,6 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/kit/dialog';
+import { Keyboard } from '@/kit/icons';
 import { cn } from '@/utils/cn';
 import {
   canonicalKeyFromEvent,

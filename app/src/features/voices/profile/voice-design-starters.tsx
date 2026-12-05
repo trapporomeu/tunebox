@@ -1,9 +1,9 @@
-import { CircleNotch as Loader2 } from '@phosphor-icons/react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { apiClient } from '@/api/client';
 import type { DesignStartingPoint, VoiceDescriptionReading } from '@/api/types';
+import { CircleNotch as Loader2 } from '@/kit/icons';
 import { cn } from '@/utils/cn';
 import { activeStartingPoint, designDetailRows, designPromptToSend } from '@/utils/voice-design';
 

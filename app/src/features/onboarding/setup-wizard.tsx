@@ -1,4 +1,3 @@
-import { Check } from '@phosphor-icons/react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -7,6 +6,7 @@ import type { SetupCheck, SetupTier, SetupTierId } from '@/api/types';
 import { ttsModelName } from '@/constants/engines';
 import { TOP_SAFE_AREA_PADDING } from '@/constants/ui';
 import { Button } from '@/kit/button';
+import { Check } from '@/kit/icons';
 import { router } from '@/router';
 import { BrandSeal } from '@/shell/brand-mark';
 import { TitleBar } from '@/shell/title-bar';

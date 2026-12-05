@@ -1,13 +1,13 @@
-import {
-  WarningCircle as AlertCircle,
-  DownloadSimple as Download,
-  ArrowsClockwise as RefreshCw,
-} from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
 import { useAutoUpdater } from '@/hooks/use-auto-updater';
 import { Badge } from '@/kit/badge';
 import { Button } from '@/kit/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/kit/card';
+import {
+  WarningCircle as AlertCircle,
+  DownloadSimple as Download,
+  ArrowsClockwise as RefreshCw,
+} from '@/kit/icons';
 import { Progress } from '@/kit/progress';
 import { usePlatform } from '@/platform/context';
 

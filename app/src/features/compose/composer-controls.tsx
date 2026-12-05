@@ -1,4 +1,3 @@
-import { type Icon as AppIcon, Smiley as Laugh } from '@phosphor-icons/react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
@@ -6,6 +5,7 @@ import { apiClient } from '@/api/client';
 import type { PresetVoice } from '@/api/types';
 import { useProfiles } from '@/hooks/use-profiles';
 import { Button } from '@/kit/button';
+import { type Icon as AppIcon, Smiley as Laugh } from '@/kit/icons';
 import { Popover, PopoverContent, PopoverTrigger } from '@/kit/popover';
 import {
   Select,

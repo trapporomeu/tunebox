@@ -15,6 +15,12 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
+import { useQuery } from '@tanstack/react-query';
+import { useCallback, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { apiClient } from '@/api/client';
+import type { AvailableEffect, EffectConfig, EffectPresetResponse } from '@/api/types';
+import { Button } from '@/kit/button';
 import {
   CaretDown as ChevronDown,
   CaretRight as ChevronRight,
@@ -22,13 +28,7 @@ import {
   Plus,
   Power,
   Trash as Trash2,
-} from '@phosphor-icons/react';
-import { useQuery } from '@tanstack/react-query';
-import { useCallback, useMemo, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { apiClient } from '@/api/client';
-import type { AvailableEffect, EffectConfig, EffectPresetResponse } from '@/api/types';
-import { Button } from '@/kit/button';
+} from '@/kit/icons';
 import { Label } from '@/kit/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/kit/select';
 import { Slider } from '@/kit/slider';

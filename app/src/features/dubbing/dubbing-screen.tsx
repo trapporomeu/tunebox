@@ -1,12 +1,3 @@
-import {
-  FilmSlate as Clapperboard,
-  FileAudio,
-  DotsThree as MoreHorizontal,
-  Pencil,
-  Plus,
-  Trash as Trash2,
-  UploadSimple as Upload,
-} from '@phosphor-icons/react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { type DragEvent, useEffect, useMemo, useRef, useState } from 'react';
@@ -39,6 +30,15 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/kit/dropdown-menu';
+import {
+  FilmSlate as Clapperboard,
+  FileAudio,
+  DotsThree as MoreHorizontal,
+  Pencil,
+  Plus,
+  Trash as Trash2,
+  UploadSimple as Upload,
+} from '@/kit/icons';
 import { Input } from '@/kit/input';
 import { useToast } from '@/kit/use-toast';
 import { usePlatform } from '@/platform/context';

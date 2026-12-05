@@ -1,4 +1,4 @@
-import type { Icon as AppIcon } from '@phosphor-icons/react';
+import type { Icon as AppIcon } from '@/kit/icons';
 import { rankItems, type Searchable } from '@/utils/fuzzy';
 
 export type PaletteGroupId = 'actions' | 'goTo' | 'voices' | 'dubs' | 'takes';

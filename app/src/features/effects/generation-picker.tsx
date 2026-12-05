@@ -1,9 +1,9 @@
-import { CaretDown as ChevronDown, MagnifyingGlass as Search } from '@phosphor-icons/react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { HistoryResponse } from '@/api/types';
 import { useHistory } from '@/hooks/use-history';
 import { Button } from '@/kit/button';
+import { CaretDown as ChevronDown, MagnifyingGlass as Search } from '@/kit/icons';
 import { Input } from '@/kit/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/kit/popover';
 import { cn } from '@/utils/cn';

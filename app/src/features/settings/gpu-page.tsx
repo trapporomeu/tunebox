@@ -1,3 +1,10 @@
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { apiClient } from '@/api/client';
+import type { CudaDownloadProgress, HealthResponse, RocmDownloadProgress } from '@/api/types';
+import { useServerHealth } from '@/hooks/use-server';
+import { Button } from '@/kit/button';
 import {
   WarningCircle as AlertCircle,
   AppleLogo as Apple,
@@ -7,14 +14,7 @@ import {
   Cpu as Microchip,
   ArrowClockwise as RotateCw,
   Trash as Trash2,
-} from '@phosphor-icons/react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { apiClient } from '@/api/client';
-import type { CudaDownloadProgress, HealthResponse, RocmDownloadProgress } from '@/api/types';
-import { useServerHealth } from '@/hooks/use-server';
-import { Button } from '@/kit/button';
+} from '@/kit/icons';
 import { Progress } from '@/kit/progress';
 import { usePlatform } from '@/platform/context';
 import { useServerStore } from '@/state/server';

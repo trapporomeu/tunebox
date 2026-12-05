@@ -1,14 +1,9 @@
-import {
-  CircleNotch as Loader2,
-  Plus,
-  Sparkle as Sparkles,
-  MagicWand as Wand2,
-} from '@phosphor-icons/react';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { apiClient } from '@/api/client';
 import type { EffectPresetResponse } from '@/api/types';
 import { Button } from '@/kit/button';
+import { CircleNotch as Loader2, Plus, Sparkle as Sparkles, MagicWand as Wand2 } from '@/kit/icons';
 import {
   ListPane,
   ListPaneActions,

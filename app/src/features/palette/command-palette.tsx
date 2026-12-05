@@ -1,8 +1,8 @@
-import { MagnifyingGlass as Search } from '@phosphor-icons/react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DialogOverlay, DialogPortal } from '@/kit/dialog';
+import { MagnifyingGlass as Search } from '@/kit/icons';
 import { Kbd } from '@/kit/kbd';
 import { useUIStore } from '@/state/ui';
 import { cn } from '@/utils/cn';

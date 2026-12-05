@@ -381,3 +381,19 @@
   animation-play-state: paused !important;
   background-color: hsl(var(--muted-foreground)) !important;
 }
+
+/* Icons from the Puffy Filled bank (kit/icons.tsx): a PNG mask painted with
+   the text color. Zero specificity, so size classes like h-4 w-4 win. */
+@layer base {
+  :where(.tb-icon) {
+    display: inline-block;
+    flex-shrink: 0;
+    width: var(--icon-size, 1em);
+    height: var(--icon-size, 1em);
+    background-color: currentColor;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    vertical-align: -0.125em;
+  }
+}

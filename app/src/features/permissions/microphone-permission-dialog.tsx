@@ -1,4 +1,3 @@
-import { ArrowSquareOut as ExternalLink, MicrophoneSlash as MicOff } from '@phosphor-icons/react';
 import { invoke } from '@tauri-apps/api/core';
 import { listen, type UnlistenFn } from '@tauri-apps/api/event';
 import { useCallback, useEffect, useState } from 'react';
@@ -17,6 +16,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/kit/dialog';
+import { ArrowSquareOut as ExternalLink, MicrophoneSlash as MicOff } from '@/kit/icons';
 import { usePlatform } from '@/platform/context';
 
 function detectOs(isTauri: boolean): 'windows' | 'macos' | 'linux' | 'browser' {

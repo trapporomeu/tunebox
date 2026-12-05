@@ -1,10 +1,3 @@
-import {
-  WarningCircle as AlertCircle,
-  DownloadSimple as Download,
-  CircleNotch as Loader2,
-  ArrowClockwise as RotateCw,
-  Trash as Trash2,
-} from '@phosphor-icons/react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { apiClient } from '@/api/client';
@@ -12,6 +5,13 @@ import type { CudaDownloadProgress, RocmDownloadProgress } from '@/api/types';
 import { useServerHealth } from '@/hooks/use-server';
 import { Button } from '@/kit/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/kit/card';
+import {
+  WarningCircle as AlertCircle,
+  DownloadSimple as Download,
+  CircleNotch as Loader2,
+  ArrowClockwise as RotateCw,
+  Trash as Trash2,
+} from '@/kit/icons';
 import { Progress } from '@/kit/progress';
 import { usePlatform } from '@/platform/context';
 import { useServerStore } from '@/state/server';

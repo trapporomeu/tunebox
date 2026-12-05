@@ -1,13 +1,3 @@
-import {
-  Check,
-  CaretDown as ChevronDown,
-  FolderOpen,
-  Info,
-  Keyboard,
-  Laptop,
-  Lock,
-  SpeakerHigh as Volume2,
-} from '@phosphor-icons/react';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Qwen3ModelSize, VoiceProfileResponse, WhisperModelSize } from '@/api/types';
@@ -28,6 +18,16 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/kit/dropdown-menu';
+import {
+  Check,
+  CaretDown as ChevronDown,
+  FolderOpen,
+  Info,
+  Keyboard,
+  Laptop,
+  Lock,
+  SpeakerHigh as Volume2,
+} from '@/kit/icons';
 import { Input } from '@/kit/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/kit/select';
 import { Toggle } from '@/kit/toggle';

@@ -1,9 +1,3 @@
-import {
-  Microphone,
-  Plus,
-  MagnifyingGlass as Search,
-  Sparkle as Sparkles,
-} from '@phosphor-icons/react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -13,6 +7,7 @@ import { BOTTOM_SAFE_AREA_PADDING } from '@/constants/ui';
 import { ProfileForm } from '@/features/voices/profile/profile-form';
 import { useProfiles } from '@/hooks/use-profiles';
 import { Button } from '@/kit/button';
+import { Microphone, Plus, MagnifyingGlass as Search, Sparkle as Sparkles } from '@/kit/icons';
 import { Input } from '@/kit/input';
 import { MultiSelect } from '@/kit/multi-select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/kit/table';

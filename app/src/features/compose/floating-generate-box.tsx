@@ -1,11 +1,3 @@
-import {
-  ArrowUp,
-  DiceFive as Dices,
-  ListPlus,
-  CircleNotch as Loader2,
-  SlidersHorizontal,
-  MagicWand as Wand2,
-} from '@phosphor-icons/react';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useMatchRoute } from '@tanstack/react-router';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -26,6 +18,14 @@ import { useStory } from '@/hooks/use-stories';
 import { languageName } from '@/i18n/auto-translate';
 import { Button } from '@/kit/button';
 import { Form, FormControl, FormField, FormItem, FormMessage } from '@/kit/form';
+import {
+  ArrowUp,
+  DiceFive as Dices,
+  ListPlus,
+  CircleNotch as Loader2,
+  SlidersHorizontal,
+  MagicWand as Wand2,
+} from '@/kit/icons';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/kit/select';
 import { Textarea } from '@/kit/textarea';
 import { useToast } from '@/kit/use-toast';

@@ -1,6 +1,6 @@
-import { DotsThree as MoreHorizontal } from '@phosphor-icons/react';
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
 import * as React from 'react';
+import { DotsThree as MoreHorizontal } from '@/kit/icons';
 import { cn } from '@/utils/cn';
 
 const DropdownMenu = DropdownMenuPrimitive.Root;

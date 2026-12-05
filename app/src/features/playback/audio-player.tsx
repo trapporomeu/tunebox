@@ -1,3 +1,9 @@
+import { useQuery } from '@tanstack/react-query';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import WaveSurfer from 'wavesurfer.js';
+import { apiClient } from '@/api/client';
+import { Button } from '@/kit/button';
 import {
   Pause,
   Play,
@@ -5,13 +11,7 @@ import {
   SpeakerHigh as Volume2,
   SpeakerSlash as VolumeX,
   X,
-} from '@phosphor-icons/react';
-import { useQuery } from '@tanstack/react-query';
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import WaveSurfer from 'wavesurfer.js';
-import { apiClient } from '@/api/client';
-import { Button } from '@/kit/button';
+} from '@/kit/icons';
 import { Slider } from '@/kit/slider';
 import { usePlatform } from '@/platform/context';
 import { usePlayerStore } from '@/state/player';

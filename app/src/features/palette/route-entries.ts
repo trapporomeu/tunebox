@@ -1,4 +1,4 @@
-import type { Icon as AppIcon } from '@phosphor-icons/react';
+import type { Icon as AppIcon } from '@/kit/icons';
 
 /**
  * What a route says about itself to the command palette. Declared once on the

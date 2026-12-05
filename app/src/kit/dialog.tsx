@@ -1,6 +1,6 @@
-import { X } from '@phosphor-icons/react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import * as React from 'react';
+import { X } from '@/kit/icons';
 import { cn } from '@/utils/cn';
 
 const Dialog = DialogPrimitive.Root;

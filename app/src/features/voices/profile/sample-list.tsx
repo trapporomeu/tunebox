@@ -1,13 +1,3 @@
-import {
-  Check,
-  PencilSimple as Edit,
-  Pause,
-  Play,
-  Plus,
-  Trash as Trash2,
-  SpeakerHigh as Volume2,
-  X,
-} from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { apiClient } from '@/api/client';
@@ -22,6 +12,16 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/kit/dialog';
+import {
+  Check,
+  PencilSimple as Edit,
+  Pause,
+  Play,
+  Plus,
+  Trash as Trash2,
+  SpeakerHigh as Volume2,
+  X,
+} from '@/kit/icons';
 import { Slider } from '@/kit/slider';
 import { Textarea } from '@/kit/textarea';
 import { useToast } from '@/kit/use-toast';

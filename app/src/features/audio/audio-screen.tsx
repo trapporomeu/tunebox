@@ -1,11 +1,3 @@
-import {
-  Check,
-  CheckCircle as CheckCircle2,
-  PencilSimple as Edit,
-  Plus,
-  SpeakerHifi as Speaker,
-  Trash as Trash2,
-} from '@phosphor-icons/react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -22,6 +14,14 @@ import {
   DialogTitle,
 } from '@/kit/dialog';
 import { EmptyState } from '@/kit/empty-state';
+import {
+  Check,
+  CheckCircle as CheckCircle2,
+  PencilSimple as Edit,
+  Plus,
+  SpeakerHifi as Speaker,
+  Trash as Trash2,
+} from '@/kit/icons';
 import { Input } from '@/kit/input';
 import { Label } from '@/kit/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/kit/select';

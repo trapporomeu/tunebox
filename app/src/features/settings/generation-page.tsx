@@ -1,13 +1,13 @@
+import { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useGenerationSettings } from '@/hooks/use-settings';
+import { Button } from '@/kit/button';
 import {
   FolderOpen,
   Translate as Languages,
   Microphone as Mic,
   Lightning as Zap,
-} from '@phosphor-icons/react';
-import { useCallback, useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useGenerationSettings } from '@/hooks/use-settings';
-import { Button } from '@/kit/button';
+} from '@/kit/icons';
 import { Slider } from '@/kit/slider';
 import { Toggle } from '@/kit/toggle';
 import { usePlatform } from '@/platform/context';

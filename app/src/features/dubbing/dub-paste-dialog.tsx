@@ -1,4 +1,3 @@
-import { CircleNotch as Loader2, Lock } from '@phosphor-icons/react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -13,6 +12,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/kit/dialog';
+import { CircleNotch as Loader2, Lock } from '@/kit/icons';
 import { Textarea } from '@/kit/textarea';
 import { useToast } from '@/kit/use-toast';
 import { cn } from '@/utils/cn';

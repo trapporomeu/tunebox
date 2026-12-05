@@ -1,13 +1,13 @@
+import { useTranslation } from 'react-i18next';
+import type { SetupCheck, SetupProbe, SetupProbeId } from '@/api/types';
+import { Button } from '@/kit/button';
 import {
   Warning as AlertTriangle,
   CheckCircle as CheckCircle2,
   CircleNotch as Loader2,
   ArrowsClockwise as RefreshCw,
   XCircle,
-} from '@phosphor-icons/react';
-import { useTranslation } from 'react-i18next';
-import type { SetupCheck, SetupProbe, SetupProbeId } from '@/api/types';
-import { Button } from '@/kit/button';
+} from '@/kit/icons';
 import { cn } from '@/utils/cn';
 
 const PROBE_ORDER: SetupProbeId[] = ['os', 'ram', 'disk', 'cache', 'accelerator', 'network'];

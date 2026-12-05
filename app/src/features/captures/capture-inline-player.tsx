@@ -1,7 +1,7 @@
-import { CircleNotch as Loader2, Pause, Play } from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 import WaveSurfer from 'wavesurfer.js';
 import { Button } from '@/kit/button';
+import { CircleNotch as Loader2, Pause, Play } from '@/kit/icons';
 import { cn } from '@/utils/cn';
 import { debug } from '@/utils/debug';
 

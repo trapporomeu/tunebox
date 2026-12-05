@@ -1,9 +1,9 @@
-import { ArrowClockwise as RotateCw, Warning as ServerCrash } from '@phosphor-icons/react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { useServerHealth } from '@/hooks/use-server';
 import { Button } from '@/kit/button';
+import { ArrowClockwise as RotateCw, Warning as ServerCrash } from '@/kit/icons';
 
 /** Shown on every page while the backend can't be reached. */
 export function ServerDownBanner() {

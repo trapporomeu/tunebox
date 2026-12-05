@@ -1,8 +1,8 @@
-import { Microphone as Mic, Pause, Play, UploadSimple as Upload } from '@phosphor-icons/react';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/kit/button';
 import { FormControl, FormItem, FormMessage } from '@/kit/form';
+import { Microphone as Mic, Pause, Play, UploadSimple as Upload } from '@/kit/icons';
 
 interface AudioSampleUploadProps {
   file: File | null | undefined;

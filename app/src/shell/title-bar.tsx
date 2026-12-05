@@ -1,7 +1,7 @@
-import { CopySimple, Minus, Square, X } from '@phosphor-icons/react';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Minus, WindowMaximize, WindowRestore, X } from '@/kit/icons';
 import { usePlatform } from '@/platform/context';
 import { cn } from '@/utils/cn';
 
@@ -60,7 +60,7 @@ function WindowControls() {
         className={cn(button, 'hover:bg-foreground/10')}
         onClick={() => void getCurrentWindow().toggleMaximize()}
       >
-        {maximized ? <CopySimple size={13} className="-scale-x-100" /> : <Square size={12} />}
+        {maximized ? <WindowRestore size={14} /> : <WindowMaximize size={14} />}
       </button>
       <button
         type="button"

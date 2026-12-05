@@ -1,4 +1,3 @@
-import { Sparkle as Sparkles, UploadSimple as Upload } from '@phosphor-icons/react';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { HistoryTable } from '@/features/history/history-table';
@@ -13,6 +12,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/kit/dialog';
+import { Sparkle as Sparkles, UploadSimple as Upload } from '@/kit/icons';
 import { useToast } from '@/kit/use-toast';
 import { usePlayerStore } from '@/state/player';
 import { useUIStore } from '@/state/ui';

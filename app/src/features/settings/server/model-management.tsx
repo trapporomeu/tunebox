@@ -1,21 +1,3 @@
-import {
-  CaretDown as ChevronDown,
-  CaretRight as ChevronRight,
-  CaretUp as ChevronUp,
-  CheckCircle as CircleCheck,
-  XCircle as CircleX,
-  DownloadSimple as Download,
-  ArrowSquareOut as ExternalLink,
-  FolderOpen,
-  HardDrive,
-  Heart,
-  CircleNotch as Loader2,
-  ArrowCounterClockwise as RotateCcw,
-  Scales as Scale,
-  Trash as Trash2,
-  Plugs as Unplug,
-  X,
-} from '@phosphor-icons/react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { useCallback, useMemo, useState } from 'react';
@@ -38,6 +20,24 @@ import {
 import { Badge } from '@/kit/badge';
 import { Button } from '@/kit/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/kit/dialog';
+import {
+  CaretDown as ChevronDown,
+  CaretRight as ChevronRight,
+  CaretUp as ChevronUp,
+  CheckCircle as CircleCheck,
+  XCircle as CircleX,
+  DownloadSimple as Download,
+  ArrowSquareOut as ExternalLink,
+  FolderOpen,
+  HardDrive,
+  Heart,
+  CircleNotch as Loader2,
+  ArrowCounterClockwise as RotateCcw,
+  Scales as Scale,
+  Trash as Trash2,
+  Plugs as Unplug,
+  X,
+} from '@/kit/icons';
 import { ModelLicenceBadge } from '@/kit/model-licence-badge';
 import { Progress } from '@/kit/progress';
 import { useToast } from '@/kit/use-toast';

@@ -1,11 +1,3 @@
-import {
-  Check,
-  DownloadSimple as Download,
-  PencilSimple as Edit,
-  SlidersHorizontal,
-  Trash as Trash2,
-  MagicWand as Wand2,
-} from '@phosphor-icons/react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { VoiceProfileResponse } from '@/api/types';
@@ -22,6 +14,14 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/kit/dialog';
+import {
+  Check,
+  DownloadSimple as Download,
+  PencilSimple as Edit,
+  SlidersHorizontal,
+  Trash as Trash2,
+  MagicWand as Wand2,
+} from '@/kit/icons';
 import { VoiceAvatar } from '@/kit/voice-avatar';
 import { useUIStore } from '@/state/ui';
 import { cn } from '@/utils/cn';

@@ -1,9 +1,9 @@
-import { Microphone as Mic, Pause, Play, Stop as Square } from '@phosphor-icons/react';
 import { memo, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Visualizer } from 'react-sound-visualizer';
 import { Button } from '@/kit/button';
 import { FormControl, FormItem, FormMessage } from '@/kit/form';
+import { Microphone as Mic, Pause, Play, Stop as Square } from '@/kit/icons';
 import { formatAudioDuration } from '@/utils/audio';
 import { REFERENCE_AUDIO_RECORDING_LIMIT_SECONDS } from '@/utils/reference-audio';
 

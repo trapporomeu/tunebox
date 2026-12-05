@@ -1,9 +1,9 @@
-import { MagnifyingGlass as Search, X } from '@phosphor-icons/react';
 import { Link, Outlet, useMatchRoute, useRouter } from '@tanstack/react-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BOTTOM_SAFE_AREA_PADDING } from '@/constants/ui';
 import { collectRouteEntries, type RouteLike } from '@/features/palette/route-entries';
+import { MagnifyingGlass as Search, X } from '@/kit/icons';
 import { usePlatform } from '@/platform/context';
 import { usePlayerStore } from '@/state/player';
 import { cn } from '@/utils/cn';

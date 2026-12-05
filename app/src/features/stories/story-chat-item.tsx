@@ -1,13 +1,5 @@
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import {
-  DotsSixVertical as GripVertical,
-  DotsThree as MoreHorizontal,
-  MusicNotes as Music,
-  Play,
-  ArrowCounterClockwise as RotateCcw,
-  Trash as Trash2,
-} from '@phosphor-icons/react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { StoryItemDetail } from '@/api/types';
@@ -18,6 +10,14 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/kit/dropdown-menu';
+import {
+  DotsSixVertical as GripVertical,
+  DotsThree as MoreHorizontal,
+  MusicNotes as Music,
+  Play,
+  ArrowCounterClockwise as RotateCcw,
+  Trash as Trash2,
+} from '@/kit/icons';
 import { Textarea } from '@/kit/textarea';
 import { VoiceAvatar } from '@/kit/voice-avatar';
 import { useServerStore } from '@/state/server';

@@ -1,3 +1,7 @@
+import { Link, useMatchRoute } from '@tanstack/react-router';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ReadinessStatusButton } from '@/features/readiness/readiness-status-button';
 import {
   type Icon as AppIcon,
   BookOpen,
@@ -8,11 +12,7 @@ import {
   GearSix as Settings,
   SlidersHorizontal,
   Users,
-} from '@phosphor-icons/react';
-import { Link, useMatchRoute } from '@tanstack/react-router';
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { ReadinessStatusButton } from '@/features/readiness/readiness-status-button';
+} from '@/kit/icons';
 import { usePlatform } from '@/platform/context';
 import type { UpdateStatus } from '@/platform/types';
 import { cn } from '@/utils/cn';

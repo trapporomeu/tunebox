@@ -1,5 +1,4 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { CircleNotch as Loader2, XCircle } from '@phosphor-icons/react';
 import i18n from 'i18next';
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
@@ -18,6 +17,7 @@ import {
   FormLabel,
   FormMessage,
 } from '@/kit/form';
+import { CircleNotch as Loader2, XCircle } from '@/kit/icons';
 import { Input } from '@/kit/input';
 import { useToast } from '@/kit/use-toast';
 import { usePlatform } from '@/platform/context';

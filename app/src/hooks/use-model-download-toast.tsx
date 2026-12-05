@@ -1,10 +1,6 @@
-import {
-  CheckCircle as CheckCircle2,
-  CircleNotch as Loader2,
-  XCircle,
-} from '@phosphor-icons/react';
 import { useCallback, useEffect, useRef } from 'react';
 import type { ModelProgress } from '@/api/types';
+import { CheckCircle as CheckCircle2, CircleNotch as Loader2, XCircle } from '@/kit/icons';
 import { Progress } from '@/kit/progress';
 import { useToast } from '@/kit/use-toast';
 import { useServerStore } from '@/state/server';

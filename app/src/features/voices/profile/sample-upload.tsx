@@ -1,5 +1,4 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Microphone as Mic, Monitor, UploadSimple as Upload } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -12,6 +11,7 @@ import { useTranscription } from '@/hooks/use-transcription';
 import { Button } from '@/kit/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/kit/dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/kit/form';
+import { Microphone as Mic, Monitor, UploadSimple as Upload } from '@/kit/icons';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/kit/tabs';
 import { Textarea } from '@/kit/textarea';
 import { useToast } from '@/kit/use-toast';

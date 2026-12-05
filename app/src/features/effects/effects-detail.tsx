@@ -1,10 +1,3 @@
-import {
-  CircleNotch as Loader2,
-  Play,
-  FloppyDisk as Save,
-  Trash as Trash2,
-  MagicWand as Wand2,
-} from '@phosphor-icons/react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -21,6 +14,13 @@ import {
   DialogTitle,
 } from '@/kit/dialog';
 import { EmptyState } from '@/kit/empty-state';
+import {
+  CircleNotch as Loader2,
+  Play,
+  FloppyDisk as Save,
+  Trash as Trash2,
+  MagicWand as Wand2,
+} from '@/kit/icons';
 import { Input } from '@/kit/input';
 import { Label } from '@/kit/label';
 import { Separator } from '@/kit/separator';

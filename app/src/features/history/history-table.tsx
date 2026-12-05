@@ -1,18 +1,3 @@
-import {
-  WarningCircle as AlertCircle,
-  Waveform as AudioLines,
-  DownloadSimple as Download,
-  FileZip as FileArchive,
-  ListChecks,
-  CircleNotch as Loader2,
-  DotsThree as MoreHorizontal,
-  Play,
-  ArrowCounterClockwise as RotateCcw,
-  Stop as Square,
-  Star,
-  Trash as Trash2,
-  MagicWand as Wand2,
-} from '@phosphor-icons/react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
@@ -52,6 +37,21 @@ import {
   DropdownMenuTrigger,
 } from '@/kit/dropdown-menu';
 import { EmptyState } from '@/kit/empty-state';
+import {
+  WarningCircle as AlertCircle,
+  Waveform as AudioLines,
+  DownloadSimple as Download,
+  FileZip as FileArchive,
+  ListChecks,
+  CircleNotch as Loader2,
+  DotsThree as MoreHorizontal,
+  Play,
+  ArrowCounterClockwise as RotateCcw,
+  Stop as Square,
+  Star,
+  Trash as Trash2,
+  MagicWand as Wand2,
+} from '@/kit/icons';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/kit/select';
 import { Textarea } from '@/kit/textarea';
 import { useToast } from '@/kit/use-toast';

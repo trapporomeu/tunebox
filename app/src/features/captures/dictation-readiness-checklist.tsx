@@ -1,3 +1,10 @@
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useEffect, useMemo, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
+import { apiClient } from '@/api/client';
+import type { ActiveDownloadTask } from '@/api/types';
+import type { DictationReadiness, ReadinessGate } from '@/hooks/use-dictation-readiness';
+import { Button } from '@/kit/button';
 import {
   PersonArmsSpread as Accessibility,
   CheckCircle as CheckCircle2,
@@ -7,14 +14,7 @@ import {
   ArrowSquareOut as ExternalLink,
   Keyboard,
   CircleNotch as Loader2,
-} from '@phosphor-icons/react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useEffect, useMemo, useRef } from 'react';
-import { useTranslation } from 'react-i18next';
-import { apiClient } from '@/api/client';
-import type { ActiveDownloadTask } from '@/api/types';
-import type { DictationReadiness, ReadinessGate } from '@/hooks/use-dictation-readiness';
-import { Button } from '@/kit/button';
+} from '@/kit/icons';
 import { useToast } from '@/kit/use-toast';
 import { cn } from '@/utils/cn';
 

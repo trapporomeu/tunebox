@@ -1,7 +1,7 @@
-import { CircleNotch as Loader2, XCircle } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
 import type { ModelProgress as ModelProgressType } from '@/api/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/kit/card';
+import { CircleNotch as Loader2, XCircle } from '@/kit/icons';
 import { Progress } from '@/kit/progress';
 import { useServerStore } from '@/state/server';
 

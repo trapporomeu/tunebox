@@ -1,4 +1,3 @@
-import { Warning as AlertTriangle, CircleNotch as Loader2 } from '@phosphor-icons/react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -6,6 +5,7 @@ import { apiClient } from '@/api/client';
 import type { DubJob } from '@/api/types';
 import { jobCounts } from '@/hooks/use-dub';
 import { Button } from '@/kit/button';
+import { Warning as AlertTriangle, CircleNotch as Loader2 } from '@/kit/icons';
 import { Progress } from '@/kit/progress';
 import { useToast } from '@/kit/use-toast';
 import { useDubStore } from '@/state/dub';

@@ -1,19 +1,3 @@
-import {
-  Check,
-  Copy,
-  Stack as GalleryVerticalEnd,
-  DotsSix as GripHorizontal,
-  Minus,
-  Pause,
-  Play,
-  Plus,
-  ArrowCounterClockwise as RotateCcw,
-  Scissors,
-  Stop as Square,
-  Trash as Trash2,
-  SpeakerHigh as Volume2,
-  SpeakerSlash as VolumeX,
-} from '@phosphor-icons/react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import WaveSurfer from 'wavesurfer.js';
@@ -35,6 +19,22 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/kit/dropdown-menu';
+import {
+  Check,
+  Copy,
+  Stack as GalleryVerticalEnd,
+  DotsSix as GripHorizontal,
+  Minus,
+  Pause,
+  Play,
+  Plus,
+  ArrowCounterClockwise as RotateCcw,
+  Scissors,
+  Stop as Square,
+  Trash as Trash2,
+  SpeakerHigh as Volume2,
+  SpeakerSlash as VolumeX,
+} from '@/kit/icons';
 import { Popover, PopoverContent, PopoverTrigger } from '@/kit/popover';
 import { Slider } from '@/kit/slider';
 import { useToast } from '@/kit/use-toast';

@@ -1,9 +1,9 @@
-import { Cloud, CircleNotch as Loader2 } from '@phosphor-icons/react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import i18n from 'i18next';
 import { useEffect, useState } from 'react';
 import { apiClient } from '@/api/client';
 import { Button } from '@/kit/button';
+import { Cloud, CircleNotch as Loader2 } from '@/kit/icons';
 import { useToast } from '@/kit/use-toast';
 import { SettingRow, SettingSection } from './setting-row';
 

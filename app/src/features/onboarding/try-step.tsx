@@ -1,15 +1,15 @@
-import {
-  WarningCircle as AlertCircle,
-  CircleNotch as Loader2,
-  Microphone as Mic,
-  Play,
-} from '@phosphor-icons/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { apiClient } from '@/api/client';
 import type { SetupTier, WhisperModelSize } from '@/api/types';
 import { AudioBars } from '@/kit/audio-bars';
 import { Button } from '@/kit/button';
+import {
+  WarningCircle as AlertCircle,
+  CircleNotch as Loader2,
+  Microphone as Mic,
+  Play,
+} from '@/kit/icons';
 import type { StarterDownloadState } from './use-starter-download';
 
 // The starter voices are English presets, so the line stays English whatever

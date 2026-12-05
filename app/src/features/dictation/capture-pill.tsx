@@ -1,6 +1,6 @@
-import { WarningCircle as AlertCircle } from '@phosphor-icons/react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import { WarningCircle as AlertCircle } from '@/kit/icons';
 import { cn } from '@/utils/cn';
 
 /**

@@ -1,13 +1,13 @@
-import {
-  WarningCircle as AlertCircle,
-  CheckCircle as CheckCircle2,
-  CircleNotch as Loader2,
-} from '@phosphor-icons/react';
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { SetupCheck, SetupTier, SetupTierId } from '@/api/types';
 import { Badge } from '@/kit/badge';
 import { Button } from '@/kit/button';
+import {
+  WarningCircle as AlertCircle,
+  CheckCircle as CheckCircle2,
+  CircleNotch as Loader2,
+} from '@/kit/icons';
 import { ModelLicenceBadge } from '@/kit/model-licence-badge';
 import { Progress } from '@/kit/progress';
 import { cn } from '@/utils/cn';

@@ -1,7 +1,7 @@
-import { X } from '@phosphor-icons/react';
 import * as ToastPrimitives from '@radix-ui/react-toast';
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
+import { X } from '@/kit/icons';
 import { cn } from '@/utils/cn';
 
 const ToastProvider = ToastPrimitives.Provider;

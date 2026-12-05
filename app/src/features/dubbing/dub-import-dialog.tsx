@@ -1,12 +1,3 @@
-import {
-  CaretDown as ChevronDown,
-  FilmSlate as Clapperboard,
-  FileAudio,
-  FileText,
-  CircleNotch as Loader2,
-  UploadSimple as Upload,
-  X,
-} from '@phosphor-icons/react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
@@ -31,6 +22,15 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/kit/dialog';
+import {
+  CaretDown as ChevronDown,
+  FilmSlate as Clapperboard,
+  FileAudio,
+  FileText,
+  CircleNotch as Loader2,
+  UploadSimple as Upload,
+  X,
+} from '@/kit/icons';
 import { MultiSelect } from '@/kit/multi-select';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/kit/select';
 import { Toggle } from '@/kit/toggle';

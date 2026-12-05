@@ -1,9 +1,9 @@
-import { Warning as AlertTriangle, ArrowSquareOut as ExternalLink } from '@phosphor-icons/react';
 import { invoke } from '@tauri-apps/api/core';
 import { listen, type UnlistenFn } from '@tauri-apps/api/event';
 import { useCallback, useEffect, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { Button } from '@/kit/button';
+import { Warning as AlertTriangle, ArrowSquareOut as ExternalLink } from '@/kit/icons';
 import { usePlatform } from '@/platform/context';
 
 /**

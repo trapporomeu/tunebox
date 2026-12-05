@@ -1,15 +1,10 @@
-import {
-  Warning as AlertTriangle,
-  Check,
-  CircleNotch as Loader2,
-  Minus,
-} from '@phosphor-icons/react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { Fragment, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { apiClient } from '@/api/client';
 import { useDubCapabilities } from '@/hooks/use-dub';
+import { Warning as AlertTriangle, Check, CircleNotch as Loader2, Minus } from '@/kit/icons';
 import { useToast } from '@/kit/use-toast';
 import { cn } from '@/utils/cn';
 

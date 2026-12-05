@@ -1,9 +1,9 @@
-import { Lock, LockOpen, ArrowsClockwise as RefreshCw, Scissors } from '@phosphor-icons/react';
 import { memo, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { DubLine } from '@/api/types';
 import { formatTimecode } from '@/hooks/use-dub';
 import { Button } from '@/kit/button';
+import { Lock, LockOpen, ArrowsClockwise as RefreshCw, Scissors } from '@/kit/icons';
 import { Textarea } from '@/kit/textarea';
 import { cn } from '@/utils/cn';
 

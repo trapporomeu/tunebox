@@ -1,9 +1,3 @@
-import {
-  WarningCircle as AlertCircle,
-  DownloadSimple as Download,
-  CircleNotch as Loader2,
-  ArrowClockwise as RotateCw,
-} from '@phosphor-icons/react';
 import { Link, useMatchRoute } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import type { CapabilityId, CapabilityReadiness } from '@/api/types';
@@ -16,6 +10,12 @@ import {
 import { useServerHealth } from '@/hooks/use-server';
 import { useCaptureSettings } from '@/hooks/use-settings';
 import { Button } from '@/kit/button';
+import {
+  WarningCircle as AlertCircle,
+  DownloadSimple as Download,
+  CircleNotch as Loader2,
+  ArrowClockwise as RotateCw,
+} from '@/kit/icons';
 import { Progress } from '@/kit/progress';
 import { cn } from '@/utils/cn';
 

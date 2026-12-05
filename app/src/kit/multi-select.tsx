@@ -1,6 +1,6 @@
-import { Check, CaretDown as ChevronDown } from '@phosphor-icons/react';
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
 import * as React from 'react';
+import { Check, CaretDown as ChevronDown } from '@/kit/icons';
 import { cn } from '@/utils/cn';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from './dropdown-menu';
 

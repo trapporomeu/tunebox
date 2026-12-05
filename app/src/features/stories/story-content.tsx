@@ -13,15 +13,6 @@ import {
   sortableKeyboardCoordinates,
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
-import {
-  BookOpenText as BookAudio,
-  CaretDown as ChevronDown,
-  DownloadSimple as Download,
-  FileAudio,
-  MusicNotes as Music,
-  Plus,
-  UploadSimple as Upload,
-} from '@phosphor-icons/react';
 import { Link } from '@tanstack/react-router';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -48,6 +39,15 @@ import {
   DropdownMenuTrigger,
 } from '@/kit/dropdown-menu';
 import { EmptyState } from '@/kit/empty-state';
+import {
+  BookOpenText as BookAudio,
+  CaretDown as ChevronDown,
+  DownloadSimple as Download,
+  FileAudio,
+  MusicNotes as Music,
+  Plus,
+  UploadSimple as Upload,
+} from '@/kit/icons';
 import { Input } from '@/kit/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/kit/popover';
 import { useToast } from '@/kit/use-toast';

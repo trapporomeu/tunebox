@@ -1,15 +1,3 @@
-import {
-  Warning as AlertTriangle,
-  ArrowLeft,
-  CaretDown as ChevronDown,
-  CaretUp as ChevronUp,
-  ClipboardText as ClipboardPaste,
-  DownloadSimple as Download,
-  Info,
-  Translate as Languages,
-  CircleNotch as Loader2,
-  MagicWand as Wand2,
-} from '@phosphor-icons/react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link, useParams } from '@tanstack/react-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -45,6 +33,18 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/kit/dropdown-menu';
+import {
+  Warning as AlertTriangle,
+  ArrowLeft,
+  CaretDown as ChevronDown,
+  CaretUp as ChevronUp,
+  ClipboardText as ClipboardPaste,
+  DownloadSimple as Download,
+  Info,
+  Translate as Languages,
+  CircleNotch as Loader2,
+  MagicWand as Wand2,
+} from '@/kit/icons';
 import { Input } from '@/kit/input';
 import { Slider } from '@/kit/slider';
 import { Toggle } from '@/kit/toggle';

@@ -1,5 +1,5 @@
-import type { Icon as AppIcon } from '@phosphor-icons/react';
 import type { ReactNode } from 'react';
+import type { Icon as AppIcon } from '@/kit/icons';
 import { cn } from '@/utils/cn';
 
 /** Empty screen or list: a soft icon tile, a short title, one sentence and at most one action. */

@@ -1,5 +1,4 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { PencilSimpleLine as Edit2, X } from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -18,6 +17,7 @@ import {
 } from '@/hooks/use-profiles';
 import { Button } from '@/kit/button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/kit/form';
+import { PencilSimpleLine as Edit2, X } from '@/kit/icons';
 import { Input } from '@/kit/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/kit/select';
 import { Textarea } from '@/kit/textarea';

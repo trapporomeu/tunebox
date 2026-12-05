@@ -1,3 +1,9 @@
+import { useQuery } from '@tanstack/react-query';
+import { useRouter } from '@tanstack/react-router';
+import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
+import { apiClient } from '@/api/client';
+import { useProfiles } from '@/hooks/use-profiles';
 import {
   ArrowRight,
   DownloadSimple as Download,
@@ -13,13 +19,7 @@ import {
   UserPlus,
   SpeakerHigh as Volume2,
   MagicWand as Wand2,
-} from '@phosphor-icons/react';
-import { useQuery } from '@tanstack/react-query';
-import { useRouter } from '@tanstack/react-router';
-import { useMemo } from 'react';
-import { useTranslation } from 'react-i18next';
-import { apiClient } from '@/api/client';
-import { useProfiles } from '@/hooks/use-profiles';
+} from '@/kit/icons';
 import { usePlatform } from '@/platform/context';
 import { useDubStore } from '@/state/dub';
 import { usePlayerStore } from '@/state/player';

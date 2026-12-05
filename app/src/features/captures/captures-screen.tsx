@@ -1,22 +1,3 @@
-import {
-  ClosedCaptioning as Captions,
-  Check,
-  CaretDown as ChevronDown,
-  RadioButton as CircleDot,
-  Copy,
-  DownloadSimple as Download,
-  FileAudio,
-  FileText,
-  CircleNotch as Loader2,
-  Microphone as Mic,
-  Faders as Settings2,
-  Sparkle as Sparkles,
-  Stop as Square,
-  Subtitles,
-  Trash as Trash2,
-  UploadSimple as Upload,
-  SpeakerHigh as Volume2,
-} from '@phosphor-icons/react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { listen, type UnlistenFn } from '@tauri-apps/api/event';
@@ -57,6 +38,25 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/kit/dropdown-menu';
+import {
+  ClosedCaptioning as Captions,
+  Check,
+  CaretDown as ChevronDown,
+  RadioButton as CircleDot,
+  Copy,
+  DownloadSimple as Download,
+  FileAudio,
+  FileText,
+  CircleNotch as Loader2,
+  Microphone as Mic,
+  Faders as Settings2,
+  Sparkle as Sparkles,
+  Stop as Square,
+  Subtitles,
+  Trash as Trash2,
+  UploadSimple as Upload,
+  SpeakerHigh as Volume2,
+} from '@/kit/icons';
 import { Textarea } from '@/kit/textarea';
 import { useToast } from '@/kit/use-toast';
 import { usePlatform } from '@/platform/context';
