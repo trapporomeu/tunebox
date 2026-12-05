@@ -2,7 +2,7 @@ import { ArrowUpRight, Github } from 'lucide-react';
 import type { CSSProperties, ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import tuneboxLogo from '@/assets/tunebox-logo.png';
+import { BrandSeal } from '@/components/BrandMark';
 import { usePlatform } from '@/platform/PlatformContext';
 import { LegalNoticesDialog } from './LegalNoticesDialog';
 
@@ -47,12 +47,12 @@ export function AboutPage() {
       <div className="max-w-md mx-auto h-full flex items-center">
         <div className="flex flex-col items-center text-center space-y-5">
           <FadeIn delay={0}>
-            <img src={tuneboxLogo} alt="Tunebox" className="w-20 h-20 object-contain" />
+            <BrandSeal label="Tunebox" className="size-20 shadow-md" />
           </FadeIn>
 
           <FadeIn delay={80}>
             <div className="space-y-1.5">
-              <h1 className="text-lg font-semibold">Tunebox</h1>
+              <h1 className="text-xl font-black tracking-tight">Tunebox</h1>
               <p className="text-xs text-muted-foreground/60 h-4">
                 {version ? `v${version}` : '\u00A0'}
               </p>

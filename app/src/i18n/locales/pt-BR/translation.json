@@ -48,7 +48,7 @@
     "unknownError": "Erro desconhecido"
   },
   "nav": {
-    "generate": "Gerar",
+    "generate": "Gerar fala",
     "stories": "Histórias",
     "captures": "Capturas",
     "voices": "Vozes",
@@ -57,7 +57,9 @@
     "models": "Modelos",
     "settings": "Configurações",
     "updateBadge": "Atualização",
-    "dubbing": "Dubbing"
+    "dubbing": "Dublagem",
+    "updateAvailable": "Versão {{version}} disponível",
+    "updateAction": "Atualizar"
   },
   "captures": {
     "title": "Capturas",
@@ -952,6 +954,8 @@
     }
   },
   "main": {
+    "title": "Gerar fala",
+    "subtitle": "Escreva o texto, escolha a voz e gere. Tudo acontece neste computador.",
     "importVoice": "Importar Voz",
     "createVoice": "Criar Voz",
     "import": {

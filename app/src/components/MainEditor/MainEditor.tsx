@@ -83,31 +83,41 @@ export function MainEditor() {
         <div className="absolute top-0 left-0 right-0 h-16 bg-gradient-to-b from-background to-transparent z-0 pointer-events-none" />
 
         <div className="absolute top-0 left-0 right-0 z-10">
-          <div className="flex items-center justify-between mb-4 px-1">
-            <h2 className="text-2xl font-bold">Tunebox</h2>
-            <div className="flex gap-2">
-              <Button variant="outline" onClick={handleImportClick}>
-                <Upload className="mr-2 h-4 w-4" />
-                {t('main.importVoice')}
-              </Button>
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept=".tunebox.zip"
-                onChange={handleFileChange}
-                className="hidden"
-              />
-              <Button onClick={() => setDialogOpen(true)}>
-                <Sparkles className="mr-2 h-4 w-4" />
-                {t('main.createVoice')}
-              </Button>
+          <div className="mb-4 px-1">
+            <div className="flex items-center justify-between gap-3">
+              <h1 className="min-w-0 truncate text-[26px] leading-8 font-extrabold tracking-tight">
+                {t('main.title')}
+              </h1>
+              <div className="flex shrink-0 gap-2">
+                <Button variant="outline" onClick={handleImportClick}>
+                  <Upload className="mr-2 h-4 w-4" />
+                  {t('main.importVoice')}
+                </Button>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept=".tunebox.zip"
+                  onChange={handleFileChange}
+                  className="hidden"
+                />
+                <Button onClick={() => setDialogOpen(true)}>
+                  <Sparkles className="mr-2 h-4 w-4" />
+                  {t('main.createVoice')}
+                </Button>
+              </div>
             </div>
+            <p className="mt-1 truncate text-[13px] leading-5 text-muted-foreground">
+              {t('main.subtitle')}
+            </p>
           </div>
         </div>
 
         <div
           ref={scrollRef}
-          className={cn('flex-1 min-h-0 overflow-y-auto pt-14 pb-4', isPlayerVisible && 'lg:pb-32')}
+          className={cn(
+            'flex-1 min-h-0 overflow-y-auto pt-[76px] pb-4',
+            isPlayerVisible && 'lg:pb-32',
+          )}
         >
           <div className="flex flex-col gap-6">
             <div className="shrink-0 flex flex-col">

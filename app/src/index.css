@@ -174,6 +174,13 @@
     --listpane-w: 320px;
   }
 
+  /* Barra lateral recolhida (só ícones) abaixo de 960 px */
+  @media (max-width: 959.98px) {
+    :root {
+      --sidebar-w: 72px;
+    }
+  }
+
   .dark {
     --background: 190 14% 9%;
     --foreground: 170 12% 90%;
@@ -358,11 +365,6 @@
 .animate-fade-in-delayed {
   animation: fadeIn 0.5s ease-out 0.15s forwards;
   opacity: 0;
-}
-
-.dark .sidebar-logo {
-  filter: drop-shadow(0 0 6px hsl(var(--primary) / 0.5))
-    drop-shadow(0 0 14px hsl(var(--primary) / 0.35)) drop-shadow(0 0 28px hsl(var(--primary) / 0.2));
 }
 
 /* react-loaders */

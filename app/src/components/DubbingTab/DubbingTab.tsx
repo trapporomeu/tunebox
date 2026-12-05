@@ -149,7 +149,7 @@ export function DubbingTab() {
       />
 
       <div className="flex items-center gap-3 pt-8 pb-4">
-        <h1 className="text-2xl font-bold">{t('dubbing.title')}</h1>
+        <h1 className="text-[26px] leading-8 font-extrabold tracking-tight">{t('dubbing.title')}</h1>
         {hasProjects && (
           <div className="ml-auto flex items-center gap-2">
             <Input

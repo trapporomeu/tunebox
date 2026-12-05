@@ -57,7 +57,9 @@
     "models": "Models",
     "settings": "Settings",
     "updateBadge": "Update",
-    "dubbing": "Dubbing"
+    "dubbing": "Dubbing",
+    "updateAvailable": "Version {{version}} available",
+    "updateAction": "Update now"
   },
   "captures": {
     "title": "Captures",
@@ -977,6 +979,8 @@
     }
   },
   "main": {
+    "title": "Generate speech",
+    "subtitle": "Write the text, pick a voice and generate. Everything happens on this computer.",
     "importVoice": "Import Voice",
     "createVoice": "Create Voice",
     "import": {

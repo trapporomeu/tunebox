@@ -1,6 +1,6 @@
 import { RouterProvider } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
-import tuneboxLogo from '@/assets/tunebox-logo.png';
+import { BrandSeal } from '@/components/BrandMark';
 import { DictateWindow } from '@/components/DictateWindow/DictateWindow';
 import { SetupWizard } from '@/components/SetupWizard/SetupWizard';
 import ShinyText from '@/components/ShinyText';
@@ -293,10 +293,9 @@ function MainApp() {
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="w-48 h-48 rounded-full bg-primary/20 blur-3xl" />
             </div>
-            <img
-              src={tuneboxLogo}
-              alt="Tunebox"
-              className="w-48 h-48 object-contain animate-fade-in-scale relative z-10"
+            <BrandSeal
+              label="Tunebox"
+              className="size-32 animate-fade-in-scale relative z-10 shadow-lg"
             />
           </div>
           {startupError ? (
