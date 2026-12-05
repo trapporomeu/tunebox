@@ -15,8 +15,6 @@
   <a href="LICENSE">License</a>
 </p>
 
-> Tunebox started as a fork of the open-source [Voicebox](https://github.com/jamiepine/voicebox) project (MIT) and is developed independently.
-
 ---
 
 ## What is Tunebox?
