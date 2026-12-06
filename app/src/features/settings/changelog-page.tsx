@@ -53,8 +53,14 @@ function renderMarkdown(md: string): React.ReactNode[] {
     if (line.startsWith('- ')) {
       const items: string[] = [];
       while (i < lines.length && lines[i].startsWith('- ')) {
-        items.push(lines[i].slice(2));
+        let item = lines[i].slice(2);
         i++;
+        // An item wrapped onto indented lines continues the same bullet.
+        while (i < lines.length && /^\s+\S/.test(lines[i]) && !lines[i].trim().startsWith('- ')) {
+          item += ` ${lines[i].trim()}`;
+          i++;
+        }
+        items.push(item);
       }
       elements.push(
         <ul key={elements.length} className="space-y-1 my-2">

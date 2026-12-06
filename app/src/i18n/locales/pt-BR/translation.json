@@ -141,7 +141,8 @@
       "exportEmpty": "Nada para exportar",
       "shortcutNotArmed": "Atalho ligado, mas ainda não armado",
       "shortcutNotArmedDescription_one": "{{names}} ainda precisa ser baixado. Abra a aba Capturas para começar.",
-      "shortcutNotArmedDescription_other": "{{names}} ainda precisam ser baixados. Abra a aba Capturas para começar."
+      "shortcutNotArmedDescription_other": "{{names}} ainda precisam ser baixados. Abra a aba Capturas para começar.",
+      "shortcutNotArmedDescription_zero": "{{names}} ainda precisam ser baixados. Abra a aba Capturas para começar."
     },
     "pill": {
       "recording": "Gravando",
@@ -598,6 +599,7 @@
     "placeholder": "Selecione um preset ou crie um novo",
     "effectCount_one": "{{count}} efeito",
     "effectCount_other": "{{count}} efeitos",
+    "effectCount_zero": "{{count}} efeitos",
     "sections": {
       "builtin": "Integrados",
       "custom": "Personalizados",
@@ -752,6 +754,7 @@
     "row": {
       "itemCount_one": "{{count}} item",
       "itemCount_other": "{{count}} itens",
+      "itemCount_zero": "{{count}} itens",
       "ariaLabel": "História {{name}}, {{count}} itens, {{updated}}",
       "actionsLabel": "Ações para {{name}}"
     },
@@ -799,6 +802,7 @@
     },
     "generatingCount_one": "Gerando {{count}} áudio",
     "generatingCount_other": "Gerando {{count}} áudios",
+    "generatingCount_zero": "Gerando {{count}} áudios",
     "add": "Adicionar",
     "searchPlaceholder": "Buscar por nome ou transcrição…",
     "searchNoMatches": "Nenhuma geração correspondente encontrada",
@@ -851,6 +855,7 @@
       "title": "Limpar gerações com falha",
       "body_one": "Isso vai excluir permanentemente {{count}} geração com falha do seu histórico. Não é possível desfazer.",
       "body_other": "Isso vai excluir permanentemente {{count}} gerações com falha do seu histórico. Não é possível desfazer.",
+      "body_zero": "Isso vai excluir permanentemente {{count}} gerações com falha do seu histórico. Não é possível desfazer.",
       "clearing": "Limpando…",
       "clearAll": "Limpar tudo"
     },
@@ -873,6 +878,7 @@
     "rtfSlower": "Fator de tempo real {{rtf}}: {{render}} para gerar {{audio}} de áudio, mais lento que o tempo real. Inclui o carregamento do modelo quando foi preciso carregar.",
     "failedCount_one": "{{count}} geração falhou",
     "failedCount_other": "{{count}} gerações falharam",
+    "failedCount_zero": "{{count}} gerações falharam",
     "clearFailed": "Limpar as que falharam",
     "clearingFailed": "Limpando...",
     "status": {
@@ -885,10 +891,12 @@
     "tookHint": "Tempo que levou para gerar, contando o carregamento do modelo",
     "queued_one": "Na fila, {{count}} na frente",
     "queued_other": "Na fila, {{count}} na frente",
+    "queued_zero": "Na fila, {{count}} na frente",
     "selection": {
       "select": "Selecionar",
       "selected_one": "{{count}} selecionada",
       "selected_other": "{{count}} selecionadas",
+      "selected_zero": "{{count}} selecionadas",
       "selectAllShown": "Selecionar todas as visíveis",
       "deleteSelected": "Excluir selecionadas",
       "done": "Pronto",
@@ -899,11 +907,14 @@
     "bulkDelete": {
       "title_one": "Excluir {{count}} geração?",
       "title_other": "Excluir {{count}} gerações?",
+      "title_zero": "Excluir {{count}} gerações?",
       "body": "Os áudios selecionados serão apagados para sempre. Não dá para desfazer.",
       "deleted_one": "{{count}} geração excluída",
       "deleted_other": "{{count}} gerações excluídas",
+      "deleted_zero": "{{count}} gerações excluídas",
       "someFailed_one": "{{count}} não pôde ser excluída.",
-      "someFailed_other": "{{count}} não puderam ser excluídas."
+      "someFailed_other": "{{count}} não puderam ser excluídas.",
+      "someFailed_zero": "{{count}} não puderam ser excluídas."
     },
     "toast": {
       "cancelling": "Cancelando a geração",
@@ -921,7 +932,8 @@
       "clearedFailed": "Gerações com falha apagadas",
       "clearedFailedBody_one": "{{count}} geração com falha apagada.",
       "clearFailedError": "Não foi possível limpar",
-      "clearedFailedBody_other": "{{count}} gerações com falha apagadas."
+      "clearedFailedBody_other": "{{count}} gerações com falha apagadas.",
+      "clearedFailedBody_zero": "{{count}} gerações com falha apagadas."
     },
     "aria": {
       "generating": "Gerando fala para {{name}}…",
@@ -955,7 +967,8 @@
       "selectFirst": "Selecione um perfil de voz primeiro",
       "unsupportedProfile": "Este perfil de voz não pode ser usado com o modelo selecionado",
       "addToQueue_one": "Pôr na fila ({{count}} em andamento)",
-      "addToQueue_other": "Pôr na fila ({{count}} em andamento)"
+      "addToQueue_other": "Pôr na fila ({{count}} em andamento)",
+      "addToQueue_zero": "Pôr na fila ({{count}} em andamento)"
     },
     "instruct": {
       "show": "Mostrar instruções de entrega",
@@ -990,6 +1003,7 @@
       "presetOtherEngine": "{{name}} é uma voz que vem com o {{engine}} e só funciona com esse modelo.",
       "tagsReadAloud_one": "O {{engine}} leria {{tags}} em voz alta em vez de interpretar.",
       "tagsReadAloud_other": "O {{engine}} leria {{tags}} em voz alta em vez de interpretar.",
+      "tagsReadAloud_zero": "O {{engine}} leria {{tags}} em voz alta em vez de interpretar.",
       "link": {
         "instruct": "Modelos que seguem instruções",
         "tags": "Modelos que interpretam marcações",
@@ -1020,10 +1034,13 @@
       "title": "Fila",
       "summaryRunning_one": "{{count}} gerando",
       "summaryRunning_other": "{{count}} gerando",
+      "summaryRunning_zero": "{{count}} gerando",
       "summaryQueued_one": "{{count}} na fila",
       "summaryQueued_other": "{{count}} na fila",
+      "summaryQueued_zero": "{{count}} na fila",
       "summaryDone_one": "{{count}} pronta",
       "summaryDone_other": "{{count}} prontas",
+      "summaryDone_zero": "{{count}} prontas",
       "clearFinished": "Limpar as prontas",
       "cancel": "Cancelar",
       "cancelFailed": "Não foi possível cancelar",
@@ -1436,6 +1453,7 @@
       "cpuOnly": "Somente CPU",
       "vramUsed": "{{mb}} MB de VRAM",
       "noAcceleration": "Nenhuma aceleração por GPU detectada",
+      "backendMissing": "Placa de vídeo encontrada. Baixe o backend abaixo para usá-la.",
       "active": "Ativo",
       "selfTest": {
         "passed": "Autoteste aprovado",
@@ -1516,6 +1534,7 @@
       "title": "Logs do Servidor",
       "lineCount_one": "{{count}} linha",
       "lineCount_other": "{{count}} linhas",
+      "lineCount_zero": "{{count}} linhas",
       "scrollToBottom": "Rolar até o final",
       "clear": "Limpar",
       "empty": "Nenhuma saída de log ainda.",
@@ -1833,6 +1852,7 @@
     "lastEdited": "Editado {{time}}",
     "lines_one": "{{count}} fala",
     "lines_other": "{{count}} falas",
+    "lines_zero": "{{count}} falas",
     "sourceAuto": "Automático",
     "status": {
       "new": "Aguardando início",
@@ -1952,12 +1972,14 @@
         "translating": "Traduzindo",
         "ready": "Pronto",
         "issues_one": "{{count}} problema",
-        "issues_other": "{{count}} problemas"
+        "issues_other": "{{count}} problemas",
+        "issues_zero": "{{count}} problemas"
       },
       "llmSetUp": "Configurar um modelo de linguagem",
       "search": "Buscar falas…",
       "issuesCount_one": "{{count}} problema",
       "issuesCount_other": "{{count}} problemas",
+      "issuesCount_zero": "{{count}} problemas",
       "noIssues": "Nenhum problema",
       "previousIssue": "Problema anterior (P)",
       "nextIssue": "Próximo problema (N)",
@@ -2041,11 +2063,14 @@
       },
       "unmatched_one": "{{count}} linha colada não encaixou em nenhuma fala.",
       "unmatched_other": "{{count}} linhas coladas não encaixaram em nenhuma fala.",
+      "unmatched_zero": "{{count}} linhas coladas não encaixaram em nenhuma fala.",
       "locked": "Travada",
       "applied_one": "{{count}} fala aplicada",
       "applied_other": "{{count}} falas aplicadas",
+      "applied_zero": "{{count}} falas aplicadas",
       "apply_one": "Aplicar {{count}} fala",
-      "apply_other": "Aplicar {{count}} falas"
+      "apply_other": "Aplicar {{count}} falas",
+      "apply_zero": "Aplicar {{count}} falas"
     },
     "export": {
       "title": "Exportar",
@@ -2069,10 +2094,13 @@
       "choose": "Escolher…",
       "overflow_one": "{{count}} fala passa do tempo. Exportar mesmo assim?",
       "overflow_other": "{{count}} falas passam do tempo. Exportar mesmo assim?",
+      "overflow_zero": "{{count}} falas passam do tempo. Exportar mesmo assim?",
       "issues_one": "{{count}} fala ainda tem um problema.",
       "issues_other": "{{count}} falas ainda têm problemas.",
+      "issues_zero": "{{count}} falas ainda têm problemas.",
       "missing_one": "{{count}} fala ainda não tem áudio dublado.",
       "missing_other": "{{count}} falas ainda não têm áudio dublado.",
+      "missing_zero": "{{count}} falas ainda não têm áudio dublado.",
       "skipMissing": "Deixar essas falas em silêncio",
       "noIssues": "Nenhum problema pendente.",
       "start": "Exportar",

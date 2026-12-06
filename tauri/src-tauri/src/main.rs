@@ -350,6 +350,20 @@ fn bundled_ffmpeg_dir() -> Option<String> {
     dir.to_str().map(String::from)
 }
 
+/// Full path of the bundled tunebox-mcp shim, which sits next to the app
+/// executable (Contents/MacOS on macOS). None when it is not there, e.g. in
+/// a dev build without sidecars.
+#[command]
+fn mcp_shim_path() -> Option<String> {
+    let exe = std::env::current_exe().ok()?;
+    let name = if cfg!(windows) { "tunebox-mcp.exe" } else { "tunebox-mcp" };
+    let path = exe.parent()?.join(name);
+    if !path.is_file() {
+        return None;
+    }
+    path.to_str().map(String::from)
+}
+
 #[command]
 async fn start_server(
     app: tauri::AppHandle,
@@ -1857,7 +1871,8 @@ pub fn run() {
             paste_final_text,
             enable_hotkey,
             disable_hotkey,
-            update_chord_bindings
+            update_chord_bindings,
+            mcp_shim_path
         ])
         .on_window_event({
             let closing = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));

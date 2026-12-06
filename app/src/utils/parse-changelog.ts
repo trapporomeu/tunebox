@@ -14,11 +14,15 @@ export interface ChangelogEntry {
 export function parseChangelog(raw: string): ChangelogEntry[] {
   const entries: ChangelogEntry[] = [];
 
-  // Strip trailing link reference definitions (e.g. [0.1.0]: https://...)
-  const cleaned = raw.replace(/^\[[\w.]+\]:.*$/gm, '').trimEnd();
+  // Line endings vary with the checkout (CRLF on Windows): normalize them first,
+  // then strip trailing link reference definitions (e.g. [0.1.0]: https://...)
+  const cleaned = raw
+    .replace(/\r\n?/g, '\n')
+    .replace(/^\[[\w.]+\]:.*$/gm, '')
+    .trimEnd();
 
-  // Match `## [version]` or `## [version] - date`
-  const headingRe = /^## \[(.+?)\](?:\s*-\s*(.+))?$/gm;
+  // Match `## [version]` or `## [version] - date`; the date stays on the heading line
+  const headingRe = /^## \[(.+?)\](?:[ \t]*-[ \t]*(.+))?$/gm;
   const matches = [...cleaned.matchAll(headingRe)];
 
   for (let i = 0; i < matches.length; i++) {
@@ -29,6 +33,9 @@ export function parseChangelog(raw: string): ChangelogEntry[] {
     const start = match.index! + match[0].length;
     const end = i + 1 < matches.length ? matches[i + 1].index! : cleaned.length;
     const body = cleaned.slice(start, end).trim();
+
+    // An empty "Unreleased" section has nothing to show.
+    if (version === 'Unreleased' && body === '') continue;
 
     entries.push({ version, date, body });
   }

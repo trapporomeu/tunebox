@@ -296,7 +296,7 @@ claude mcp add --transport http tunebox \
 {
   "mcpServers": {
     "tunebox": {
-      "command": "C:\Program Files\Tunebox\tunebox-mcp.exe",
+      "command": "C:\\Users\\YOU\\AppData\\Local\\Tunebox\\tunebox-mcp.exe",
       "env": { "TUNEBOX_CLIENT_ID": "claude-desktop" }
     }
   }

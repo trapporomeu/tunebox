@@ -29,18 +29,13 @@ function GpuInfoCard({ health }: { health: HealthResponse }) {
   const selfTestDone = accel && accel.status !== 'pending' && accel.status !== 'not_run';
   const gpuActive =
     hasGpu && !accel?.fallback_to_cpu && !(selfTestDone && accel.selected === 'cpu');
-  const showSelfTest =
-    accel &&
-    accel.status !== 'not_run' &&
-    (accel.status !== 'skipped' || accel.reason_code !== 'no_accelerator' || !!accel.suggested_fix);
-  const selfTestDetail = accel
-    ? [
-        accel.status === 'skipped' && accel.reason_code === 'no_accelerator' ? null : accel.reason,
-        accel.suggested_fix,
-      ]
-        .filter(Boolean)
-        .join(' ')
-    : '';
+  // Nothing was tested because no usable accelerator exists. When the server
+  // still found a GPU, its backend is just not downloaded yet: the download
+  // offer below this card says what to do, so the card only names the state.
+  const noAccelerator = accel?.status === 'skipped' && accel.reason_code === 'no_accelerator';
+  const backendMissing = noAccelerator && !!accel?.suggested_fix;
+  const showSelfTest = accel && accel.status !== 'not_run' && !noAccelerator;
+  const selfTestDetail = accel ? [accel.reason, accel.suggested_fix].filter(Boolean).join(' ') : '';
 
   const gpuName = hasGpu
     ? health.gpu_type!.replace(/^(CUDA|ROCm|MPS|Metal|XPU|DirectML)\s*\((.+)\)$/, '$2') ||
@@ -87,7 +82,11 @@ function GpuInfoCard({ health }: { health: HealthResponse }) {
                 )}
               </>
             ) : (
-              <span>{t('settings.gpu.noAcceleration')}</span>
+              <span>
+                {backendMissing
+                  ? t('settings.gpu.backendMissing')
+                  : t('settings.gpu.noAcceleration')}
+              </span>
             )}
           </div>
         </div>

@@ -1437,6 +1437,7 @@
       "cpuOnly": "CPU Only",
       "vramUsed": "{{mb}} MB VRAM",
       "noAcceleration": "No GPU acceleration detected",
+      "backendMissing": "A graphics card was found. Download its backend below to use it.",
       "active": "Active",
       "selfTest": {
         "passed": "Self-test passed",

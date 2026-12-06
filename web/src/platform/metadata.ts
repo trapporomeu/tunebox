@@ -5,5 +5,8 @@ export const webMetadata: PlatformMetadata = {
     // Return version from env var or package.json
     return import.meta.env.VITE_APP_VERSION || '0.1.0';
   },
+  async getMcpShimPath(): Promise<string | null> {
+    return null;
+  },
   isTauri: false,
 };

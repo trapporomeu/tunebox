@@ -6,6 +6,16 @@ GitHub release notes.
 
 ## [Unreleased]
 
+- The "What's new" page in Settings shows each version's notes correctly on
+  Windows: the first change no longer sits next to the version number, and
+  changes written over two lines stay together.
+- Settings → MCP shows where tunebox-mcp is really installed instead of a
+  "Program Files" folder it is not in.
+- Settings → GPU says plainly when a graphics card was found but its backend
+  is not downloaded yet, instead of an English note.
+- Counts of zero read naturally in Portuguese and French ("0 linhas").
+- Generation details in the history wrap instead of being cut off.
+
 ## [0.8.4]
 
 - The language list when editing a voice now shows language names in the

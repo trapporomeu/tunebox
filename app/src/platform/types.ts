@@ -86,6 +86,8 @@ export interface PlatformLifecycle {
 
 export interface PlatformMetadata {
   getVersion(): Promise<string>;
+  /** Full path of the installed tunebox-mcp shim, or null when unknown. */
+  getMcpShimPath(): Promise<string | null>;
   isTauri: boolean;
 }
 

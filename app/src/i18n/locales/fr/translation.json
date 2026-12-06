@@ -132,7 +132,8 @@
       "exportEmpty": "Rien à exporter",
       "shortcutNotArmed": "Raccourci activé, mais pas encore armé",
       "shortcutNotArmedDescription_one": "{{names}} doit encore être téléchargé. Ouvrez l'onglet Captures pour commencer.",
-      "shortcutNotArmedDescription_other": "{{names}} doivent encore être téléchargés. Ouvrez l'onglet Captures pour commencer."
+      "shortcutNotArmedDescription_other": "{{names}} doivent encore être téléchargés. Ouvrez l'onglet Captures pour commencer.",
+      "shortcutNotArmedDescription_zero": "{{names}} doivent encore être téléchargés. Ouvrez l'onglet Captures pour commencer."
     },
     "pill": {
       "recording": "Enregistrement",
@@ -586,6 +587,7 @@
     "placeholder": "Sélectionnez un préréglage ou créez-en un nouveau",
     "effectCount_one": "{{count}} effet",
     "effectCount_other": "{{count}} effets",
+    "effectCount_zero": "{{count}} effets",
     "sections": {
       "builtin": "Intégré",
       "custom": "Personnalisé",
@@ -736,6 +738,7 @@
     "row": {
       "itemCount_one": "{{count}} élément",
       "itemCount_other": "{{count}} éléments",
+      "itemCount_zero": "{{count}} éléments",
       "ariaLabel": "Histoire {{name}}, {{count}} éléments, {{updated}}",
       "actionsLabel": "Actions pour {{name}}"
     },
@@ -783,6 +786,7 @@
     },
     "generatingCount_one": "Génération de {{count}} audio",
     "generatingCount_other": "Génération de {{count}} audios",
+    "generatingCount_zero": "Génération de {{count}} audios",
     "add": "Ajouter",
     "searchPlaceholder": "Rechercher par nom ou transcription…",
     "searchNoMatches": "Aucune génération correspondante trouvée",
@@ -835,6 +839,7 @@
       "title": "Effacer les générations échouées",
       "body_one": "Cela supprimera définitivement {{count}} génération échouée de votre historique. Cette action est irréversible.",
       "body_other": "Cela supprimera définitivement {{count}} générations échouées de votre historique. Cette action est irréversible.",
+      "body_zero": "Cela supprimera définitivement {{count}} générations échouées de votre historique. Cette action est irréversible.",
       "clearing": "Nettoyage…",
       "clearAll": "Tout effacer"
     },
@@ -873,7 +878,8 @@
       "selectFirst": "Sélectionnez d'abord un profil vocal",
       "unsupportedProfile": "Ce profil vocal ne peut pas être utilisé avec le modèle sélectionné",
       "addToQueue_one": "Add to queue ({{count}} in progress)",
-      "addToQueue_other": "Add to queue ({{count}} in progress)"
+      "addToQueue_other": "Add to queue ({{count}} in progress)",
+      "addToQueue_zero": "Add to queue ({{count}} in progress)"
     },
     "instruct": {
       "show": "Afficher les instructions d'interprétation",
@@ -907,6 +913,7 @@
       "presetOtherEngine": "{{name}} is a built-in {{engine}} voice and only works with that model.",
       "tagsReadAloud_one": "{{engine}} would read {{tags}} aloud instead of performing it.",
       "tagsReadAloud_other": "{{engine}} would read {{tags}} aloud instead of performing them.",
+      "tagsReadAloud_zero": "{{engine}} would read {{tags}} aloud instead of performing them.",
       "link": {
         "instruct": "Models that follow instructions",
         "tags": "Models that perform tags",
@@ -937,10 +944,13 @@
       "title": "Queue",
       "summaryRunning_one": "{{count}} generating",
       "summaryRunning_other": "{{count}} generating",
+      "summaryRunning_zero": "{{count}} generating",
       "summaryQueued_one": "{{count}} queued",
       "summaryQueued_other": "{{count}} queued",
+      "summaryQueued_zero": "{{count}} queued",
       "summaryDone_one": "{{count}} done",
       "summaryDone_other": "{{count}} done",
+      "summaryDone_zero": "{{count}} done",
       "clearFinished": "Clear finished",
       "cancel": "Cancel",
       "cancelFailed": "Couldn't cancel",
@@ -1381,6 +1391,7 @@
       "title": "Journaux du serveur",
       "lineCount_one": "{{count}} ligne",
       "lineCount_other": "{{count}} lignes",
+      "lineCount_zero": "{{count}} lignes",
       "scrollToBottom": "Aller en bas",
       "clear": "Effacer",
       "empty": "Aucune sortie de journal pour le moment.",
@@ -1692,6 +1703,7 @@
     "lastEdited": "Edited {{time}}",
     "lines_one": "{{count}} line",
     "lines_other": "{{count}} lines",
+    "lines_zero": "{{count}} lines",
     "sourceAuto": "Auto",
     "status": {
       "new": "Waiting to start",
@@ -1811,12 +1823,14 @@
         "translating": "Translating",
         "ready": "Ready",
         "issues_one": "{{count}} issue",
-        "issues_other": "{{count}} issues"
+        "issues_other": "{{count}} issues",
+        "issues_zero": "{{count}} issues"
       },
       "llmSetUp": "Set up an LLM",
       "search": "Search lines…",
       "issuesCount_one": "{{count}} issue",
       "issuesCount_other": "{{count}} issues",
+      "issuesCount_zero": "{{count}} issues",
       "noIssues": "No issues",
       "previousIssue": "Previous issue (P)",
       "nextIssue": "Next issue (N)",
@@ -1900,11 +1914,14 @@
       },
       "unmatched_one": "{{count}} pasted line didn't match any line.",
       "unmatched_other": "{{count}} pasted lines didn't match any line.",
+      "unmatched_zero": "{{count}} pasted lines didn't match any line.",
       "locked": "Locked",
       "applied_one": "Applied {{count}} line",
       "applied_other": "Applied {{count}} lines",
+      "applied_zero": "Applied {{count}} lines",
       "apply_one": "Apply {{count}} line",
-      "apply_other": "Apply {{count}} lines"
+      "apply_other": "Apply {{count}} lines",
+      "apply_zero": "Apply {{count}} lines"
     },
     "export": {
       "title": "Export",
@@ -1928,10 +1945,13 @@
       "choose": "Choose…",
       "overflow_one": "{{count}} line overflows; export anyway?",
       "overflow_other": "{{count}} lines overflow; export anyway?",
+      "overflow_zero": "{{count}} lines overflow; export anyway?",
       "issues_one": "{{count}} line still has an issue.",
       "issues_other": "{{count}} lines still have issues.",
+      "issues_zero": "{{count}} lines still have issues.",
       "missing_one": "{{count}} line has no dubbed audio yet.",
       "missing_other": "{{count}} lines have no dubbed audio yet.",
+      "missing_zero": "{{count}} lines have no dubbed audio yet.",
       "skipMissing": "Leave those lines silent",
       "noIssues": "No open issues.",
       "start": "Export",

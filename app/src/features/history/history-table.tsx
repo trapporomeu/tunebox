@@ -731,7 +731,7 @@ export function HistoryTable() {
                       <div className="text-xs text-muted-foreground truncate">
                         {formatDate(gen.created_at)}
                       </div>
-                      <div className="text-xs text-muted-foreground truncate font-mono tabular-nums">
+                      <div className="text-xs text-muted-foreground font-mono tabular-nums">
                         {isInProgress ? (
                           <span className="font-sans font-bold text-primary">
                             {gen.status === 'loading_model'

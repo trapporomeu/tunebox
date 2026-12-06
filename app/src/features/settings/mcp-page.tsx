@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { useMCPBindings } from '@/hooks/use-mcp-bindings';
 import { useProfiles } from '@/hooks/use-profiles';
@@ -6,18 +6,20 @@ import { useCaptureSettings } from '@/hooks/use-settings';
 import { Button } from '@/kit/button';
 import { Check, Copy, Plug, Trash as Trash2, Graph as Waypoints } from '@/kit/icons';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/kit/select';
+import { usePlatform } from '@/platform/context';
 import { useServerStore } from '@/state/server';
 import { formatDate } from '@/utils/format';
 import { SettingRow, SettingSection } from './setting-row';
 
-function getStdioShimCommand(): string {
+/** Where the shim usually is, for when the app cannot tell (web, dev builds). */
+function defaultStdioShimCommand(): string {
   if (typeof navigator === 'undefined') {
     return '/Applications/Tunebox.app/Contents/MacOS/tunebox-mcp';
   }
 
   const platform = `${navigator.platform} ${navigator.userAgent}`.toLowerCase();
   if (platform.includes('win')) {
-    return 'C:\\Program Files\\Tunebox\\tunebox-mcp.exe';
+    return '%LOCALAPPDATA%\\Tunebox\\tunebox-mcp.exe';
   }
   if (platform.includes('linux')) {
     return '/opt/tunebox/tunebox-mcp';
@@ -39,7 +41,21 @@ export function MCPPage() {
 
   const defaultProfileId = captureSettings?.default_playback_voice_id ?? '';
   const mcpUrl = `${serverUrl}/mcp`;
-  const stdioShimCommand = getStdioShimCommand();
+  const platform = usePlatform();
+  const [stdioShimCommand, setStdioShimCommand] = useState(defaultStdioShimCommand);
+
+  useEffect(() => {
+    let cancelled = false;
+    platform.metadata
+      .getMcpShimPath()
+      .then((path) => {
+        if (!cancelled && path) setStdioShimCommand(path);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [platform]);
 
   const [newClientId, setNewClientId] = useState('');
   const [newLabel, setNewLabel] = useState('');
