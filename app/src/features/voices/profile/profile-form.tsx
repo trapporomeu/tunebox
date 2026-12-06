@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import { languageName } from '@/i18n/auto-translate';
 import * as z from 'zod';
 import { apiClient } from '@/api/client';
 import type { EffectConfig, PresetVoice, VoiceType } from '@/api/types';
@@ -1390,7 +1391,7 @@ export function ProfileForm() {
                           <SelectContent>
                             {LANGUAGE_OPTIONS.map((lang) => (
                               <SelectItem key={lang.value} value={lang.value}>
-                                {lang.label}
+                                {languageName(lang.value, i18n.language)}
                               </SelectItem>
                             ))}
                           </SelectContent>

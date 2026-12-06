@@ -159,7 +159,6 @@ async def ensure_starter_profile(db: Session, tier: StarterTier) -> models.Voice
     return await profiles.create_profile(
         models.VoiceProfileCreate(
             name=name,
-            description="Starter voice added during setup.",
             language=tier.language,
             voice_type="preset",
             preset_engine=tier.engine,

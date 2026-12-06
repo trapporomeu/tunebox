@@ -133,7 +133,7 @@ export function VoicesTab() {
             isPlayerVisible && BOTTOM_SAFE_AREA_PADDING,
           )}
         >
-          <Table className="table-fixed [&_td:first-child]:pl-8 [&_th:first-child]:pl-8 [&_td:not(:first-child)]:px-3 [&_th:not(:first-child)]:px-3">
+          <Table className="table-fixed min-w-[680px] [&_td:first-child]:pl-8 [&_th:first-child]:pl-8 [&_td:not(:first-child)]:px-3 [&_th:not(:first-child)]:px-3">
             <TableHeader>
               <TableRow>
                 <TableHead className="w-[28%]">{t('voicesTab.columns.name')}</TableHead>

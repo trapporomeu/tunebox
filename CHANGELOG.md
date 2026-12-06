@@ -6,6 +6,13 @@ GitHub release notes.
 
 ## [Unreleased]
 
+- The language list when editing a voice now shows language names in the
+  app's language (it showed "Portuguese" instead of "Português").
+- The voices table no longer squeezes its columns in a small window; it
+  scrolls sideways instead of cutting the headers off.
+- The starter voice created during setup no longer gets an English
+  description.
+
 ## [0.8.4]
 
 - The window buttons on Windows are larger and evenly spaced.

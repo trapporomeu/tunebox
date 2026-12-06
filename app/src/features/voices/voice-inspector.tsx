@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import { languageName } from '@/i18n/auto-translate';
 import * as z from 'zod';
 import { apiClient } from '@/api/client';
 import type { EffectConfig } from '@/api/types';
@@ -46,7 +47,7 @@ interface VoiceInspectorProps {
 }
 
 export function VoiceInspector({ profileId }: VoiceInspectorProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { data: profile } = useProfile(profileId);
   const audioUrl = usePlayerStore((state) => state.audioUrl);
   const isPlayerVisible = !!audioUrl;
@@ -297,7 +298,7 @@ export function VoiceInspector({ profileId }: VoiceInspectorProps) {
                       <SelectContent>
                         {LANGUAGE_OPTIONS.map((lang) => (
                           <SelectItem key={lang.value} value={lang.value}>
-                            {lang.label}
+                            {languageName(lang.value, i18n.language)}
                           </SelectItem>
                         ))}
                       </SelectContent>
