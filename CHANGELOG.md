@@ -6,6 +6,15 @@ GitHub release notes.
 
 ## [Unreleased]
 
+## [0.8.2]
+
+- New icons across the whole app, in a softer, rounder style. They follow
+  the light and dark themes.
+- On Windows the app draws its own minimize, maximize and close buttons at
+  the top, so the old gray Windows title bar is gone. You can still drag the
+  window by the top strip and resize it from the edges.
+- The About page credits the icon set.
+
 ## [0.8.1]
 
 - Closing the window on Windows now really closes Tunebox. Before, it kept
