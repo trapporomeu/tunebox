@@ -7,6 +7,8 @@ GitHub release notes.
 ## [Unreleased]
 
 - The About page no longer shows the icon credit.
+- Selection menus have a new look: the chosen option shows a check on the right,
+  the menu has a softer shadow, and the arrow turns while it is open.
 
 ## [0.8.2]
 
