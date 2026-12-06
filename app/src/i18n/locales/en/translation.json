@@ -1541,8 +1541,7 @@
       },
       "builtWith": "Built with",
       "buyCoffee": "Buy me a coffee",
-      "license": "Licensed under <link>MIT</link>",
-      "iconsBy": "Icons by"
+      "license": "Licensed under <link>MIT</link>"
     },
     "search": {
       "placeholder": "Search settings",

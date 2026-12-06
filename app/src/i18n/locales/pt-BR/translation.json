@@ -1540,8 +1540,7 @@
       },
       "buyCoffee": "Me pague um café",
       "license": "Licenciado sob a <link>MIT</link>",
-      "builtWith": "Feito com",
-      "iconsBy": "Ícones por"
+      "builtWith": "Feito com"
     },
     "search": {
       "placeholder": "Buscar configurações",

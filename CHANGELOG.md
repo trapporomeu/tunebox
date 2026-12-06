@@ -6,6 +6,8 @@ GitHub release notes.
 
 ## [Unreleased]
 
+- The About page no longer shows the icon credit.
+
 ## [0.8.2]
 
 - New icons across the whole app, in a softer, rounder style. They follow
