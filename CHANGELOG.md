@@ -6,6 +6,8 @@ GitHub release notes.
 
 ## [Unreleased]
 
+## [0.8.5]
+
 - The "What's new" page in Settings shows each version's notes correctly on
   Windows: the first change no longer sits next to the version number, and
   changes written over two lines stay together.
