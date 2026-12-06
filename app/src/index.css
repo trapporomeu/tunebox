@@ -269,9 +269,24 @@
     outline-offset: 2px;
   }
 
-  /* Barras de rolagem escondidas (o app inteiro) */
-  * { scrollbar-width: none; }
-  *::-webkit-scrollbar { display: none; }
+  /* Barras de rolagem finas e arredondadas, nas cores do tema */
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    min-height: 40px;
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: hsl(var(--muted-foreground) / 0.3) padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover { background-color: hsl(var(--muted-foreground) / 0.55); }
+  ::-webkit-scrollbar-thumb:active { background-color: hsl(var(--primary) / 0.7); }
+  @supports not selector(::-webkit-scrollbar) {
+    * { scrollbar-width: thin; scrollbar-color: hsl(var(--muted-foreground) / 0.4) transparent; }
+  }
+  /* Áreas com barra própria (linha do tempo das histórias) */
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
 
   /* Área de arrastar da janela (Tauri, titleBarStyle: overlay) */
   [data-tauri-drag-region] {

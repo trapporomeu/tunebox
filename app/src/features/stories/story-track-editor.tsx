@@ -1277,7 +1277,7 @@ export function StoryTrackEditor({ storyId, items }: StoryTrackEditorProps) {
         {/* biome-ignore lint/a11y/noStaticElementInteractions: Container handles drag events for child clips */}
         <div
           ref={tracksRef}
-          className="overflow-auto relative"
+          className="no-scrollbar overflow-auto relative"
           style={{ height: `${timelineContainerHeight}px` }}
           onMouseMove={draggingItem ? handleDragMove : undefined}
           onMouseUp={draggingItem ? handleDragEnd : undefined}
