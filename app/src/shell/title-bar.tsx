@@ -40,10 +40,10 @@ function WindowControls() {
   }, []);
 
   const button =
-    'flex h-8 w-[46px] items-center justify-center text-foreground/80 transition-colors';
+    'flex h-7 w-10 items-center justify-center rounded-lg text-foreground/80 transition-colors';
 
   return (
-    <div className="fixed top-0 right-0 z-[10000] flex">
+    <div className="fixed top-0 right-0 z-[10000] flex h-8 items-center gap-1.5 pr-2">
       <button
         type="button"
         aria-label={t('window.minimize')}
@@ -51,7 +51,7 @@ function WindowControls() {
         className={cn(button, 'hover:bg-foreground/10')}
         onClick={() => void getCurrentWindow().minimize()}
       >
-        <Minus size={14} />
+        <Minus size={18} />
       </button>
       <button
         type="button"
@@ -60,7 +60,7 @@ function WindowControls() {
         className={cn(button, 'hover:bg-foreground/10')}
         onClick={() => void getCurrentWindow().toggleMaximize()}
       >
-        {maximized ? <WindowRestore size={14} /> : <WindowMaximize size={14} />}
+        {maximized ? <WindowRestore size={18} /> : <WindowMaximize size={18} />}
       </button>
       <button
         type="button"
@@ -70,7 +70,7 @@ function WindowControls() {
         // Goes through the same close flow as the system button did.
         onClick={() => void getCurrentWindow().close()}
       >
-        <X size={14} />
+        <X size={18} />
       </button>
     </div>
   );

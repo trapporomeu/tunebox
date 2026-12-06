@@ -6,6 +6,8 @@ GitHub release notes.
 
 ## [Unreleased]
 
+- The window buttons on Windows are larger and evenly spaced.
+
 ## [0.8.3]
 
 - The About page no longer shows the icon credit.
