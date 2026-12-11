@@ -621,7 +621,7 @@ export function HistoryTable() {
                     role={isPlayable || isSelectable ? 'button' : undefined}
                     tabIndex={isPlayable || isSelectable ? 0 : undefined}
                     className={cn(
-                      'flex items-stretch gap-4 h-26 px-4 py-3 outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-[20px]',
+                      'flex items-stretch gap-4 min-h-26 px-4 py-3 outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-[20px]',
                       (isPlayable || isSelectable) && 'hover:bg-muted/50 cursor-pointer',
                       isVersionsExpanded && 'rounded-b-none',
                     )}
@@ -773,7 +773,7 @@ export function HistoryTable() {
                         variant="ghost"
                         size="icon"
                         className={cn(
-                          'h-6 w-6 text-muted-foreground/50 hover:bg-muted-foreground/20 hover:text-muted-foreground',
+                          'h-7 w-7 text-muted-foreground/70 hover:bg-muted-foreground/20 hover:text-muted-foreground',
                           gen.is_favorited && 'text-primary hover:text-primary',
                         )}
                         aria-label={
@@ -783,20 +783,20 @@ export function HistoryTable() {
                         }
                         onClick={() => handleToggleFavorite(gen.id)}
                       >
-                        <Star className="h-2 w-2" weight={gen.is_favorited ? 'fill' : 'bold'} />
+                        <Star className="h-4 w-4" weight={gen.is_favorited ? 'fill' : 'bold'} />
                       </Button>
                       {hasVersions && (
                         <Button
                           variant="ghost"
                           size="icon"
                           className={cn(
-                            'h-6 w-6 text-muted-foreground/50 hover:bg-muted-foreground/20 hover:text-muted-foreground',
+                            'h-7 w-7 text-muted-foreground/70 hover:bg-muted-foreground/20 hover:text-muted-foreground',
                             isVersionsExpanded && 'text-primary hover:text-primary',
                           )}
                           aria-label={t('history.aria.versions')}
                           onClick={() => setExpandedVersionsId(isVersionsExpanded ? null : gen.id)}
                         >
-                          <AudioLines className="h-2 w-2" />
+                          <AudioLines className="h-4 w-4" />
                         </Button>
                       )}
 
@@ -805,36 +805,36 @@ export function HistoryTable() {
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-6 w-6 text-muted-foreground/50 hover:bg-muted-foreground/20 hover:text-muted-foreground"
+                            className="h-7 w-7 text-muted-foreground/70 hover:bg-muted-foreground/20 hover:text-muted-foreground"
                             aria-label={t('history.aria.retry')}
                             onClick={() => handleRetry(gen.id)}
                           >
-                            <RotateCcw className="h-2 w-2" />
+                            <RotateCcw className="h-4 w-4" />
                           </Button>
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-6 w-6 text-muted-foreground/50 hover:bg-muted-foreground/20 hover:text-muted-foreground"
+                            className="h-7 w-7 text-muted-foreground/70 hover:bg-muted-foreground/20 hover:text-muted-foreground"
                             aria-label={t('history.aria.delete')}
                             disabled={deleteGeneration.isPending}
                             onClick={() => handleDeleteClick(gen.id, gen.profile_name)}
                           >
-                            <Trash2 className="h-2 w-2" />
+                            <Trash2 className="h-4 w-4" />
                           </Button>
                         </>
                       ) : isGenerating ? (
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-6 w-6 text-muted-foreground/50 hover:bg-muted-foreground/20 hover:text-muted-foreground"
+                          className="h-7 w-7 text-muted-foreground/70 hover:bg-muted-foreground/20 hover:text-muted-foreground"
                           aria-label={t('history.aria.cancel')}
                           disabled={isCancelling}
                           onClick={() => cancelGeneration.mutate(gen.id)}
                         >
                           {isCancelling ? (
-                            <Loader2 className="h-2 w-2 animate-spin" />
+                            <Loader2 className="h-4 w-4 animate-spin" />
                           ) : (
-                            <Square className="h-2 w-2" />
+                            <Square className="h-4 w-4" />
                           )}
                         </Button>
                       ) : (
@@ -843,11 +843,11 @@ export function HistoryTable() {
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="h-6 w-6 text-muted-foreground/50 hover:bg-muted-foreground/20 hover:text-muted-foreground"
+                              className="h-7 w-7 text-muted-foreground/70 hover:bg-muted-foreground/20 hover:text-muted-foreground"
                               aria-label={t('history.actions.menu')}
                               disabled={isGenerating}
                             >
-                              <MoreHorizontal className="h-2 w-2" />
+                              <MoreHorizontal className="h-4 w-4" />
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end">

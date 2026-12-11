@@ -19,6 +19,9 @@
       "binaries/ffmpeg",
       "binaries/ffprobe"
     ],
+    "publisher": "Romeu",
+    "homepage": "https://trapporomeu.github.io/tunebox-site/",
+    "copyright": "© 2026 Romeu",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

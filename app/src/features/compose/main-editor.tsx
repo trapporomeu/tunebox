@@ -77,7 +77,7 @@ export function MainEditor() {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 lg:gap-6 h-full min-h-0 overflow-hidden relative">
+    <div className="grid grid-cols-1 lg:grid-cols-2 lg:gap-6 h-full min-h-0 overflow-hidden relative max-lg:grid-rows-[minmax(0,1fr)_minmax(0,1fr)] max-lg:pb-[var(--composer-space,0px)]">
       <div className="flex flex-col min-h-0 overflow-hidden relative lg:overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-16 bg-gradient-to-b from-background to-transparent z-0 pointer-events-none" />
 

@@ -392,6 +392,32 @@ export function FloatingGenerateBox({
     return () => cancelAnimationFrame(frame);
   }, [composerFocusRequested, profiles, selectedProfileId, setComposerFocusRequested]);
 
+  // Publish how much of the window bottom the composer covers, so layouts
+  // that stack content above it (the one-column Generate screen) can keep
+  // that content out from under it.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: these move the box without resizing it, so they must re-measure
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const root = document.documentElement;
+    const publish = () => {
+      // Layout size plus the bottom offset, not the on-screen rect: the box
+      // slides in with a transform, which would under-measure mid-animation.
+      const bottom = Number.parseFloat(getComputedStyle(el).bottom) || 0;
+      const covered = el.offsetHeight + bottom;
+      root.style.setProperty('--composer-space', `${Math.ceil(covered)}px`);
+    };
+    publish();
+    const observer = new ResizeObserver(publish);
+    observer.observe(el);
+    window.addEventListener('resize', publish);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', publish);
+      root.style.removeProperty('--composer-space');
+    };
+  }, [isPlayerOpen, hasTrackEditor, trackEditorHeight]);
+
   return (
     <motion.div
       ref={containerRef}

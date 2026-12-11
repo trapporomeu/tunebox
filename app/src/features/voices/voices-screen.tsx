@@ -129,18 +129,18 @@ export function VoicesTab() {
         <div
           ref={scrollRef}
           className={cn(
-            'flex-1 overflow-y-auto overflow-x-hidden pt-16 relative z-0',
+            '@container flex-1 overflow-y-auto overflow-x-hidden pt-16 relative z-0',
             isPlayerVisible && BOTTOM_SAFE_AREA_PADDING,
           )}
         >
-          <Table className="table-fixed min-w-[680px] [&_td:first-child]:pl-8 [&_th:first-child]:pl-8 [&_td:not(:first-child)]:px-3 [&_th:not(:first-child)]:px-3">
+          <Table className="table-fixed min-w-[520px] [&_td:first-child]:pl-8 [&_th:first-child]:pl-8 [&_td:not(:first-child)]:px-3 [&_th:not(:first-child)]:px-3">
             <TableHeader>
               <TableRow>
                 <TableHead className="w-[28%]">{t('voicesTab.columns.name')}</TableHead>
                 <TableHead className="w-[11%]">{t('voicesTab.columns.language')}</TableHead>
                 <TableHead className="w-[13%]">{t('voicesTab.columns.generations')}</TableHead>
-                <TableHead className="w-[14%]">{t('voicesTab.columns.samples')}</TableHead>
-                <TableHead className="w-[11%]">{t('voicesTab.columns.effects')}</TableHead>
+                <TableHead className="hidden w-[14%] @[44rem]:table-cell">{t('voicesTab.columns.samples')}</TableHead>
+                <TableHead className="hidden w-[11%] @[44rem]:table-cell">{t('voicesTab.columns.effects')}</TableHead>
                 <TableHead className="w-[23%]">{t('voicesTab.columns.channels')}</TableHead>
                 <TableHead className="w-6"></TableHead>
               </TableRow>
@@ -245,8 +245,8 @@ function VoiceRow({
       </TableCell>
       <TableCell className="font-mono text-xs uppercase">{profile.language}</TableCell>
       <TableCell className="font-mono tabular-nums">{profile.generation_count}</TableCell>
-      <TableCell className="font-mono tabular-nums">{profile.sample_count}</TableCell>
-      <TableCell>
+      <TableCell className="hidden font-mono tabular-nums @[44rem]:table-cell">{profile.sample_count}</TableCell>
+      <TableCell className="hidden @[44rem]:table-cell">
         {enabledEffects.length > 0 ? (
           <span
             className="inline-flex items-center gap-1 text-xs text-primary"

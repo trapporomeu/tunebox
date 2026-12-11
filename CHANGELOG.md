@@ -6,6 +6,17 @@ GitHub release notes.
 
 ## [Unreleased]
 
+- Windows "Apps & features" now lists Tunebox's publisher, website, help
+  and update links.
+- The generated-audio list no longer hides behind the text box in small
+  windows, and a generation whose details wrap no longer overlaps its own name.
+- The favorite and actions buttons next to each generated audio are larger
+  and easier to see.
+- The voice editor opens below the window buttons, so its close button is no
+  longer where the app's own close button is.
+- With a voice selected, the Voices table hides its least important columns
+  instead of scrolling sideways under the voice panel.
+
 ## [0.8.5]
 
 - The "What's new" page in Settings shows each version's notes correctly on

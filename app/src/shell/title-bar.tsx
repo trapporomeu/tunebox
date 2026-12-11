@@ -79,18 +79,23 @@ function WindowControls() {
 /**
  * The strip at the top of the window: drag it to move the window,
  * double-click it to maximize. On Windows it also holds the window buttons.
+ *
+ * Its height matches TOP_SAFE_AREA_PADDING, so it ends where page headers
+ * begin: anything taller would sit over their buttons and turn clicks into
+ * window drags. A browser has no window to drag, so the web build renders
+ * nothing.
  */
 export function TitleBar() {
   const platform = usePlatform();
-  const windowsApp = isWindows && platform.metadata.isTauri;
+  if (!platform.metadata.isTauri) return null;
 
   return (
     <>
       <div
         data-tauri-drag-region
-        className={cn('fixed top-0 left-0 right-0 z-[9999]', windowsApp ? 'h-8' : 'h-12')}
+        className={cn('fixed top-0 left-0 right-0 z-[9999]', isWindows ? 'h-8' : 'h-12')}
       />
-      {windowsApp && <WindowControls />}
+      {isWindows && <WindowControls />}
     </>
   );
 }

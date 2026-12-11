@@ -8,6 +8,7 @@ import * as z from 'zod';
 import { apiClient } from '@/api/client';
 import type { EffectConfig, PresetVoice, VoiceType } from '@/api/types';
 import { LANGUAGE_CODES, LANGUAGE_OPTIONS, type LanguageCode } from '@/constants/languages';
+import { BELOW_TITLE_BAR } from '@/constants/ui';
 import { EffectsChainEditor } from '@/features/effects/effects-chain-editor';
 import { useAudioPlayer } from '@/hooks/use-audio-player';
 import { useAudioRecording } from '@/hooks/use-audio-recording';
@@ -53,6 +54,7 @@ import { usePlatform } from '@/platform/context';
 import { useServerStore } from '@/state/server';
 import { type ProfileFormDraft, useUIStore } from '@/state/ui';
 import { convertToWav, getAudioDuration } from '@/utils/audio';
+import { cn } from '@/utils/cn';
 import {
   formatClipSeconds,
   isReferenceAudioTooLong,
@@ -892,7 +894,12 @@ export function ProfileForm() {
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="max-w-none w-screen h-screen left-0 top-0 translate-x-0 translate-y-0 rounded-none p-6 overflow-hidden">
+      <DialogContent
+        className={cn(
+          'max-w-none w-screen left-0 translate-x-0 translate-y-0 rounded-none p-6 overflow-hidden',
+          BELOW_TITLE_BAR,
+        )}
+      >
         <div className="max-w-5xl h-[85vh] mx-auto my-auto w-full flex flex-col overflow-hidden">
           <DialogHeader>
             <DialogTitle className="text-2xl">
