@@ -6,6 +6,8 @@ GitHub release notes.
 
 ## [Unreleased]
 
+## [0.8.6]
+
 - Windows "Apps & features" now lists Tunebox's publisher, website, help
   and update links.
 - The generated-audio list no longer hides behind the text box in small
